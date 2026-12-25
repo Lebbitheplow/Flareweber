@@ -26,21 +26,35 @@ class HtmlCompiler
         'mw-live-edit', 'mw-edit-toolbar', 'mw-toolbar', 'mw-live-edit-toolbar', 'mw-admin', 'mw-admin-panel',
         'live-edit-overlay', 'edit-mode-toolbar', 'mw-le-toolbar', 'mw-editor-toolbar', 'mw-drag-helper',
         'mw-live-edit-settings', 'overlayEditor', 'mw-lightbox-editor',
+        // "This layout is part of the premium version" notices.
+        'mw-layout-notification-premim-version',
     ];
 
     private const RUNTIME_SCRIPT_SRC = '#(/apijs_combined|/apijs(\?|$|/)|/api/|livewire|live[_-]?edit|/admin(/|$|-)|mw-admin|/editor\.js)#i';
 
-    private const RUNTIME_SCRIPT_BODY = '#(\bmw\.settings\b|liveEdit|LiveEdit|live_edit|\bmw\.(require|lib|moduleCSS|reload_module|top|\$)\b|\bLivewire\b|window\.livewire|\bmw\.\$\()#';
+    /** Inline scripts that call the runtime at all. */
+    private const RUNTIME_SCRIPT_BODY = '#(\bmw\.|liveEdit|LiveEdit|live_edit|\bLivewire\b|window\.livewire)#';
+
+    /** Those that only make sense with the admin or a PHP server behind them. */
+    private const ADMIN_SCRIPT_BODY = '#(\bmw\.(settings|top|\w*[sS]earch\w*|acnav|load_module|options|form)\b|reload_module|moduleReload|\bmw\.\w+\s*=[^=]'
+        . '|liveEdit|LiveEdit|live_edit|\bLivewire\b|window\.livewire)#';
 
     private const NAV_XPATH = '//nav//a[@href] | //*[@role="menu"]//a[@href] | //header//a[@href] | //*[@id="header"]//a[@href]'
         . ' | //*[contains(concat(" ", normalize-space(@class), " "), " module-menu ")]//a[@href]'
         . ' | //*[contains(concat(" ", normalize-space(@class), " "), " navbar ")]//a[@href]';
 
+    private const CONTENT_REGION = '//*[contains(concat(" ", normalize-space(@class), " "), " edit ")'
+        . ' and (@rel="page" or @rel="content") and @field="content"]';
+
     private const CONTENT_XPATH = [
-        '//main', '//*[@role="main"]', '//*[@id="content"]',
-        '//*[contains(concat(" ", normalize-space(@class), " "), " edit ") and @rel="page" and @field="content"]',
+        '//main', '//*[@role="main"]', '//*[@id="content"]', self::CONTENT_REGION,
+        '//*[contains(concat(" ", normalize-space(@class), " "), " main-content ")]',
         '//*[@id="main"]', '//body',
     ];
+
+    public function __construct(private readonly FrontendRuntime $runtime = new FrontendRuntime())
+    {
+    }
 
     /**
      * Convenience for tests and callers that hold a string.
@@ -55,6 +69,9 @@ class HtmlCompiler
 
     private bool $coreStripped = false;
 
+    /** @var array<string, true> files already added to the current page */
+    private array $loaded = [];
+
     /**
      * Remove Microweber admin/live-edit chrome and its runtime from a page.
      * Returns true when a Microweber core bundle (apijs_combined, which also
@@ -63,6 +80,7 @@ class HtmlCompiler
     public function clean(DOMDocument $doc): bool
     {
         $this->coreStripped = false;
+        $this->loaded = [];
         $xpath = HtmlDocument::xpath($doc);
 
         foreach (self::CHROME_IDS as $id) {
@@ -192,7 +210,7 @@ class HtmlCompiler
         foreach (iterator_to_array($xpath->query('//title') ?: []) as $node) {
             HtmlDocument::remove($node);
         }
-        foreach (iterator_to_array($xpath->query('//link[@rel="canonical"] | //meta[@property="og:url"] | //meta[@property="og:title"]') ?: []) as $node) {
+        foreach (iterator_to_array($xpath->query('//link[@rel="canonical"] | //meta[@property="og:url"] | //meta[@property="og:title"] | //meta[@property="og:description"] | //meta[@name="description"]') ?: []) as $node) {
             HtmlDocument::remove($node);
         }
         foreach (iterator_to_array($xpath->query('//script[@type="application/ld+json"]') ?: []) as $node) {
@@ -280,6 +298,10 @@ class HtmlCompiler
         }
 
         if ($src !== '') {
+            foreach ($this->runtime->filesRequiredByFile($src) as $file) {
+                $this->loadFile($script, $file);
+            }
+
             return;
         }
 
@@ -293,31 +315,39 @@ class HtmlCompiler
             return;
         }
 
-        foreach ($this->stylesheetsRequiredBy($body) as $href) {
-            $link = $script->ownerDocument?->createElement('link');
-            if ($link === null) {
-                continue;
-            }
-            $link->setAttribute('rel', 'stylesheet');
-            $link->setAttribute('href', $href);
-            $link->setAttribute('data-fw-synth', '1');
-            $script->parentNode?->insertBefore($link, $script);
+        foreach ($this->runtime->filesRequiredBy($body) as $file) {
+            $this->loadFile($script, $file);
         }
 
-        HtmlDocument::remove($script);
+        $rest = trim((string) preg_replace('#\bmw\.(?:lib\.)?(?:require|moduleCSS|moduleJS)\([^()]*\)\s*;?#', '', $body));
+        if ($rest === '' || preg_match(self::ADMIN_SCRIPT_BODY, $rest) === 1) {
+            HtmlDocument::remove($script);
+        } elseif ($rest !== trim($body)) {
+            $script->textContent = $rest;
+        }
     }
 
-    /**
-     * CSS files an inline Microweber bootstrap script would have loaded
-     * through mw.require()/mw.moduleCSS(); they become plain link tags.
-     *
-     * @return array<int, string>
-     */
-    private function stylesheetsRequiredBy(string $body): array
+    /** Load a file the removed runtime would have fetched with a plain tag before $script. */
+    private function loadFile(DOMElement $script, string $file): void
     {
-        preg_match_all('#mw\.(?:require|moduleCSS)\(\s*["\']([^"\']+\.css(?:\?[^"\']*)?)["\']#', $body, $m);
+        $doc = $script->ownerDocument;
+        if ($doc === null || isset($this->loaded[$file])) {
+            return;
+        }
+        $this->loaded[$file] = true;
 
-        return array_values(array_unique($m[1] ?? []));
+        foreach ($this->runtime->filesRequiredByFile($file) as $dependency) {
+            $this->loadFile($script, $dependency);
+        }
+
+        $isCss = str_ends_with(strtolower((string) parse_url($file, PHP_URL_PATH)), '.css');
+        $tag = $doc->createElement($isCss ? 'link' : 'script');
+        if ($isCss) {
+            $tag->setAttribute('rel', 'stylesheet');
+        }
+        $tag->setAttribute($isCss ? 'href' : 'src', $file);
+        $tag->setAttribute('data-fw-synth', '1');
+        $script->parentNode?->insertBefore($tag, $script);
     }
 
     /**
@@ -343,7 +373,8 @@ class HtmlCompiler
             return;
         }
 
-        if (preg_match('#\bmw\.#', $onclick) === 1) {
+        // The photo viewer ships with the published page.
+        if (preg_match('#\bmw\.(?!gallery\()#', $onclick) === 1) {
             $el->removeAttribute('onclick');
         }
     }
@@ -365,8 +396,7 @@ class HtmlCompiler
 
     private function clearSiblingContentRegions(\DOMXPath $xpath, DOMNode $keep): void
     {
-        $query = self::CONTENT_XPATH[3];
-        foreach (iterator_to_array($xpath->query($query) ?: []) as $region) {
+        foreach (iterator_to_array($xpath->query(self::CONTENT_REGION) ?: []) as $region) {
             if ($region === $keep || !$region instanceof DOMElement) {
                 continue;
             }

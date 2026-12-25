@@ -3,6 +3,10 @@
 namespace FlareWeber\Http\Controllers\Admin;
 
 use FlareWeber\Admin\ContentRepository;
+use FlareWeber\Admin\D1FormsRepository;
+use FlareWeber\Admin\InstallSettings;
+use FlareWeber\Admin\MediaRepository;
+use FlareWeber\Http\Controllers\SitePresenter;
 use FlareWeber\Admin\D1OrdersRepository;
 use FlareWeber\Admin\ProductRepository;
 use FlareWeber\Admin\SiteResolver;
@@ -15,7 +19,8 @@ class DashboardController extends ApiController
     public function index(
         Request $request,
         ContentRepository $content,
-        ProductRepository $products
+        ProductRepository $products,
+        MediaRepository $media
     ): JsonResponse {
         $site = SiteResolver::fromRequest($request);
         if ($site === SiteResolver::NOT_FOUND) {
@@ -23,27 +28,26 @@ class DashboardController extends ApiController
         }
 
         $latest = $site?->latestDeployment();
+        $live = $site ? $this->liveNumbers($site) : null;
 
         return response()->json([
             'pages' => $content->count('page'),
+            'posts' => $content->count('post'),
             'products' => $products->count(),
-            'orders_open' => $site ? $this->openOrders($site) : null,
+            'media' => $media->count(),
+            'orders_open' => $live['orders_open'] ?? null,
+            'sales_today_cents' => $live['sales_today_cents'] ?? null,
+            'forms_unread' => $live['forms_unread'] ?? null,
+            'currency' => InstallSettings::currency(),
             'low_stock' => $products->lowStock(),
             'unpublished_changes' => $content->changesSince($site?->published_at),
-            'latest_deployment' => $latest ? [
-                'id' => $latest->id,
-                'version' => $latest->version,
-                'environment' => $latest->environment,
-                'status' => $latest->status,
-                'url' => $latest->url,
-                'created_at' => $latest->created_at?->toIso8601String(),
-                'finished_at' => $latest->finished_at?->toIso8601String(),
-            ] : null,
+            'latest_deployment' => $latest ? SitePresenter::deployment($latest) : null,
             'site' => $site ? SiteResolver::present($site) : null,
         ]);
     }
 
-    private function openOrders(Site $site): ?int
+    /** @return array{orders_open: int, sales_today_cents: int, forms_unread: int}|null null when offline or not published */
+    private function liveNumbers(Site $site): ?array
     {
         $orders = new D1OrdersRepository($site);
         if (!$orders->available()) {
@@ -51,7 +55,11 @@ class DashboardController extends ApiController
         }
 
         try {
-            return $orders->openCount();
+            return [
+                'orders_open' => $orders->counts()['open'],
+                'sales_today_cents' => $orders->salesTodayCents(),
+                'forms_unread' => (new D1FormsRepository($site))->unreadCount(),
+            ];
         } catch (\Throwable) {
             return null;
         }

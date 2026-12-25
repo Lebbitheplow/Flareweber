@@ -16,7 +16,12 @@ class ProductRepository
 {
     public const LOW_STOCK_THRESHOLD = 3;
 
-    private ?string $currency = null;
+    public function __construct(
+        private readonly ContentEditor $editor,
+        private readonly ContentImages $images,
+        private readonly ListingPages $listings
+    ) {
+    }
 
     public function count(): int
     {
@@ -33,10 +38,12 @@ class ProductRepository
      */
     public function all(): array
     {
-        return $this->baseQuery()
-            ->orderByDesc('id')
-            ->get()
-            ->map(fn (Product $product) => $this->present($product))
+        $rows = $this->baseQuery()->orderByDesc('id')->get();
+        $categories = $this->editor->categoryMap($rows->pluck('id')->map(fn ($id) => (int) $id)->all());
+
+        return $rows
+            ->map(fn (Product $product) => $this->present($product)
+                + ['category_ids' => $categories[(int) $product->id] ?? []])
             ->values()
             ->all();
     }
@@ -50,10 +57,21 @@ class ProductRepository
     {
         $low = [];
 
-        foreach ($this->baseQuery()->orderBy('id')->get(['id', 'title']) as $product) {
-            $qty = $this->normaliseQty($product->qty);
-            if ($qty !== null && $qty <= $threshold) {
-                $low[] = ['id' => (int) $product->id, 'title' => (string) $product->title, 'qty' => $qty];
+        foreach ($this->baseQuery()->where('is_active', 1)->orderBy('id')->get(['id', 'title']) as $product) {
+            $id = (int) $product->id;
+            $set = $this->variants($product);
+            $stock = $set->isEmpty() ? ['' => $this->normaliseQty($product->qty)] : [];
+            foreach ($set->variants as $variant) {
+                $stock[implode(' / ', $variant['options'])] = $variant['qty'];
+            }
+            foreach ($stock as $name => $qty) {
+                if ($qty !== null && $qty <= $threshold) {
+                    $low[] = [
+                        'id' => $id,
+                        'title' => (string) $product->title . ($name !== '' ? " ({$name})" : ''),
+                        'qty' => $qty,
+                    ];
+                }
             }
         }
 
@@ -64,7 +82,11 @@ class ProductRepository
     {
         $product = new Product();
         $product->title = $title;
+        $product->url = ContentEditor::slug('', $title);
+        $product->content_body = ContentEditor::EMPTY_BODY;
         $product->is_active = 1;
+        // Themes list products under the shop page, so that is their parent.
+        $product->parent = $this->listings->findOrCreate('product');
         if ($price !== null) {
             $product->price = $price;
         }
@@ -74,29 +96,94 @@ class ProductRepository
     }
 
     /**
-     * @param array{title?: string, is_active?: bool, price?: float, qty?: int|null} $fields
+     * Save the given fields. Returns whether a redirect was added for a
+     * changed address.
+     *
+     * @param array<string, mixed> $fields
      */
-    public function patch(Product $product, array $fields): void
+    public function patch(Product $product, array $fields): bool
     {
-        if (array_key_exists('title', $fields)) {
-            $product->title = $fields['title'];
+        $id = (int) $product->id;
+        $variants = $this->variants($product);
+        $data = [];
+
+        // Validate the variants first: a bad option must not leave a half saved product.
+        if (array_key_exists('options', $fields)) {
+            $variants = $variants->withOptions((array) $fields['options']);
         }
-        if (array_key_exists('is_active', $fields)) {
-            $product->is_active = $fields['is_active'] ? 1 : 0;
+        if (array_key_exists('variants', $fields)) {
+            $variants = $variants->withVariants((array) $fields['variants']);
         }
-        if (array_key_exists('price', $fields)) {
-            $product->price = $fields['price'];
+        if (array_key_exists('options', $fields) || array_key_exists('variants', $fields)) {
+            $data[VariantSet::FIELD] = $variants->encode();
         }
         if (array_key_exists('qty', $fields)) {
-            $product->setContentData([
-                'qty' => $fields['qty'] === null ? 'nolimit' : (string) (int) $fields['qty'],
-            ]);
+            $data['qty'] = $fields['qty'] === null ? 'nolimit' : (string) (int) $fields['qty'];
+        }
+        if (array_key_exists('sku', $fields)) {
+            $data['sku'] = (string) ($fields['sku'] ?? '');
+        }
+        if (array_key_exists('requires_shipping', $fields)) {
+            $data['fw_digital'] = $fields['requires_shipping'] ? '0' : '1';
+        }
+
+        $redirect = $this->editor->save($product, array_intersect_key($fields, array_flip([
+            'title', 'slug', 'description', 'body', 'meta_title', 'meta_keywords', 'is_active', 'category_ids',
+        ])));
+
+        $product = $this->find($id) ?? $product;
+        if (array_key_exists('price', $fields) || array_key_exists('compare_at_price', $fields)) {
+            $current = ProductPricing::read($product);
+            ProductPricing::write(
+                $product,
+                (float) ($fields['price'] ?? $current['price']),
+                array_key_exists('compare_at_price', $fields) ? $fields['compare_at_price'] : $current['compare_at']
+            );
+            $product = $this->find($id) ?? $product;
         }
 
         // Always bump updated_at so "unpublished changes" sees qty/price edits
         // that only touch content_data / custom_fields.
+        if ($data !== []) {
+            $product->setContentData($data);
+        }
         $product->updated_at = now();
         $product->save();
+
+        return $redirect;
+    }
+
+    public function delete(int $id): void
+    {
+        \delete_content(['id' => $id]);
+    }
+
+    public function duplicate(int $id): Product
+    {
+        $source = $this->find($id);
+        $copy = $this->find($this->editor->duplicate($id));
+        $pricing = ProductPricing::read($source);
+        ProductPricing::write($copy, $pricing['price'], $pricing['compare_at']);
+
+        return $this->find((int) $copy->id);
+    }
+
+    /** @return array<string, mixed> */
+    public function detail(Product $product): array
+    {
+        $variants = $this->variants($product);
+
+        return $this->present($product) + $this->editor->detail($product) + [
+            'requires_shipping' => $product->getContentDataByFieldName('fw_digital') !== '1',
+            'images' => $this->images->list((int) $product->id),
+            'options' => $variants->options,
+            'variants' => $variants->present(),
+        ];
+    }
+
+    public function variants(Product $product): VariantSet
+    {
+        return VariantSet::decode((int) $product->id, $product->getContentDataByFieldName(VariantSet::FIELD));
     }
 
     /**
@@ -106,13 +193,21 @@ class ProductRepository
     {
         $id = (int) $product->id;
         $sku = trim((string) $product->sku);
+        $pricing = ProductPricing::read($product);
+        $variants = $this->variants($product);
+        $stock = array_column($variants->variants, 'qty');
 
         return [
             'id' => $id,
             'title' => (string) $product->title,
-            'price' => (float) $product->price,
-            'currency' => $this->currency(),
-            'qty' => $this->normaliseQty($product->qty),
+            'price' => $pricing['price'],
+            'compare_at_price' => $pricing['compare_at'],
+            'currency' => InstallSettings::currency(),
+            // With variants, the total across them; one unlimited variant makes it unlimited.
+            'qty' => $variants->isEmpty()
+                ? $this->normaliseQty($product->qty)
+                : (in_array(null, $stock, true) ? null : array_sum($stock)),
+            'has_variants' => !$variants->isEmpty(),
             'sku' => $sku !== '' ? $sku : null,
             'image' => $this->image($id),
             'is_active' => (int) $product->is_active === 1,
@@ -136,16 +231,6 @@ class ProductRepository
         }
 
         return \admin_url('shop/product/' . $id . '/edit');
-    }
-
-    public function currency(): string
-    {
-        if ($this->currency === null) {
-            $value = app()->option_manager->get('currency', 'payments');
-            $this->currency = is_string($value) && $value !== '' ? strtoupper($value) : 'USD';
-        }
-
-        return $this->currency;
     }
 
     /**

@@ -60,6 +60,9 @@ class FlareWeberServiceProvider extends ServiceProvider
             ->name('flareweber.webhooks.')
             ->group(__DIR__ . '/../../routes/webhooks.php');
 
+        // Microweber defines the group while it boots, which replaces what modules added before.
+        $this->app->booted(fn () => Route::pushMiddlewareToGroup('public.web', \FlareWeber\Http\Middleware\KeepLiveEditorOut::class));
+
         $this->registerAdminMenu();
     }
 

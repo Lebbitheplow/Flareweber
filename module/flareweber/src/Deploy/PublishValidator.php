@@ -15,22 +15,6 @@ class PublishValidator
     private const MAX_LOGGED = 20;
 
     /**
-     * Fatal problems that must stop a publish before anything is provisioned.
-     *
-     * @return array<int, string>
-     */
-    public function errors(Site $site): array
-    {
-        $errors = [];
-
-        if ($site->requiresEcommerce() && !$this->stripeConnected($site)) {
-            $errors[] = 'Ecommerce site has no Stripe account connected. Connect Stripe in site settings.';
-        }
-
-        return $errors;
-    }
-
-    /**
      * Non-fatal observations worth recording for the operator.
      *
      * @return array<int, string>
@@ -43,8 +27,16 @@ class PublishValidator
             $warnings[] = 'No custom domain set; the site will only be reachable on its workers.dev subdomain.';
         }
 
+        if ($site->requiresEcommerce() && !$this->stripeConnected($site)) {
+            $warnings[] = 'No Stripe account is connected, so visitors can look at products but not buy them yet.';
+        }
+
         if (!$site->requiresEcommerce() && (bool) ($site->settings['forms'] ?? false)) {
             $warnings[] = 'Contact forms are enabled, which provisions a D1 database on publish.';
+        }
+
+        if ($site->emailSettings()['provider'] !== 'none' && !$site->emailSettings()['ready']) {
+            $warnings[] = 'Email is not fully set up, so order and form emails will not be sent.';
         }
 
         return $warnings;
@@ -52,8 +44,8 @@ class PublishValidator
 
     /**
      * Refuse to ship a bundle that is empty, a placeholder, references
-     * assets that do not exist, has broken navigation, or (for shops) has
-     * no sellable products. Other broken links are logged as warnings.
+     * assets that do not exist, has broken navigation, or (for shops) sells
+     * something without a price. Other broken links are logged as warnings.
      */
     public function validateCompiled(CompiledSite $compiled, Deployment $deployment): void
     {
@@ -81,7 +73,7 @@ class PublishValidator
 
         $missingInCss = $manifest['missing_css_assets'] ?? [];
         if ($missingInCss !== []) {
-            $deployment->appendLog('Warning: stylesheets reference files that do not exist: ' . $this->summarize($missingInCss));
+            $deployment->appendLog('Warning: stylesheets or scripts mention files that do not exist: ' . $this->summarize($missingInCss));
         }
 
         foreach ($manifest['broken_links'] ?? [] as $link) {
@@ -102,7 +94,7 @@ class PublishValidator
         }
 
         if (!empty($manifest['features']['ecommerce'])) {
-            $errors = array_merge($errors, $this->productErrors($compiled));
+            $errors = array_merge($errors, $this->productErrors($compiled, $deployment));
         }
 
         if ($errors !== []) {
@@ -113,13 +105,13 @@ class PublishValidator
     /**
      * @return array<int, string>
      */
-    private function productErrors(CompiledSite $compiled): array
+    private function productErrors(CompiledSite $compiled, Deployment $deployment): array
     {
         $products = $this->products($compiled);
         $active = array_filter($products, fn (array $p) => !empty($p['is_active']));
 
         if ($active === []) {
-            return ['Ecommerce is enabled but the shop has no active products.'];
+            $deployment->appendLog('Warning: the shop has no visible products yet.');
         }
 
         $invalid = array_filter($active, fn (array $p) => (int) ($p['price_cents'] ?? 0) <= 0);

@@ -32,13 +32,13 @@ class SeedGeneratorTest extends TestCase
         $this->assertStringNotContainsStringIgnoringCase('DELETE FROM', $sql);
         $this->assertStringContainsString('ON CONFLICT(id) DO UPDATE', $sql);
         $this->assertStringContainsString(
-            "INSERT INTO products (id, slug, title, description, image, is_active, price_cents, currency, sku, images_json) "
+            "INSERT INTO products (id, slug, title, description, image, is_active, price_cents, currency, sku, images_json, options_json, compare_at_cents, requires_shipping) "
             . "VALUES (12, 'bobs-mug', 'Bob''s Mug', 'A mug; it''s -- great', '/media/default/mug.jpg', 1, 1250, 'USD', 'MUG-1', "
-            . "'[\"/media/default/mug.jpg\",\"/media/default/mug-2.jpg\"]')",
+            . "'[\"/media/default/mug.jpg\",\"/media/default/mug-2.jpg\"]', NULL, NULL, 1)",
             $sql
         );
-        $this->assertStringContainsString("INSERT INTO product_variants (id, product_id, sku, title, price_cents, currency) VALUES (120, 12, 'MUG-1', 'Default', 1250, 'USD')", $sql);
-        $this->assertStringContainsString('INSERT INTO inventory (variant_id, quantity) VALUES (120, 7) ON CONFLICT(variant_id) DO UPDATE SET quantity = excluded.quantity;', $sql);
+        $this->assertStringContainsString("INSERT INTO product_variants (id, product_id, sku, title, price_cents, currency, is_active, options_json, position) VALUES (120, 12, 'MUG-1', 'Default', 1250, 'USD', 1, NULL, 0)", $sql);
+        $this->assertStringContainsString('INSERT INTO inventory (variant_id, quantity, synced_quantity) VALUES (120, 7, 7) ON CONFLICT(variant_id) DO UPDATE SET quantity = CASE', $sql);
         $this->assertStringContainsString("INSERT INTO categories (id, slug, name, parent_id) VALUES (3, 'kitchen', 'Kitchen', NULL)", $sql);
         $this->assertStringContainsString('INSERT INTO product_categories (product_id, category_id, active) VALUES (12, 3, 1)', $sql);
         $this->assertStringContainsString('UPDATE product_categories SET active = 0 WHERE product_id = 12 AND category_id NOT IN (3);', $sql);
@@ -50,8 +50,8 @@ class SeedGeneratorTest extends TestCase
     {
         $sql = (new SeedGenerator())->generate([$this->product()], [], false);
 
-        $this->assertStringContainsString('INSERT INTO inventory (variant_id, quantity) VALUES (120, 7) ON CONFLICT(variant_id) DO NOTHING;', $sql);
-        $this->assertStringNotContainsString('SET quantity = excluded.quantity', $sql);
+        $this->assertStringContainsString('INSERT INTO inventory (variant_id, quantity, synced_quantity) VALUES (120, 7, 7) ON CONFLICT(variant_id) DO NOTHING;', $sql);
+        $this->assertStringNotContainsString('DO UPDATE SET quantity', $sql);
     }
 
     public function testUnlimitedAndInactiveProducts(): void
@@ -61,9 +61,9 @@ class SeedGeneratorTest extends TestCase
             $this->product(['id' => 2, 'slug' => 'two', 'quantity' => 'nolimit']),
         ]);
 
-        $this->assertStringContainsString('VALUES (10, -1)', $sql);
-        $this->assertStringContainsString('VALUES (20, -1)', $sql);
-        $this->assertStringContainsString("'bobs-mug', 'Bob''s Mug', 'A mug; it''s -- great', NULL, 0, 1250, 'USD', NULL, '[]')", $sql);
+        $this->assertStringContainsString('VALUES (10, -1, -1)', $sql);
+        $this->assertStringContainsString('VALUES (20, -1, -1)', $sql);
+        $this->assertStringContainsString("'bobs-mug', 'Bob''s Mug', 'A mug; it''s -- great', NULL, 0, 1250, 'USD', NULL, '[]', NULL, NULL, 1)", $sql);
         $this->assertStringContainsString("VALUES (10, 1, NULL, 'Default'", $sql);
         $this->assertStringContainsString('UPDATE products SET is_active = 0 WHERE id NOT IN (1, 2);', $sql);
     }
@@ -78,9 +78,9 @@ class SeedGeneratorTest extends TestCase
         ]);
 
         $this->assertStringNotContainsString('VALUES (120, 12', $sql);
-        $this->assertStringContainsString("VALUES (501, 12, 'S', 'Small', 1000, 'USD')", $sql);
-        $this->assertStringContainsString("VALUES (502, 12, 'L', 'Large', 1500, 'USD')", $sql);
-        $this->assertStringContainsString('VALUES (502, -1)', $sql);
+        $this->assertStringContainsString("VALUES (501, 12, 'S', 'Small', 1000, 'USD', 1, NULL, 0)", $sql);
+        $this->assertStringContainsString("VALUES (502, 12, 'L', 'Large', 1500, 'USD', 1, NULL, 1)", $sql);
+        $this->assertStringContainsString('VALUES (502, -1, -1)', $sql);
     }
 
     public function testNoProductsDeactivatesEverything(): void

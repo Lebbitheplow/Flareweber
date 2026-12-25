@@ -28,6 +28,16 @@ class CloudflareConnection extends Model
         'status' => 'connected',
     ];
 
+    /** Sites made before an account was connected publish into the first one that is. */
+    protected static function booted(): void
+    {
+        static::saved(function (self $connection) {
+            if ($connection->isConnected()) {
+                Site::query()->whereNull('cloudflare_connection_id')->update(['cloudflare_connection_id' => $connection->id]);
+            }
+        });
+    }
+
     public function sites(): HasMany
     {
         return $this->hasMany(Site::class, 'cloudflare_connection_id');

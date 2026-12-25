@@ -60,6 +60,10 @@ class ImportSitesCommand extends Command
             $result['categories']
         ));
 
+        foreach ($result['notes'] as $note) {
+            $this->warn($note);
+        }
+
         if ($isZip && ! $this->option('no-media')) {
             $mediaDir = rtrim(base_path(), '/') . '/userfiles/media';
             $media = $archive->extractMedia($file, $mediaDir, (bool) $this->option('overwrite-media'));

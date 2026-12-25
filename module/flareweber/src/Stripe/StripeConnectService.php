@@ -21,8 +21,6 @@ class StripeConnectService
 
     private const DEAUTHORIZE_URL = 'https://connect.stripe.com/oauth/deauthorize';
 
-    private const API = 'https://api.stripe.com/v1';
-
     public const WEBHOOK_EVENTS = [
         'checkout.session.completed',
         'checkout.session.async_payment_succeeded',
@@ -160,7 +158,7 @@ class StripeConnectService
             throw new \RuntimeException('That does not look like a Stripe secret key (sk_... or rk_...).');
         }
 
-        $response = Http::withToken($secretKey)->timeout(20)->get(self::API . '/account');
+        $response = Http::withToken($secretKey)->timeout(20)->get(StripeApi::base() . '/account');
 
         if (!$response->successful() || !is_string($response->json('id'))) {
             throw new \RuntimeException('Stripe did not accept that key (HTTP ' . $response->status() . ').');
@@ -232,7 +230,7 @@ class StripeConnectService
         $url = rtrim($siteUrl, '/') . '/api/webhooks/stripe';
         $existingSecret = (string) $site->secret('stripe_webhook_secret');
 
-        $list = Http::withToken($secretKey)->timeout(20)->get(self::API . '/webhook_endpoints', ['limit' => 100]);
+        $list = Http::withToken($secretKey)->timeout(20)->get(StripeApi::base() . '/webhook_endpoints', ['limit' => 100]);
         $endpoints = $list->successful() ? (array) ($list->json('data') ?? []) : [];
 
         foreach ($endpoints as $endpoint) {
@@ -240,16 +238,19 @@ class StripeConnectService
                 continue;
             }
 
-            if ($existingSecret !== '' && ($endpoint['status'] ?? 'enabled') === 'enabled') {
+            // An endpoint's API version is fixed when it is created.
+            if ($existingSecret !== '' && ($endpoint['status'] ?? 'enabled') === 'enabled'
+                && ($endpoint['api_version'] ?? null) === StripeApi::VERSION) {
                 return $existingSecret;
             }
 
-            Http::withToken($secretKey)->timeout(20)->delete(self::API . '/webhook_endpoints/' . $endpoint['id']);
+            Http::withToken($secretKey)->timeout(20)->delete(StripeApi::base() . '/webhook_endpoints/' . $endpoint['id']);
         }
 
-        $response = Http::asForm()->withToken($secretKey)->timeout(20)->post(self::API . '/webhook_endpoints', [
+        $response = Http::asForm()->withToken($secretKey)->timeout(20)->post(StripeApi::base() . '/webhook_endpoints', [
             'url' => $url,
             'enabled_events' => self::WEBHOOK_EVENTS,
+            'api_version' => StripeApi::VERSION,
             'description' => 'FlareWeber site ' . $site->name,
         ]);
 

@@ -2,6 +2,7 @@
 
 namespace FlareWeber\Migration;
 
+use FlareWeber\Admin\ProductPricing;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -15,14 +16,16 @@ class ContentExporter
     public const CONTENT_TYPES = ['page', 'post', 'product'];
 
     /**
-     * @return array{content: array<int, array<string, mixed>>, categories: array<int, array<string, mixed>>}
+     * @return array<string, array<int, array<string, mixed>>>
      */
     public function export(): array
     {
+        $content = $this->content();
+
         return [
-            'content' => $this->content(),
+            'content' => $content,
             'categories' => $this->categories(),
-        ];
+        ] + (new LayoutExporter())->export($content);
     }
 
     /**
@@ -67,6 +70,8 @@ class ContentExporter
                 'price' => $this->price($customFields),
                 'category_ids' => $this->categoryIds($id),
                 'media' => $this->media($id),
+                'fields' => $this->fields($id),
+                'sale' => $row->content_type === 'product' ? $this->sale($id) : null,
             ];
         }
 
@@ -123,6 +128,24 @@ class ContentExporter
         }
 
         return $out;
+    }
+
+    /** @return array<int, array{field: string, value: string}> regions saved in the live editor */
+    private function fields(int $id): array
+    {
+        return DB::table('content_fields')->where('rel_type', 'content')->where('rel_id', $id)->orderBy('id')
+            ->get(['field', 'value'])
+            ->map(fn ($row) => ['field' => (string) $row->field, 'value' => (string) $row->value])
+            ->all();
+    }
+
+    /** @return array{price: float, compare_at: float}|null */
+    private function sale(int $id): ?array
+    {
+        $product = \MicroweberPackages\Product\Models\Product::query()->find($id);
+        $pricing = $product !== null ? ProductPricing::read($product) : null;
+
+        return isset($pricing['compare_at']) ? $pricing : null;
     }
 
     /**

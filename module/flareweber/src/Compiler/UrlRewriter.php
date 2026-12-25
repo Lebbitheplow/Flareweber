@@ -23,8 +23,14 @@ class UrlRewriter
 
     private const META_URL_PROPS = ['og:image', 'og:image:url', 'og:image:secure_url', 'og:url', 'twitter:image', 'twitter:url'];
 
+    /** Thumbnails Microweber renders on request; bundled as files. */
+    private const THUMBNAILS = '/api/image-generate-tn-request/';
+
     /** @var array<string, true> */
     private array $assets = [];
+
+    /** @var array<string, true> files only mentioned in scripts or custom attributes */
+    private array $mentioned = [];
 
     /** @var array<string, string> requested page path => canonical page path (redirects) */
     private array $aliases = [];
@@ -94,7 +100,7 @@ class UrlRewriter
 
         $path = (string) (parse_url($local, PHP_URL_PATH) ?: '/');
 
-        if ($kind === 'link' && !PagePath::hasExtension($path) && !str_starts_with($path, '/userfiles/')) {
+        if ($kind === 'link' && !PagePath::hasExtension($path) && !str_starts_with($path, '/userfiles/') && !str_starts_with($path, self::THUMBNAILS)) {
             $parts = PagePath::fromUrl($local);
             $parts['path'] = $this->aliases[$parts['path']] ?? $parts['path'];
 
@@ -147,9 +153,106 @@ class UrlRewriter
             $kind = str_ends_with(strtolower($prop), 'url') ? 'link' : 'asset';
             $rewritten = $this->rewriteUrl($content, $pagePath, $kind);
             if ($rewritten !== $content) {
-                $meta->setAttribute('content', $kind === 'link' ? $this->ctx->absolute($rewritten) : $rewritten);
+                // Social networks ignore relative image addresses.
+                $meta->setAttribute('content', $this->ctx->absolute($rewritten));
             }
         }
+
+        $this->rewriteRemaining($xpath);
+    }
+
+    /**
+     * Themes and modules also put local URLs in custom attributes
+     * (data-background-image), share links and inline scripts.
+     */
+    private function rewriteRemaining(DOMXPath $xpath): void
+    {
+        $origin = $this->ctx->origin();
+
+        foreach (iterator_to_array($xpath->query('//@*') ?: []) as $attr) {
+            $value = (string) $attr->nodeValue;
+            $element = $attr->parentNode;
+            if (!$element instanceof DOMElement || !$this->mentionsOrigin($value)) {
+                continue;
+            }
+
+            $shared = $element->tagName === 'meta'
+                || (preg_match('#^https?://#i', $value) === 1 && stripos($value, $origin) !== 0);
+            $element->setAttribute($attr->nodeName, $shared ? $this->publishOrigin($value) : $this->rewriteText($value));
+        }
+
+        foreach ($xpath->query('//script[not(@src) and not(@type="application/ld+json")]') ?: [] as $script) {
+            if ($this->mentionsOrigin($script->textContent)) {
+                $script->textContent = $this->rewriteText($script->textContent);
+            }
+        }
+    }
+
+    /**
+     * Rewrite absolute local URLs anywhere in a piece of text, with plain or
+     * JSON-escaped slashes. The bare origin becomes empty, so scripts that
+     * append a path to it keep working.
+     */
+    public function rewriteText(string $text): string
+    {
+        $slash = '(?:\\\\)?/';
+        $origin = str_replace('/', $slash, preg_quote($this->ctx->origin(), '#'));
+
+        $text = (string) preg_replace_callback(
+            '#' . $origin . '(?![\w.:-])((?:' . $slash . '|[?\#])(?:\\\\/|[^\s"\'`<>()\\\\,;])*)?#i',
+            function (array $m): string {
+                $escaped = str_contains($m[0], '\\/');
+                $url = str_replace('\\/', '/', $m[1] ?? '');
+                if ($url === '' || $url[0] !== '/') {
+                    return $url;
+                }
+
+                $url = $this->rewriteMention($url);
+
+                return $escaped ? str_replace('/', '\\/', $url) : $url;
+            },
+            $text
+        );
+
+        return $this->publishOrigin($text);
+    }
+
+    private function rewriteMention(string $url): string
+    {
+        $path = (string) (parse_url($url, PHP_URL_PATH) ?: '/');
+        if (!PagePath::hasExtension($path) && !str_starts_with($path, self::THUMBNAILS)) {
+            return str_starts_with($path, '/userfiles/') ? $url : $this->rewriteUrl($url, '/', 'link');
+        }
+
+        $path = PagePath::normalize($path);
+        if (!isset($this->assets[$path]) && !($this->ctx->isMediaPath($path) && $this->ctx->mediaViaR2)) {
+            $this->mentioned[$path] = true;
+        }
+
+        return $this->ctx->mediaTarget($path);
+    }
+
+    private function mentionsOrigin(string $text): bool
+    {
+        $host = $this->ctx->host;
+
+        return stripos($text, '//' . $host) !== false
+            || stripos($text, '\\/' . $host) !== false
+            || stripos($text, '%2F' . $host) !== false;
+    }
+
+    /** Point links that other services receive (share buttons) at the public site. */
+    private function publishOrigin(string $text): string
+    {
+        $origin = $this->ctx->origin();
+        $public = $this->ctx->publicUrl ?? '';
+
+        foreach ([[$origin, $public], [rawurlencode($origin), rawurlencode($public)]] as [$from, $to]) {
+            // Not followed by a digit: port 80 must not match port 8080.
+            $text = (string) preg_replace_callback('#' . preg_quote($from, '#') . '(?!\d)#i', fn () => $to, $text);
+        }
+
+        return $text;
     }
 
     /**
@@ -189,10 +292,14 @@ class UrlRewriter
     {
         $origin = $this->ctx->origin();
         $public = $this->ctx->publicUrl ?? '';
+        $media = UrlContext::MEDIA_SOURCE_PREFIX;
 
-        $json = str_replace($origin, $public, $json);
+        $replace = [$origin . $media => $public . rtrim($this->ctx->mediaTarget($media . 'x'), 'x'), $origin => $public];
+        foreach ($replace as $from => $to) {
+            $json = str_replace([$from, str_replace('/', '\\/', $from)], [$to, str_replace('/', '\\/', $to)], $json);
+        }
 
-        return str_replace(str_replace('/', '\\/', $origin), str_replace('/', '\\/', $public), $json);
+        return $json;
     }
 
     public function rewriteSrcset(string $srcset, string $pagePath): string
@@ -225,9 +332,24 @@ class UrlRewriter
         return $paths;
     }
 
+    /**
+     * Local files mentioned in scripts or custom attributes. They are bundled
+     * when they exist, but nothing proves that the page loads them.
+     *
+     * @return array<int, string>
+     */
+    public function mentionedAssets(): array
+    {
+        $paths = array_keys(array_diff_key($this->mentioned, $this->assets));
+        sort($paths);
+
+        return $paths;
+    }
+
     public function resetAssets(): void
     {
         $this->assets = [];
+        $this->mentioned = [];
     }
 
     private function rewriteElement(DOMElement $el, string $pagePath): void

@@ -31,7 +31,7 @@ class SitemapGenerator
 
     public function robots(UrlContext $ctx): string
     {
-        $txt = "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /thank-you/\n";
+        $txt = "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /thank-you/\nDisallow: /account/\nDisallow: /search/\n";
 
         if ($ctx->publicUrl !== null) {
             $txt .= 'Sitemap: ' . $ctx->publicUrl . "/sitemap.xml\n";

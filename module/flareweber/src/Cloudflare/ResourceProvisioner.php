@@ -97,22 +97,6 @@ class ResourceProvisioner
         return ['script_name' => $candidate, 'exists' => false, 'created' => true];
     }
 
-    public function deleteSiteResources(Site $site, string $accountId): void
-    {
-        if ($site->worker_name) {
-            $this->client->delete("/accounts/{$accountId}/workers/scripts/{$site->worker_name}", throwOnError: false);
-        }
-        if ($site->preview_worker_name) {
-            $this->client->delete("/accounts/{$accountId}/workers/scripts/{$site->preview_worker_name}", throwOnError: false);
-        }
-        if ($site->d1_database_name && ($db = $this->findD1($accountId, $site->d1_database_name))) {
-            $this->client->delete("/accounts/{$accountId}/d1/database/{$db['uuid']}", throwOnError: false);
-        }
-        if ($site->r2_bucket_name) {
-            $this->client->delete("/accounts/{$accountId}/r2/buckets/{$site->r2_bucket_name}", throwOnError: false);
-        }
-    }
-
     public function scriptExists(string $accountId, string $name): bool
     {
         return $this->client->exists("/accounts/{$accountId}/workers/scripts/{$name}");

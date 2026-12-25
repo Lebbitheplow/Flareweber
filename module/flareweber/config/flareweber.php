@@ -13,10 +13,11 @@ return [
             'account:read user:read workers:write workers_scripts:write d1:write r2:write '
             . 'zone:read dns_records:write workers_routes:write ssl_certs:write offline_access'
         ),
-        'worker_compatibility_date' => env('CLOUDFLARE_WORKER_COMPAT_DATE', '2025-09-01'),
+        'worker_compatibility_date' => env('CLOUDFLARE_WORKER_COMPAT_DATE', '2026-12-01'),
     ],
 
     'stripe' => [
+        'api_base' => env('STRIPE_API_BASE', 'https://api.stripe.com/v1'),
         // STRIPE_CLIENT_ID + STRIPE_SECRET_KEY are the platform credentials
         // used only for the Stripe Connect OAuth flow. Per-site keys live in
         // the site's encrypted secrets store.

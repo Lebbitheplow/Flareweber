@@ -1,0 +1,84 @@
+name: Tests
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  worker:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: worker
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: worker/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  desktop:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+      - run: npm ci
+      - run: npm test
+
+  module:
+    runs-on: ubuntu-latest
+    env:
+      MICROWEBER_VERSION: v2.0.23
+      # Read by module/flareweber/tests/bootstrap.php to find the host app.
+      FLAREWEBER_APP_PATH: ${{ github.workspace }}/.microweber
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: intl, sodium, gd, zip, bcmath, mbstring, curl, pdo_sqlite
+          tools: composer
+          coverage: none
+
+      - name: Lint PHP files
+        run: |
+          set -euo pipefail
+          find module desktop/src -name '*.php' -not -path '*/node_modules/*' -print0 |
+            xargs -0 -n 1 -P 4 php -l > /dev/null
+
+      - name: Cache Microweber
+        id: microweber
+        uses: actions/cache@v6
+        with:
+          path: .microweber
+          key: microweber-${{ env.MICROWEBER_VERSION }}-php8.4
+
+      - name: Install Microweber
+        if: steps.microweber.outputs.cache-hit != 'true'
+        run: >
+          composer create-project microweber/microweber .microweber "$MICROWEBER_VERSION"
+          --no-interaction --prefer-dist --no-progress
+
+      - name: Module unit tests
+        run: php .microweber/vendor/bin/phpunit -c module/flareweber/phpunit.xml

@@ -6,11 +6,12 @@
  * Worker template into resources/worker.
  *
  * Requires php + composer + node on PATH (desktop CI workflow sets these up).
- * The PHP that runs composer here must have ext-intl and ext-sodium loaded:
- * microweber/microweber 2.0.20 declares both in composer.json, so composer
- * refuses to resolve the project without them. The bundled runtime needs
- * them too (static-php-cli list in .github/workflows/desktop.yml, php.ini
- * written by scripts/fetch-runtime.mjs on Windows).
+ * The PHP that runs composer here must have ext-intl and ext-sodium loaded
+ * and be 8.4 or newer: microweber/microweber 2.0.23 declares all of that in
+ * composer.json, so composer refuses to resolve the project otherwise. The
+ * bundled runtime needs them too (static-php-cli list in
+ * .github/workflows/desktop.yml, php.ini written by
+ * scripts/fetch-runtime.mjs on Windows).
  */
 
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
@@ -20,7 +21,7 @@ import path from 'node:path';
 
 // Pinned release. Bump deliberately: the compiler, the desktop copy rules and
 // the install command are verified against this exact version.
-const MICROWEBER_VERSION = 'v2.0.20';
+const MICROWEBER_VERSION = 'v2.0.23';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const REPO_ROOT = path.resolve(ROOT, '..');
@@ -28,7 +29,7 @@ const TARGET = path.join(ROOT, 'resources', 'microweber');
 const MODULE_SRC = path.join(REPO_ROOT, 'module', 'flareweber');
 
 function assertPhpExtensions() {
-  const required = ['intl', 'sodium', 'gd', 'zip', 'mbstring', 'openssl'];
+  const required = ['intl', 'sodium', 'gd', 'zip', 'bcmath', 'mbstring', 'openssl'];
   const check = required.map((e) => `'${e}'`).join(',');
   let out = '';
   try {
@@ -99,40 +100,20 @@ const WORKER_DEST = path.join(ROOT, 'resources', 'worker');
 
 rmSync(WORKER_DEST, { recursive: true, force: true });
 mkdirSync(WORKER_DEST, { recursive: true });
-for (const entry of ['src', 'package.json', 'tsconfig.json', 'schema.sql']) {
+for (const entry of ['src', 'migrations', 'package.json', 'package-lock.json', 'tsconfig.json', 'schema.sql']) {
   cpSync(path.join(WORKER_SRC, entry), path.join(WORKER_DEST, entry), { recursive: true });
-}
-if (existsSync(path.join(WORKER_SRC, 'package-lock.json'))) {
-  cpSync(path.join(WORKER_SRC, 'package-lock.json'), path.join(WORKER_DEST, 'package-lock.json'));
 }
 
 const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
-const npx = process.platform === 'win32' ? 'npx.cmd' : 'npx';
 const shell = process.platform === 'win32';
 
-console.log('Installing Worker runtime deps (esbuild bundling)...');
-execFileSync(npm, ['install', '--omit=dev', '--no-audit', '--no-fund'], {
-  stdio: 'inherit',
-  cwd: WORKER_DEST,
-  shell,
-});
-
+// Build with the esbuild version locked by worker/package-lock.json. Install
+// scripts are skipped: esbuild works without its own, and workerd (pulled in
+// by wrangler) is not needed here.
 console.log('Bundling Worker -> resources/worker/dist/worker.mjs...');
-execFileSync(
-  npx,
-  [
-    '--yes',
-    'esbuild@0.25',
-    'src/index.ts',
-    '--bundle',
-    '--format=esm',
-    '--platform=neutral',
-    '--outfile=dist/worker.mjs',
-    '--minify',
-    '--log-level=error',
-  ],
-  { stdio: 'inherit', cwd: WORKER_DEST, shell }
-);
+for (const args of [['ci', '--ignore-scripts', '--no-audit', '--no-fund'], ['run', 'build']]) {
+  execFileSync(npm, args, { stdio: 'inherit', cwd: WORKER_DEST, shell });
+}
 
 if (!existsSync(path.join(WORKER_DEST, 'dist', 'worker.mjs'))) {
   throw new Error('Worker bundle missing after bundling: resources/worker/dist/worker.mjs');

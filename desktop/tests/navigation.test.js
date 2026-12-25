@@ -36,3 +36,13 @@ test('nothing is local before the server URL is known', () => {
   assert.equal(nav.isLocalUrl(`${LOCAL}/x`, null), false);
   assert.equal(nav.classifyNavigation(`${LOCAL}/x`, null), 'external');
 });
+
+test('only the top frame of the local site may use privileged calls', () => {
+  assert.equal(nav.isTrustedFrame({ url: `${LOCAL}/flareweber/admin`, parent: null }, LOCAL), true);
+  assert.equal(nav.isTrustedFrame({ url: `${LOCAL}/x`, parent: {} }, LOCAL), false);
+  assert.equal(nav.isTrustedFrame({ url: 'https://example.com/', parent: null }, LOCAL), false);
+  assert.equal(nav.isTrustedFrame({ url: `${LOCAL}@example.com/`, parent: null }, LOCAL), false);
+  assert.equal(nav.isTrustedFrame({ url: 'file:///app/loading.html', parent: null }, LOCAL), false);
+  assert.equal(nav.isTrustedFrame({ url: `${LOCAL}/x`, parent: null }, null), false);
+  assert.equal(nav.isTrustedFrame(null, LOCAL), false);
+});

@@ -46,10 +46,6 @@
       <h1>FlareWeber could not start</h1>
       <pre id="message">Something went wrong starting the bundled site.</pre>
     </div>
-    <script>
-      window.flareweber.getStatus().then((s) => {
-        if (s.message) document.getElementById('message').textContent = s.message;
-      });
-    </script>
+    <script src="status-page.js"></script>
   </body>
 </html>

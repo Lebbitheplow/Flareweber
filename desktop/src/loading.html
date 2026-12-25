@@ -67,18 +67,9 @@
     <div class="wrap">
       <div class="spinner"></div>
       <div class="logo">Flare<span>Weber</span></div>
-      <div class="status" id="status">Starting the bundled site...</div>
+      <div class="status" id="message">Starting the bundled site...</div>
       <div class="notice" id="notice"></div>
     </div>
-    <script>
-      const el = document.getElementById('status');
-      const noticeEl = document.getElementById('notice');
-      const render = (s) => {
-        if (s.message) el.textContent = s.message;
-        noticeEl.textContent = s.notice || '';
-      };
-      window.flareweber.getStatus().then(render);
-      window.flareweber.onStatus(render);
-    </script>
+    <script src="status-page.js"></script>
   </body>
 </html>

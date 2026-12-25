@@ -7,9 +7,19 @@ const path = require('path');
 
 const DEFAULT_PORT = 8471;
 
-// Limits the built-in server runs with (publishing and media uploads need
-// more than the CLI defaults).
+// E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED on PHP 8.4, where E_ALL lost
+// E_STRICT (30719 - 8192 - 16384). -d takes no constant expressions. Libraries
+// vendored by Microweber 2.0.23 emit hundreds of deprecations on 8.4.
+const ERROR_REPORTING = 6143;
+
+// The static runtime has no php.ini and PHP then prints errors into the
+// response, which breaks pages and JSON. Send them to the log instead.
+// The limits are there because publishing and media uploads need more than
+// the CLI defaults.
 const PHP_INI_OVERRIDES = [
+  'display_errors=0',
+  'log_errors=1',
+  `error_reporting=${ERROR_REPORTING}`,
   'max_execution_time=0',
   'memory_limit=1024M',
   'upload_max_filesize=64M',
@@ -42,7 +52,7 @@ function persistPort(file, port) {
 
 /**
  * Supervises the bundled PHP runtime serving the bundled Microweber app
- * with PHP's built-in web server on a loopback port. Microweber 2.0.20 is
+ * with PHP's built-in web server on a loopback port. Microweber 2.0.23 is
  * served from the app root (index.php and userfiles/ live there).
  */
 class PhpServer {
@@ -195,4 +205,4 @@ class PhpServer {
   }
 }
 
-module.exports = { PhpServer, phpIniArgs, DEFAULT_PORT, PHP_INI_OVERRIDES };
+module.exports = { PhpServer, phpIniArgs, DEFAULT_PORT, ERROR_REPORTING, PHP_INI_OVERRIDES };

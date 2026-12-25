@@ -3,6 +3,7 @@
 const path = require('path');
 const os = require('os');
 const { app } = require('electron');
+const { WorkspaceStore, workspaceDirs } = require('./workspaces');
 
 const isPackaged = app.isPackaged && !process.argv.includes('--dev');
 
@@ -11,14 +12,14 @@ const bundledRoot = isPackaged
   ? process.resourcesPath
   : path.join(__dirname, '..', 'resources');
 
-// Writable working copy of the Microweber app (user content, uploads, DB).
-const appDir = isPackaged
-  ? path.join(app.getPath('userData'), 'app')
-  : path.join(__dirname, '..', '.dev', 'app');
+// Holds every workspace; the default one lives directly in it.
+const storageRoot = isPackaged ? app.getPath('userData') : path.join(__dirname, '..', '.dev');
+const workspaceStore = new WorkspaceStore(storageRoot);
+// Fixed for the lifetime of the process: switching relaunches the app.
+const workspace = workspaceStore.current();
 
-const dataDir = isPackaged
-  ? path.join(app.getPath('userData'), 'data')
-  : path.join(__dirname, '..', '.dev', 'data');
+// Writable working copy of the Microweber app (user content, uploads, DB).
+const { appDir, dataDir } = workspaceDirs(storageRoot, workspace);
 
 const databaseFile = path.join(dataDir, 'database.sqlite');
 
@@ -48,6 +49,8 @@ const logFile = path.join(dataDir, 'logs', 'php-server.log');
 const credentialsFile = path.join(dataDir, 'admin-credentials.json');
 // Remembers the loopback port so Stripe's registered redirect URI stays valid.
 const portFile = path.join(dataDir, 'port.json');
+// Shared by all workspaces: when GitHub was last asked for a new release.
+const updateStateFile = path.join(storageRoot, 'update-check.json');
 
 function paths() {
   return {
@@ -64,8 +67,9 @@ function paths() {
     logFile,
     credentialsFile,
     portFile,
+    updateStateFile,
     tmpDir: path.join(os.tmpdir(), 'flareweber'),
   };
 }
 
-module.exports = { paths, isPackaged };
+module.exports = { paths, isPackaged, workspace, workspaceStore };

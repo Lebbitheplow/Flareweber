@@ -1,7 +1,7 @@
 {
   "name": "flareweber-site",
   "main": "src/index.ts",
-  "compatibility_date": "2025-09-01",
+  "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },
   "assets": {
@@ -28,6 +28,12 @@
     "SITE_URL": "http://localhost:8787",
     "SITE_DOMAIN": "",
     "CURRENCY": "USD",
-    "FEATURES": "{\"ecommerce\":true,\"forms\":true}"
+    "FEATURES": "{\"ecommerce\":true,\"forms\":true,\"accounts\":true,\"search\":true}",
+    "COMMERCE": "{\"shipping\":{\"enabled\":false,\"zones\":[]},\"tax\":{\"automatic\":false,\"behavior\":\"exclusive\"},\"promotion_codes\":true,\"collect_phone\":false}",
+    "EMAIL_PROVIDER": "none",
+    "EMAIL_FROM": "",
+    "EMAIL_REPLY_TO": "",
+    "EMAIL_NOTIFY": "",
+    "ALT_DOMAINS": ""
   }
 }

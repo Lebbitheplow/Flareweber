@@ -1,0 +1,21 @@
+<!--
+{
+  "name": "Shop by category",
+  "tags": "store collections departments",
+  "use": "eyebrow heading text center",
+  "fields": {
+    "count": "count"
+  },
+  "data": "categories",
+  "defaults": {
+    "eyebrow": "",
+    "heading": "Shop by category",
+    "text": "",
+    "count": 6
+  }
+}
+-->
+<div class="s-in">
+  {{>head}}
+  <div class="s-grid -c3">{{#categories}}<a href="{{url}}">{{#image}}{{img image}}{{/image}}<span class="s-h3">{{title}}</span></a>{{/categories}}</div>
+</div>

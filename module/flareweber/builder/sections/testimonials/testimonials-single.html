@@ -1,0 +1,26 @@
+<!--
+{
+  "name": "One large quote",
+  "tags": "review customer",
+  "fields": {
+    "quote": "quote",
+    "name": "name",
+    "role": "role",
+    "image": "image"
+  },
+  "style": {
+    "space": "l"
+  },
+  "defaults": {
+    "quote": "Add your best customer quote here. One strong sentence says more than ten short ones.",
+    "name": "Customer name",
+    "role": "Their company or town",
+    "image": null
+  }
+}
+-->
+<div class="s-in"><figure class="s-stack -center">
+  <span class="s-badge"><span class="s-ico">{{icon =quote}}</span></span>
+  <blockquote{{e quote}}>{{br quote}}</blockquote>
+  <figcaption class="s-person">{{#image}}{{img image "s-pic"}}{{/image}}<span><b{{e name}}>{{name}}</b>{{#role}}<span class="s-small"{{e role}}>{{role}}</span>{{/role}}</span></figcaption>
+</figure></div>

@@ -1,0 +1,51 @@
+<!--
+{
+  "name": "List of events",
+  "tags": "dates agenda concerts classes",
+  "use": "eyebrow heading text",
+  "fields": {
+    "items": "events"
+  },
+  "defaults": {
+    "eyebrow": "Agenda",
+    "heading": "Coming up",
+    "text": "",
+    "items": [
+      {
+        "when": "12 March",
+        "title": "Name of the event",
+        "text": "Time and place",
+        "link": {
+          "label": "Details",
+          "href": "page:contact"
+        },
+        "image": null
+      },
+      {
+        "when": "2 April",
+        "title": "Name of the event",
+        "text": "Time and place",
+        "link": {
+          "label": "Details",
+          "href": "page:contact"
+        },
+        "image": null
+      },
+      {
+        "when": "20 May",
+        "title": "Name of the event",
+        "text": "Time and place",
+        "link": {
+          "label": "Details",
+          "href": "page:contact"
+        },
+        "image": null
+      }
+    ]
+  }
+}
+-->
+<div class="s-in">
+  {{>head}}
+  <ul>{{#items}}<li{{e}}><span class="when"{{e when}}>{{when}}</span><div><h3 class="s-h3"{{e title}}>{{title}}</h3>{{#text}}<p class="s-text"{{e text}}>{{br text}}</p>{{/text}}</div>{{btn link "s-link"}}</li>{{/items}}</ul>
+</div>

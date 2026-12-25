@@ -66,24 +66,47 @@ export async function getCartId(
   return { id, setCookie: buildCookie(CART_COOKIE, signed, CART_MAX_AGE, isSecureRequest(c)) }
 }
 
-/** Customer session payload is `${customerId}:${expiresAtSeconds}`. */
-export function parseCustomerSession(value: string | null, nowSeconds: number): number | null {
+export type CustomerSession = {
+  id: number
+  /** Milliseconds, or null for cookies issued before this field existed. */
+  issuedAt: number | null
+}
+
+/**
+ * Customer session payload: `${customerId}:${expiresAtSeconds}:${issuedAtMs}`.
+ * Cookies from older deployments have no issue time.
+ */
+export function parseCustomerSession(value: string | null, nowSeconds: number): CustomerSession | null {
   if (!value) return null
-  const match = /^(\d{1,12}):(\d{1,12})$/.exec(value)
+  const match = /^(\d{1,12}):(\d{1,12})(?::(\d{1,15}))?$/.exec(value)
   if (!match) return null
   const id = Number(match[1])
   const expiresAt = Number(match[2])
   if (!Number.isSafeInteger(id) || id <= 0 || expiresAt <= nowSeconds) return null
-  return id
+  return { id, issuedAt: match[3] === undefined ? null : Number(match[3]) }
+}
+
+/** SQLite and ISO timestamps are both UTC. */
+export function parseUtc(value: string): number {
+  return Date.parse(/[Tt]/.test(value) ? value : `${value.replace(' ', 'T')}Z`)
+}
+
+/** A session stops working once the password changed after it was issued. */
+export function sessionStillValid(session: CustomerSession, passwordChangedAt: string | null): boolean {
+  if (!passwordChangedAt) return true
+  if (session.issuedAt === null) return false
+  const changed = parseUtc(passwordChangedAt)
+  return Number.isFinite(changed) && session.issuedAt >= changed
 }
 
 export async function customerSessionCookie(
   c: Context<Env>,
   secret: string,
-  customerId: number
+  customerId: number,
+  issuedAtMs: number = Date.now()
 ): Promise<string> {
-  const expiresAt = Math.floor(Date.now() / 1000) + CUSTOMER_MAX_AGE
-  const signed = await signValue(`${customerId}:${expiresAt}`, secret)
+  const expiresAt = Math.floor(issuedAtMs / 1000) + CUSTOMER_MAX_AGE
+  const signed = await signValue(`${customerId}:${expiresAt}:${issuedAtMs}`, secret)
   return buildCookie(CUSTOMER_COOKIE, signed, CUSTOMER_MAX_AGE, isSecureRequest(c))
 }
 
@@ -91,7 +114,7 @@ export function clearCustomerCookie(c: Context<Env>): string {
   return buildCookie(CUSTOMER_COOKIE, '', 0, isSecureRequest(c))
 }
 
-export async function customerIdFromRequest(c: Context<Env>, secret: string): Promise<number | null> {
+export async function customerSessionFromRequest(c: Context<Env>, secret: string): Promise<CustomerSession | null> {
   const value = await verifySignedValue(readCookie(c.req.header('cookie'), CUSTOMER_COOKIE), secret)
   return parseCustomerSession(value, Math.floor(Date.now() / 1000))
 }

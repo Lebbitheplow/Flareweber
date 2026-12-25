@@ -1,0 +1,45 @@
+<!--
+{
+  "name": "Quotes you swipe through",
+  "tags": "reviews carousel slider customers",
+  "use": "eyebrow heading text",
+  "fields": {
+    "items": "quotes"
+  },
+  "defaults": {
+    "eyebrow": "",
+    "heading": "Kind words",
+    "text": "",
+    "items": [
+      {
+        "quote": "Add a quote from a happy customer here.",
+        "name": "Customer name",
+        "role": "",
+        "image": null
+      },
+      {
+        "quote": "Another customer, another short quote.",
+        "name": "Customer name",
+        "role": "",
+        "image": null
+      },
+      {
+        "quote": "You can add as many as you like.",
+        "name": "Customer name",
+        "role": "",
+        "image": null
+      },
+      {
+        "quote": "Visitors swipe sideways to read them all.",
+        "name": "Customer name",
+        "role": "",
+        "image": null
+      }
+    ]
+  }
+}
+-->
+<div class="s-in">
+  {{>head}}
+  <div class="s-scroller" tabindex="0" role="group" aria-label="Quotes">{{#items}}<figure class="s-card s-quote"{{e}}><blockquote{{e quote}}>{{br quote}}</blockquote><figcaption class="s-person">{{#image}}{{img image "s-pic"}}{{/image}}<span><b{{e name}}>{{name}}</b>{{#role}}<span class="s-small"{{e role}}>{{role}}</span>{{/role}}</span></figcaption></figure>{{/items}}</div>
+</div>

@@ -1,0 +1,48 @@
+{
+ "name": "Shop",
+ "description": "All your products, page by page.",
+ "title": "Shop",
+ "order": 13,
+ "kind": "shop",
+ "sections": [
+  {
+   "type": "shop-listing",
+   "props": {
+    "heading": "Shop",
+    "columns": "3",
+    "buttons": true,
+    "text": ""
+   }
+  },
+  {
+   "type": "features-grid",
+   "props": {
+    "items": [
+     {
+      "icon": "truck",
+      "title": "Fast shipping",
+      "text": "Say how long it takes."
+     },
+     {
+      "icon": "undo-2",
+      "title": "Easy returns",
+      "text": "Say how it works."
+     },
+     {
+      "icon": "credit-card",
+      "title": "Safe payment",
+      "text": "Say which cards you take."
+     }
+    ],
+    "eyebrow": "",
+    "heading": "",
+    "text": "",
+    "center": false
+   },
+   "style": {
+    "tone": "soft",
+    "space": "s"
+   }
+  }
+ ]
+}

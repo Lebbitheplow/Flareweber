@@ -1,0 +1,39 @@
+<!--
+{
+  "name": "Team with photos",
+  "tags": "people staff about",
+  "use": "eyebrow heading text center",
+  "fields": {
+    "items": "people"
+  },
+  "defaults": {
+    "eyebrow": "",
+    "heading": "Meet the team",
+    "text": "",
+    "items": [
+      {
+        "image": null,
+        "name": "First name",
+        "role": "What they do",
+        "text": ""
+      },
+      {
+        "image": null,
+        "name": "First name",
+        "role": "What they do",
+        "text": ""
+      },
+      {
+        "image": null,
+        "name": "First name",
+        "role": "What they do",
+        "text": ""
+      }
+    ]
+  }
+}
+-->
+<div class="s-in">
+  {{>head}}
+  <div class="s-grid -c3">{{#items}}<div class="member"{{e}}>{{#image}}{{img image "s-pic"}}{{/image}}{{^image}}<span class="blank">{{icon =user-round}}</span>{{/image}}<div><h3 class="s-h3"{{e name}}>{{name}}</h3>{{#role}}<p class="s-text"{{e role}}>{{role}}</p>{{/role}}</div>{{#text}}<p class="s-small"{{e text}}>{{br text}}</p>{{/text}}</div>{{/items}}</div>
+</div>

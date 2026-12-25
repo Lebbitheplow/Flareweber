@@ -6,9 +6,15 @@ on:
     tags: ['v*']
 
 env:
-  # Microweber 2.0.20 requires ext-intl and ext-sodium (composer.json); the
-  # rest is what Laravel, the media library and the FlareWeber compiler use.
-  PHP_EXTENSIONS: bcmath,bz2,ctype,curl,dom,exif,fileinfo,gd,iconv,intl,mbstring,openssl,pdo,pdo_sqlite,session,simplexml,sodium,sqlite3,tokenizer,xml,xmlwriter,zip,zlib
+  # Microweber 2.0.23 requires ext-intl, ext-sodium and ext-bcmath
+  # (composer.json); the rest is what Laravel, the media library and the
+  # FlareWeber compiler use. mbregex is part of mbstring everywhere but in
+  # static builds, and Microweber does not boot without it.
+  PHP_EXTENSIONS: bcmath,bz2,ctype,curl,dom,exif,fileinfo,filter,gd,iconv,intl,mbregex,mbstring,openssl,pdo,pdo_sqlite,session,simplexml,sodium,sqlite3,tokenizer,xml,xmlreader,xmlwriter,zip,zlib
+  STATIC_PHP_VERSION: 3.0.1
+
+permissions:
+  contents: read
 
 jobs:
   desktop:
@@ -24,15 +30,15 @@ jobs:
             target: --mac
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
 
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.3'
+          php-version: '8.4'
           extensions: intl, sodium, gd, zip, bcmath, mbstring, curl
           tools: composer
           coverage: none
@@ -45,16 +51,29 @@ jobs:
         run: node scripts/prepare-app.mjs
         working-directory: desktop
 
+      # static-php-cli v3 (now called StaticPHP): the self-contained spc binary
+      # replaces the git checkout, and build:php-cli downloads what it needs.
       - name: Build static PHP CLI (Linux / macOS)
         if: runner.os != 'Windows'
+        env:
+          # Raises the API rate limit for the source downloads.
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          git clone --depth 1 https://github.com/crazywhalecc/static-php-cli.git /tmp/static-php-cli
-          cd /tmp/static-php-cli
-          composer install --no-dev -a --no-interaction
-          bin/spc doctor --auto-fix
-          bin/spc download --with-php=8.3 --for-extensions="$PHP_EXTENSIONS" --prefer-pre-built
-          bin/spc build "$PHP_EXTENSIONS" --build-cli
+          case "$RUNNER_OS-$RUNNER_ARCH" in
+            Linux-X64) SPC=spc-linux-x86_64 ;;
+            Linux-ARM64) SPC=spc-linux-aarch64 ;;
+            macOS-X64) SPC=spc-macos-x86_64 ;;
+            macOS-ARM64) SPC=spc-macos-aarch64 ;;
+            *) echo "::error::no spc binary for $RUNNER_OS-$RUNNER_ARCH"; exit 1 ;;
+          esac
+          mkdir -p "$RUNNER_TEMP/spc"
+          cd "$RUNNER_TEMP/spc"
+          curl -fsSL --retry 3 -o spc.tar.gz \
+            "https://github.com/crazywhalecc/static-php-cli/releases/download/$STATIC_PHP_VERSION/$SPC.tar.gz"
+          tar -xzf spc.tar.gz
+          ./spc doctor --auto-fix
+          ./spc build:php-cli "$PHP_EXTENSIONS" --dl-with-php=8.4 --dl-prefer-binary --dl-retry=3
           mkdir -p "$GITHUB_WORKSPACE/desktop/resources/php"
           cp buildroot/bin/php "$GITHUB_WORKSPACE/desktop/resources/php/php"
           chmod +x "$GITHUB_WORKSPACE/desktop/resources/php/php"
@@ -77,27 +96,41 @@ jobs:
             PHP_BIN=resources/php/php
             PHP_ARGS=()
           fi
-          for f in "$PHP_BIN" resources/microweber/artisan resources/worker/dist/worker.mjs; do
-            if [ ! -f "$f" ]; then
+          for f in "$PHP_BIN" resources/microweber/artisan resources/worker/dist/worker.mjs resources/worker/migrations; do
+            if [ ! -e "$f" ]; then
               echo "::error::bundled payload is missing $f"
               exit 1
             fi
           done
-          "$PHP_BIN" "${PHP_ARGS[@]}" -r 'foreach (["intl","sodium","pdo_sqlite","gd","zip","mbstring","curl","openssl"] as $e) { if (!extension_loaded($e)) { fwrite(STDERR, "missing ext $e\n"); exit(1); } } echo "PHP ", PHP_VERSION, " ok\n";'
-          grep -q '^2\.0\.20$' resources/microweber/version.txt
+          "$PHP_BIN" "${PHP_ARGS[@]}" -r 'foreach (["intl","sodium","pdo_sqlite","gd","zip","mbstring","curl","openssl","bcmath","xmlreader"] as $e) { if (!extension_loaded($e)) { fwrite(STDERR, "missing ext $e\n"); exit(1); } } echo "PHP ", PHP_VERSION, " ok\n";'
+          grep -q '^2\.0\.23$' resources/microweber/version.txt
+          # Extension names are not the whole story: boot the bundled app with
+          # the bundled runtime.
+          PHP_BIN="$PWD/$PHP_BIN"
+          if [ "$RUNNER_OS" = "Windows" ]; then PHP_ARGS=(-c "$PWD/resources/php/php.ini"); fi
+          (cd resources/microweber && "$PHP_BIN" "${PHP_ARGS[@]}" artisan --version)
 
       - name: Install desktop deps
         run: npm ci
         working-directory: desktop
 
+      # The update notice compares the packaged version with the release tag.
+      - name: Set version from tag
+        if: github.ref_type == 'tag'
+        shell: bash
+        run: npm version --no-git-tag-version --allow-same-version "${GITHUB_REF_NAME#v}"
+        working-directory: desktop
+
+      # --publish never: electron-builder would otherwise try to publish by
+      # itself on tags; the release job below does that once for all targets.
       - name: Build installers
-        run: npm run build -- ${{ matrix.target }}
+        run: npm run build -- ${{ matrix.target }} --publish never
         working-directory: desktop
         env:
           # Unsigned builds; add signing secrets before enabling notarisation.
           CSC_IDENTITY_AUTO_DISCOVERY: false
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: flareweber-desktop-${{ matrix.os }}
           path: |
@@ -106,3 +139,30 @@ jobs:
             desktop/dist/*.exe
             desktop/dist/*.dmg
           if-no-files-found: error
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: desktop
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: flareweber-desktop-*
+          path: installers
+          merge-multiple: true
+
+      - name: Attach installers to the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if ! gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            # A tag such as v1.0.0-beta.1 must not become the latest release.
+            case "$GITHUB_REF_NAME" in *-*) FLAGS=(--prerelease) ;; *) FLAGS=() ;; esac
+            gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes \
+              --title "FlareWeber ${GITHUB_REF_NAME#v}" "${FLAGS[@]}"
+          fi
+          find installers -type f -print0 | xargs -0 gh release upload "$GITHUB_REF_NAME" --clobber

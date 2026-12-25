@@ -8,15 +8,18 @@
     "build": "esbuild src/index.ts --bundle --format=esm --platform=neutral --outfile=dist/worker.mjs --minify",
     "bundle": "npm run build",
     "typecheck": "tsc --noEmit -p .",
-    "test": "esbuild tests/entry.ts --bundle --format=esm --platform=neutral --outfile=node_modules/.cache/fw-tests/entry.mjs --log-level=warning && node --test tests/*.test.mjs",
+    "test": "npm run test:build && node --test tests/*.test.mjs",
+    "test:build": "esbuild tests/entry.ts --bundle --format=esm --platform=neutral --outfile=node_modules/.cache/fw-tests/entry.mjs --log-level=warning && esbuild src/index.ts --bundle --format=esm --platform=neutral --outfile=node_modules/.cache/fw-tests/worker.mjs --log-level=warning",
     "db:migrate:local": "wrangler d1 execute flareweber-site-db --local --file=./schema.sql && for f in migrations/*.sql; do wrangler d1 execute flareweber-site-db --local --file=$f; done"
   },
   "dependencies": {
-    "hono": "^4.6.0"
+    "hono": "^5.0.5"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20260918.1",
-    "typescript": "^5.5.0",
-    "wrangler": "^4.0.0"
+    "@cloudflare/workers-types": "^5.20261223.1",
+    "esbuild": "^0.28.2",
+    "miniflare": "^5.20261217.1",
+    "typescript": "^7.1.2",
+    "wrangler": "^4.177.0"
   }
 }

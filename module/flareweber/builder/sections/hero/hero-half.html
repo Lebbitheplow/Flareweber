@@ -1,0 +1,31 @@
+<!--
+{
+  "name": "Photo fills half the screen",
+  "tags": "image edge bold",
+  "use": "eyebrow heading text primary secondary image reverse",
+  "style": {
+    "space": "none",
+    "tone": "soft"
+  },
+  "defaults": {
+    "eyebrow": "Our story",
+    "heading": "Made with care, close to home",
+    "text": "Tell people where you are from and what makes your work special.",
+    "primary": {
+      "label": "Read our story",
+      "href": "page:about"
+    },
+    "secondary": {
+      "label": "",
+      "href": ""
+    },
+    "image": "photo:trades-pottery-wheel"
+  }
+}
+-->
+<div class="half{{#reverse}} -reverse{{/reverse}}">
+  {{img image "s-pic"}}
+  <div class="s-stack">
+    {{>intro}}
+  </div>
+</div>

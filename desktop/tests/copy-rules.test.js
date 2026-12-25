@@ -28,6 +28,8 @@ test('upgrade copy preserves user data and installer-written config', () => {
     'storage/database.sqlite',
     'storage/app/flareweber/logs/x.log',
     'storage/logs/laravel.log',
+    'storage/framework/sessions/abc',
+    'storage/oauth-private.key',
     'config/app.php',
     'config/database.php',
     'config/microweber.php',
@@ -47,8 +49,21 @@ test('upgrade copy preserves user data and installer-written config', () => {
   for (const rel of refreshed) assert.equal(rules.shouldSkip(rel, list), false, rel);
 });
 
-test('the flareweber module directory is wiped before an upgrade copy', () => {
-  assert.deepEqual(rules.UPGRADE_REFRESH, ['userfiles/modules/flareweber']);
+test('code and compiled caches are wiped before an upgrade copy', () => {
+  for (const rel of ['userfiles/modules/flareweber', 'vendor', 'src', 'bootstrap/cache', 'storage/framework/views']) {
+    assert.ok(rules.UPGRADE_REFRESH.includes(rel), rel);
+  }
+});
+
+test('nothing that is wiped holds or contains preserved data', () => {
+  const list = rules.skipListFor({ firstCopy: false });
+  const userData = [...list, 'userfiles', 'userfiles/modules', 'userfiles/templates', 'config', 'storage'];
+  for (const wiped of rules.UPGRADE_REFRESH) {
+    assert.equal(rules.shouldSkip(wiped, list), false, wiped);
+    for (const kept of userData) {
+      assert.equal(kept === wiped || kept.startsWith(`${wiped}/`), false, `${wiped} would remove ${kept}`);
+    }
+  }
 });
 
 test('accepts Windows separators and leading ./', () => {
@@ -69,4 +84,6 @@ test('copyPlan decides between first copy, upgrade and no-op', () => {
   assert.deepEqual(rules.copyPlan({ installedAt: 'x' }, 'v1', true), { copy: true, firstCopy: false });
   // Marker says copied but the app directory is gone: treat as a first copy.
   assert.deepEqual(rules.copyPlan({ copied: 'v1' }, 'v1', false), { copy: true, firstCopy: true });
+  // A directory without a marker is a first copy that was interrupted.
+  assert.deepEqual(rules.copyPlan(null, 'v1', true), { copy: true, firstCopy: true });
 });

@@ -30,4 +30,12 @@ function classifyNavigation(url, localUrl) {
   return 'deny';
 }
 
-module.exports = { isLocalUrl, isHttpUrl, classifyNavigation };
+/**
+ * May this frame use the privileged IPC calls? `frame` is event.senderFrame,
+ * which is null when the page has already navigated away.
+ */
+function isTrustedFrame(frame, localUrl) {
+  return Boolean(frame && !frame.parent && isLocalUrl(frame.url, localUrl));
+}
+
+module.exports = { isTrustedFrame, isLocalUrl, isHttpUrl, classifyNavigation };

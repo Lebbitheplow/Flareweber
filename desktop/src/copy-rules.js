@@ -20,13 +20,39 @@ const UPGRADE_SKIP = [
   'storage/database.sqlite',
   'storage/app',
   'storage/logs',
+  'storage/framework/sessions',
+  'storage/oauth-private.key',
+  'storage/oauth-public.key',
   'config/app.php',
   'config/database.php',
   'config/microweber.php',
 ];
 
-// Wiped before an upgrade copy so files removed upstream do not linger.
-const UPGRADE_REFRESH = ['userfiles/modules/flareweber'];
+// Wiped before an upgrade copy: directories that only ever hold shipped code,
+// so files removed upstream do not linger, and caches compiled from the old
+// code. Nothing here may contain user data (see UPGRADE_SKIP).
+// docker/entrypoint.sh keeps the same lists for the container install.
+const UPGRADE_REFRESH = [
+  'userfiles/modules/flareweber',
+  'vendor',
+  'src',
+  'app',
+  'resources',
+  'routes',
+  'database/migrations',
+  'bootstrap/cache',
+  'storage/framework/cache',
+  'storage/framework/views',
+];
+
+// Laravel needs these to exist, but electron-builder drops empty directories
+// from the bundle and an upgrade wipes some of them.
+const REQUIRED_DIRS = [
+  'bootstrap/cache',
+  'storage/framework/cache/data',
+  'storage/framework/sessions',
+  'storage/framework/views',
+];
 
 function skipListFor({ firstCopy }) {
   return firstCopy ? [...ALWAYS_SKIP] : [...ALWAYS_SKIP, ...UPGRADE_SKIP];
@@ -56,13 +82,17 @@ function shouldSkip(relPath, skipList) {
 function copyPlan(marker, bundleId, appExists) {
   const upToDate = Boolean(appExists && marker && marker.copied === bundleId);
   if (upToDate) return { copy: false, firstCopy: false };
-  return { copy: true, firstCopy: !appExists };
+  // Without a marker an existing directory is a first copy that never
+  // finished. Treating it as an upgrade would skip the config files it still
+  // lacks.
+  return { copy: true, firstCopy: !appExists || !marker };
 }
 
 module.exports = {
   ALWAYS_SKIP,
   UPGRADE_SKIP,
   UPGRADE_REFRESH,
+  REQUIRED_DIRS,
   skipListFor,
   shouldSkip,
   copyPlan,

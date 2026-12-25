@@ -1,0 +1,10 @@
+<header class="s-header -{{layout}}{{#sticky}} -sticky{{/sticky}}" data-tone="{{tone}}">
+  <div class="bar">
+    <a class="s-brand" href="{{home}}">{{#logo}}{{img logo}}{{/logo}}{{^logo}}{{name}}{{/logo}}</a>
+    <nav class="s-nav" aria-label="Main">{{>menu}}</nav>
+    <div class="tools">{{#search}}<a class="tool" href="/search/" aria-label="Search">{{icon =search}}</a>{{/search}}{{#account}}<a class="tool" href="/account/" aria-label="Your account">{{icon =user-round}}</a>{{/account}}
+      <details class="s-burger"><summary aria-label="Menu"><span class="open">{{icon =menu}}</span><span class="close">{{icon =x}}</span></summary><div class="sheet"><nav class="s-nav" aria-label="Main">{{>menu}}</nav>{{btn button}}</div></details>
+    </div>
+    {{btn button "s-btn -small"}}
+  </div>
+</header>

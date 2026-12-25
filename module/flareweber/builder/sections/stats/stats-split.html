@@ -1,0 +1,47 @@
+<!--
+{
+  "name": "Text with large numbers",
+  "tags": "facts figures results",
+  "use": "eyebrow heading text button",
+  "fields": {
+    "items": "facts"
+  },
+  "style": {
+    "tone": "brand"
+  },
+  "defaults": {
+    "eyebrow": "",
+    "heading": "The numbers tell the story",
+    "text": "Say what is behind the numbers, or what you want to reach next.",
+    "button": {
+      "label": "",
+      "href": ""
+    },
+    "items": [
+      {
+        "title": "15",
+        "text": "years in business"
+      },
+      {
+        "title": "300",
+        "text": "finished projects"
+      },
+      {
+        "title": "12",
+        "text": "towns we work in"
+      },
+      {
+        "title": "6",
+        "text": "people on the team"
+      }
+    ]
+  }
+}
+-->
+<div class="s-in"><div class="s-split">
+  <div class="s-stack">
+      {{>copy}}
+      {{>more}}
+  </div>
+  <ul class="facts">{{#items}}<li{{e}}><b{{e title}}>{{title}}</b><span class="s-text"{{e text}}>{{text}}</span></li>{{/items}}</ul>
+</div></div>

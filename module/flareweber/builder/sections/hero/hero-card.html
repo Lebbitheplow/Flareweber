@@ -1,0 +1,27 @@
+<!--
+{
+  "name": "Wide photo with a text card",
+  "tags": "image overlap",
+  "use": "eyebrow heading text primary secondary image",
+  "defaults": {
+    "eyebrow": "Now open",
+    "heading": "Come in and stay a while",
+    "text": "Tell visitors what they will find and when they can come by.",
+    "primary": {
+      "label": "Opening hours",
+      "href": "page:contact"
+    },
+    "secondary": {
+      "label": "",
+      "href": ""
+    },
+    "image": "photo:home-curved-sofa"
+  }
+}
+-->
+<div class="s-in -wide">
+  <div class="frame">{{img image "s-pic"}}</div>
+  <div class="panel"><div class="s-stack">
+    {{>intro}}
+  </div></div>
+</div>

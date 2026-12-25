@@ -1,0 +1,48 @@
+<!--
+{
+  "name": "Photo grid",
+  "tags": "images pictures portfolio",
+  "use": "eyebrow heading text center",
+  "fields": {
+    "items": "photos",
+    "columns": "columns"
+  },
+  "defaults": {
+    "eyebrow": "",
+    "heading": "A look inside",
+    "text": "",
+    "center": true,
+    "columns": "3",
+    "items": [
+      {
+        "image": "photo:home-curved-sofa",
+        "caption": ""
+      },
+      {
+        "image": "photo:food-fruit-flatlay",
+        "caption": ""
+      },
+      {
+        "image": "photo:trades-carpenter-hands",
+        "caption": ""
+      },
+      {
+        "image": "photo:trades-pottery-wheel",
+        "caption": ""
+      },
+      {
+        "image": "photo:home-plants-by-window",
+        "caption": ""
+      },
+      {
+        "image": "photo:office-team-hands-laptops",
+        "caption": ""
+      }
+    ]
+  }
+}
+-->
+<div class="s-in">
+  {{>head}}
+  <div class="s-grid -c{{columns}}">{{#items}}<figure{{e}}>{{img image "s-pic -square"}}{{#caption}}<figcaption class="s-small"{{e caption}}>{{caption}}</figcaption>{{/caption}}</figure>{{/items}}</div>
+</div>

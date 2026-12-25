@@ -1,0 +1,358 @@
+{
+ "name": "App or software",
+ "description": "Explain a product, show the plans and collect sign-ups.",
+ "order": 8,
+ "design": {
+  "palette": "soft-lilac",
+  "fonts": {
+   "heading": "space-grotesk",
+   "body": "inter",
+   "weight": "600"
+  },
+  "radius": "l",
+  "buttons": "solid",
+  "pill": false,
+  "size": "m",
+  "header": {
+   "layout": "left",
+   "sticky": true,
+   "tone": "base",
+   "search": false,
+   "account": false,
+   "button": {
+    "label": "Try it free",
+    "href": "page:contact"
+   }
+  },
+  "footer": {
+   "layout": "columns",
+   "tone": "soft",
+   "text": "Your week, in one place.",
+   "copyright": "",
+   "social": [],
+   "contact": [
+    {
+     "icon": "mail",
+     "text": "hello@example.com",
+     "href": "mailto:hello@example.com"
+    },
+    {
+     "icon": "phone",
+     "text": "+1 555 0100",
+     "href": "tel:+15550100"
+    }
+   ]
+  }
+ },
+ "pages": [
+  {
+   "slug": "home",
+   "title": "Home",
+   "sections": [
+    {
+     "type": "hero-center",
+     "props": {
+      "eyebrow": "New: shared lists",
+      "heading": "Plan your week in ten minutes",
+      "text": "{name} puts tasks, notes and appointments in one place, so your head can take the evening off.",
+      "primary": {
+       "label": "Try it free",
+       "href": "page:contact"
+      },
+      "secondary": {
+       "label": "See the plans",
+       "href": "page:pricing"
+      },
+      "note": "Free for 14 days. No card needed."
+     }
+    },
+    {
+     "type": "content-wide",
+     "props": {
+      "image": "photo:tech-laptop-side",
+      "caption": ""
+     }
+    },
+    {
+     "type": "features-cards",
+     "props": {
+      "eyebrow": "Features",
+      "heading": "Everything you need, nothing you do not",
+      "center": true,
+      "items": [
+       {
+        "icon": "list-checks",
+        "title": "Lists that think along",
+        "text": "Unfinished tasks move to tomorrow on their own."
+       },
+       {
+        "icon": "calendar",
+        "title": "One calendar",
+        "text": "Work, family and football practice side by side."
+       },
+       {
+        "icon": "bell",
+        "title": "Quiet reminders",
+        "text": "One nudge at the right moment."
+       },
+       {
+        "icon": "users",
+        "title": "Share a list",
+        "text": "With your team or your flatmates."
+       },
+       {
+        "icon": "wifi-off",
+        "title": "Works offline",
+        "text": "On the train, on the plane, in the basement."
+       },
+       {
+        "icon": "lock",
+        "title": "Private",
+        "text": "Your data belongs to you and leaves with you."
+       }
+      ],
+      "text": ""
+     }
+    },
+    {
+     "type": "content-checks",
+     "props": {
+      "eyebrow": "For teams",
+      "heading": "Fewer meetings, more finished",
+      "text": "See who is doing what without asking.",
+      "image": "photo:office-hands-laptop-plans",
+      "button": {
+       "label": "Talk to us",
+       "href": "page:contact"
+      },
+      "items": [
+       {
+        "text": "Shared boards for every project"
+       },
+       {
+        "text": "Comments right where the work is"
+       },
+       {
+        "text": "A weekly summary by email"
+       }
+      ],
+      "reverse": false
+     }
+    },
+    {
+     "type": "testimonials-cards",
+     "props": {
+      "heading": "What people say",
+      "center": true,
+      "items": [
+       {
+        "quote": "Ask a happy customer for one or two sentences and put them here. Real words work better than polished ones.",
+        "name": "Customer name",
+        "role": "How they use it"
+       },
+       {
+        "quote": "Ask a happy customer for one or two sentences and put them here. Real words work better than polished ones.",
+        "name": "Customer name",
+        "role": "How they use it"
+       },
+       {
+        "quote": "Ask a happy customer for one or two sentences and put them here. Real words work better than polished ones.",
+        "name": "Customer name",
+        "role": "How they use it"
+       }
+      ],
+      "eyebrow": "",
+      "text": ""
+     }
+    },
+    {
+     "type": "faq-list",
+     "props": {
+      "heading": "Questions",
+      "center": true,
+      "items": [
+       {
+        "title": "Can I try it first?",
+        "text": "Yes, for 14 days with everything included."
+       },
+       {
+        "title": "What happens to my data if I leave?",
+        "text": "You download it with one click and we delete the rest."
+       },
+       {
+        "title": "Is there an app for my phone?",
+        "text": "Say here which phones and computers you support."
+       }
+      ],
+      "eyebrow": "",
+      "text": ""
+     }
+    },
+    {
+     "type": "cta-card",
+     "props": {
+      "heading": "Start with next week",
+      "text": "Set up in two minutes.",
+      "primary": {
+       "label": "Try it free",
+       "href": "page:contact"
+      },
+      "eyebrow": "",
+      "secondary": {
+       "label": "",
+       "href": ""
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "pricing",
+   "title": "Pricing",
+   "sections": [
+    {
+     "type": "pricing-cards",
+     "props": {
+      "eyebrow": "Pricing",
+      "heading": "Simple plans, cancel any time",
+      "center": true,
+      "items": [
+       {
+        "title": "Free",
+        "price": "$0",
+        "per": "",
+        "text": "For one person",
+        "items": [
+         {
+          "text": "Up to 5 lists"
+         },
+         {
+          "text": "One calendar"
+         },
+         {
+          "text": "Help by email"
+         }
+        ],
+        "button": {
+         "label": "Start free",
+         "href": "page:contact"
+        },
+        "flag": ""
+       },
+       {
+        "title": "Plus",
+        "price": "$8",
+        "per": "a month",
+        "text": "For busy people",
+        "items": [
+         {
+          "text": "Unlimited lists"
+         },
+         {
+          "text": "All calendars"
+         },
+         {
+          "text": "Works offline"
+         },
+         {
+          "text": "Shared lists"
+         }
+        ],
+        "button": {
+         "label": "Choose Plus",
+         "href": "page:contact"
+        },
+        "flag": "Most popular"
+       },
+       {
+        "title": "Team",
+        "price": "$14",
+        "per": "per person a month",
+        "text": "For small teams",
+        "items": [
+         {
+          "text": "Everything in Plus"
+         },
+         {
+          "text": "Team boards"
+         },
+         {
+          "text": "Weekly summary"
+         },
+         {
+          "text": "Help by phone"
+         }
+        ],
+        "button": {
+         "label": "Choose Team",
+         "href": "page:contact"
+        },
+        "flag": ""
+       }
+      ],
+      "text": ""
+     }
+    },
+    {
+     "type": "faq-pairs",
+     "props": {
+      "heading": "About paying",
+      "items": [
+       {
+        "title": "Can I change plans?",
+        "text": "Any time. You only pay the difference."
+       },
+       {
+        "title": "Is there a discount for a full year?",
+        "text": "Yes, two months are free."
+       },
+       {
+        "title": "Which payment methods do you take?",
+        "text": "List them here."
+       },
+       {
+        "title": "Do you support nonprofits?",
+        "text": "Write to us, we have a special plan."
+       }
+      ],
+      "eyebrow": "",
+      "text": "",
+      "center": false
+     },
+     "style": {
+      "tone": "soft"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "contact",
+   "title": "Contact",
+   "sections": [
+    {
+     "type": "hero-form",
+     "props": {
+      "eyebrow": "Get started",
+      "heading": "Get your account",
+      "text": "Leave your email and we send you everything you need.",
+      "items": [
+       {
+        "text": "Ready in two minutes"
+       },
+       {
+        "text": "Free for 14 days"
+       },
+       {
+        "text": "No card needed"
+       }
+      ],
+      "formtitle": "Try {name}",
+      "send": "Send me access",
+      "phone": false,
+      "question": ""
+     }
+    }
+   ]
+  }
+ ]
+}

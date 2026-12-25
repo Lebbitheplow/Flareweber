@@ -136,6 +136,28 @@ class HtmlCompilerTest extends TestCase
         $this->assertStringContainsString('<title>Home</title>', HtmlDocument::serialize($layout), 'layout is not mutated');
     }
 
+    public function testDerivedPagesKeepHeaderAndFooterOfThemesThatMarkContentDifferently(): void
+    {
+        $layout = HtmlDocument::parse('<html><head><title>Home</title></head><body><nav>Menu</nav>'
+            . '<div class="edit main-content" data-layout-container rel="content" field="content"><h1>Welcome</h1></div>'
+            . '<div class="edit" rel="module" field="layout-footer-skin-19">Footer</div></body></html>');
+        $out = HtmlDocument::serialize($this->compiler()->deriveFromLayout($layout, 'Search', '<div id="fw-search"></div>'));
+
+        $this->assertStringContainsString('<nav>Menu</nav>', $out);
+        $this->assertStringContainsString('Footer', $out);
+        $this->assertStringContainsString('<div id="fw-search"></div>', $out);
+        $this->assertStringNotContainsString('Welcome', $out);
+    }
+
+    public function testPremiumLayoutNoticesAreRemoved(): void
+    {
+        $out = $this->compiler()->cleanHtml('<html><body><p>Kept</p>'
+            . '<div class="mw-layout-notification-premim-version alert">This layout is part of the premium version</div></body></html>');
+
+        $this->assertStringContainsString('Kept', $out);
+        $this->assertStringNotContainsString('premium', $out);
+    }
+
     public function testInjectScriptsAppendsToBody(): void
     {
         $doc = HtmlDocument::parse('<html><head></head><body><p>x</p></body></html>');

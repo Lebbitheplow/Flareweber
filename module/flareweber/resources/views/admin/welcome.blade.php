@@ -6,8 +6,14 @@
 
   var PERMISSIONS = [
     "Account: Workers Scripts Edit", "Account: D1 Edit", "Account: Workers R2 Storage Edit", "Account: Account Settings Read",
-    "Zone: Zone Read", "Zone: DNS Edit", "Zone: Workers Routes Edit", "Zone: SSL and Certificates Edit (all zones)"
+    "Zone: Zone Read", "Zone: DNS Edit", "Zone: Workers Routes Edit", "Zone: SSL and Certificates Edit (all zones)",
+    "Account: Email Sending Edit (optional, only when this site sends email through Cloudflare)"
   ];
+
+  /* Cloudflare fills in its form from this; the email permission has to be added by hand. */
+  var TOKEN_FORM = "https://dash.cloudflare.com/profile/api-tokens?permissionGroupKeys=" + encodeURIComponent(JSON.stringify([
+    ["workers_scripts", "edit"], ["d1", "edit"], ["workers_r2", "edit"], ["account_settings", "read"], ["zone", "read"], ["dns", "edit"], ["workers_routes", "edit"], ["ssl_and_certificates", "edit"]
+  ].map(function (k) { return { key: k[0], type: k[1] }; }))) + "&accountId=" + encodeURIComponent("*") + "&zoneId=all&name=FlareWeber";
 
   /* ---------- account picker (token flow and OAuth flow share it) ---------- */
 
@@ -30,7 +36,7 @@
   FW.pickAccount = pickAccount;
 
   function afterConnect(next) {
-    return FW.loadCloudflare().then(function () { FW.go(next); });
+    return Promise.all([FW.loadCloudflare(), FW.loadSites()]).then(function () { FW.go(next); });
   }
 
   /* ---------- welcome / connect ---------- */
@@ -38,16 +44,16 @@
   FW.route(/^#\/welcome(\/add)?$/, function (m) {
     var adding = !!m[1];
     var cf = FW.state.cf || {};
-    var next = adding ? "#/cloudflare" : "#/new";
+    var next = adding ? "#/cloudflare" : (FW.state.site ? "#/publish" : "#/new");
     var oauth = !!cf.oauth_available;
     FW.screen({ dark: true });
 
     var html = '<div class="dk">' +
-      '<div class="dk-top"><div class="dk-brand"><i></i>FlareWeber</div><span class="dk-step">' + (adding ? "Add an account" : "Step 1 of 2") + '</span></div>' +
+      '<div class="dk-top"><div class="dk-brand"><i></i>FlareWeber</div><span class="dk-step">' + (adding ? "Add an account" : "One time only") + '</span></div>' +
       '<div class="dk-h1">' + (adding ? "Connect another Cloudflare account" : "Connect the account you will publish to") + '</div>' +
       '<div class="dk-lead">Your site is built here and pushed to Cloudflare Workers. Nothing is public until you hit Publish.</div>' +
       '<div class="dk-body">' +
-      (cf.connected && !adding ? '<div class="dk-note">Already connected to <b>' + esc(cf.account_name || cf.account_id) + '</b>. <a href="#/new" style="color:#83d5c6">Continue to create your site</a> or connect a different account below.</div>' : "") +
+      (cf.connected && !adding ? '<div class="dk-note">Already connected to <b>' + esc(cf.account_name || cf.account_id) + '</b>. <a href="' + next + '" style="color:#83d5c6">Continue</a> or connect a different account below.</div>' : "") +
       '<div class="two-up">' +
       (oauth ?
         '<div class="dk-card"><div class="row"><div class="icon-box" style="background:#f76707;color:#fff;border-radius:12px"><svg viewBox="0 0 24 24"><path d="M7 17a4 4 0 0 1-.5-8A6 6 0 0 1 18 8.5 3.5 3.5 0 0 1 17.5 17z"/></svg></div>' +
@@ -55,13 +61,13 @@
         '<div class="divider"></div><div class="sub">Sign in with Cloudflare in your browser. Only the permissions needed to deploy are requested.</div>' +
         '<button class="btn primary block lg mt16" data-act="oauth">Connect with Cloudflare</button></div>' : "") +
       '<div class="dk-card"><div class="row"><div class="icon-box" style="background:#0f172a;color:#c8d3e1;border-radius:12px"><svg viewBox="0 0 24 24"><path d="M14 7a3 3 0 1 1 3 3l-7 7H7v-3z"/><path d="m12 9 3 3"/></svg></div>' +
-        '<div class="grow"><div class="t">Use an API token</div><div class="s">Cloudflare dashboard, My profile, API tokens</div></div></div>' +
-        '<div class="divider"></div>' +
+        '<div class="grow"><div class="t">Use an API token</div><div class="s">Two minutes, no technical knowledge needed</div></div></div>' +
+        '<div class="divider"></div><ol class="dk-how"><li><a href="' + esc(TOKEN_FORM) + '" target="_blank" rel="noopener">Open the filled-in form at Cloudflare</a>. Sign in, or create a free account first.</li><li>There, press "Continue to summary" and then "Create token".</li><li>Copy the token and paste it here.</li></ol>' +
         '<label class="lbl" for="cf-token">API token</label><textarea id="cf-token" placeholder="Paste the token here" autocomplete="off" spellcheck="false"></textarea>' +
-        '<details class="mt12"><summary>Required permissions</summary><ul>' + PERMISSIONS.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + '</ul></details>' +
+        '<details class="mt12"><summary>What the token is allowed to do</summary><ul>' + PERMISSIONS.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + '</ul></details>' +
         '<button class="btn primary block lg mt16" data-act="verify">Verify and continue</button></div>' +
       '</div></div>' +
-      '<div class="dk-foot">' + (adding ? '<a class="btn ghost" href="#/cloudflare">Back</a>' : '<a class="btn ghost" href="#/new">Skip for now, connect before publishing</a>') + '</div>' +
+      '<div class="dk-foot">' + (adding ? '<a class="btn ghost" href="#/cloudflare">Back</a>' : '<a class="btn ghost" href="' + (FW.state.site ? "#/home" : "#/new") + '">Not now, build the site first</a>') + '</div>' +
       '</div>';
 
     FW.view(html, {
@@ -98,8 +104,7 @@
 
   FW.route(/^#\/cloudflare-accounts$/, function () {
     FW.screen({ title: "Choose account", back: "#/welcome", nav: false });
-    FW.loading();
-    api("/cloudflare/accounts").then(function (r) {
+    FW.load(api("/cloudflare/accounts"), function (r) {
       if (!r.connection_id || !r.accounts || !r.accounts.length) {
         FW.view('<div class="empty"><b>No pending connection</b>Start again from the connect screen.<br><a class="btn soft" href="#/welcome">Connect Cloudflare</a></div>');
         return;
@@ -114,48 +119,31 @@
             .catch(function (e) { toast(e.message, true); el.disabled = false; });
         }
       });
-    }).catch(function (e) { FW.error(e); });
+    });
   });
 
   /* ---------- create site ---------- */
 
+  /* The first site starts with a template. Further ones publish the same pages to another address. */
   FW.route(/^#\/new$/, function () {
-    var hasSites = FW.state.sites.length > 0;
+    if (!FW.state.sites.length) { FW.newSite(); return; }
+    FW.screen({ title: "Another address", back: "#/sites", nav: false });
     var cf = FW.state.cf || {};
-    FW.screen({ title: "New site", sub: hasSites ? "" : "Step 2 of 2", back: hasSites ? "#/sites" : "#/welcome", nav: false });
-    var tpl = "default";
-
-    FW.view('<div class="stack">' +
-      (cf.connected ? "" : '<div class="card" style="border-color:var(--orange-bd);background:var(--orange-bg)"><div class="h2">No Cloudflare account yet</div><div class="sub">You can create the site now and <a href="#/welcome">connect Cloudflare</a> before the first publish.</div></div>') +
-      '<div class="card"><label class="lbl" for="f-name">Site name</label><input type="text" id="f-name" placeholder="Ferns and Fog" maxlength="120" autocomplete="off">' +
-        '<div class="divider"></div><div class="eyebrow">Worker address</div><div class="sub">Your site gets a <span class="mono">workers.dev</span> address on the first publish' + (cf.connected ? "" : " once Cloudflare is connected") + '. A custom domain can be added later.</div></div>' +
-      '<div class="card">' +
-        '<div class="toggle-row"><div><div class="t">Sell products</div><div class="s">Adds cart, orders and stock</div></div><label class="switch"><input type="checkbox" id="f-ecom"><span></span></label></div>' +
-        '<div class="toggle-row"><div><div class="t">Contact forms</div><div class="s">Stores form entries in the site database</div></div><label class="switch"><input type="checkbox" id="f-forms" checked><span></span></label></div>' +
-      '</div>' +
-      '<div><div class="section-title"><div class="h3">Starting template</div><span class="sub">Microweber templates</span></div>' +
-        '<div class="tpl-grid">' + ["default", "big"].map(function (t) {
-          return '<button type="button" class="tpl' + (t === tpl ? " on" : "") + '" data-act="tpl" data-id="' + t + '"><div class="art"><i style="width:70%"></i><i style="width:45%"></i></div><div class="name">' + (t === "default" ? "Default" : "Big") + '</div></button>';
-        }).join("") + '</div></div>' +
-      '<button class="btn primary block lg" data-act="create">Create site</button>' +
-      '</div>', {
-      tpl: function (el) {
-        tpl = el.getAttribute("data-id");
-        document.querySelectorAll(".tpl").forEach(function (b) { b.className = "tpl" + (b.getAttribute("data-id") === tpl ? " on" : ""); });
-      },
+    FW.view('<div class="stack">' + FW.sharedNote(true) +
+      '<div class="card">' + FW.field({ id: "f-name", label: "Site name", placeholder: "Ferns and Fog", maxlength: 120 }) + '<div class="sub">It gets a <span class="mono">workers.dev</span> address on the first publish' + (cf.connected ? "" : " once Cloudflare is connected") + '. A custom domain can be added later.</div></div>' +
+      '<div class="card">' + FW.toggle({ id: "f-ecom", title: "Sell products", sub: "Adds cart, orders and stock" }) + FW.toggle({ id: "f-forms", title: "Contact forms", sub: "Messages are stored in the site database", on: true }) + "</div>" +
+      '<button class="btn primary block lg" data-act="create">Create</button></div>', {
+      newWorkspace: FW.workspaceActions.newWorkspace,
       create: function (btn) {
-        var name = document.getElementById("f-name").value.trim();
+        var name = FW.val("f-name");
         if (!name) { toast("Pick a site name", true); document.getElementById("f-name").focus(); return; }
-        btn.disabled = true;
-        btn.innerHTML = '<span class="spin"></span> Creating';
-        api("/sites", { method: "POST", body: {
-          name: name, ecommerce: document.getElementById("f-ecom").checked, forms: document.getElementById("f-forms").checked, media: true, template: tpl
-        } }).then(function (site) {
+        var restore = FW.busy(btn, "Creating");
+        api("/sites", { method: "POST", body: { name: name, ecommerce: FW.on("f-ecom"), forms: FW.on("f-forms"), media: true } }).then(function (site) {
           return FW.loadSites().then(function () { FW.selectSite(site.id); toast("Site created"); FW.go("#/home"); });
-        }).catch(function (e) { toast(e.message, true); btn.disabled = false; btn.textContent = "Create site"; });
+        }).catch(function (e) { toast(e.message, true); restore(); });
       }
     });
-    setTimeout(function () { var i = document.getElementById("f-name"); if (i) i.focus(); }, 50);
+    document.getElementById("f-name").focus();
   });
 
   /* ---------- site switcher ---------- */
@@ -163,7 +151,7 @@
   function siteState(s) {
     var d = s.latest_deployment;
     if (d && (d.status === "running" || d.status === "pending")) return '<span class="txt-green">Deploying now</span>';
-    if (d && d.status === "failed") return '<span class="txt-red">Last deploy failed</span>';
+    if (d && d.status === "failed" && d.environment !== "preview") return '<span class="txt-red">Last deploy failed</span>';
     if (s.published_at) return "Live · deployed " + esc(FW.ago(d ? d.created_at : s.published_at));
     if (s.preview_url) return "Preview only";
     return "Not published yet";
@@ -186,17 +174,21 @@
       }).join("");
     }
 
-    FW.view('<div class="stack"><input type="search" id="site-q" placeholder="Search sites" data-change="q" autocomplete="off">' +
+    var shared = sites.length > 1 || sites.some(function (s) { return Number(s.shared_content_with) > 0; });
+    FW.view('<div class="stack"><input type="search" placeholder="Search sites" aria-label="Search sites" data-input="q" autocomplete="off">' +
       '<div class="card list" id="site-rows">' + rows("") + '</div>' +
-      '<div class="sub">Switching sites keeps your place: you land on the same screen for the new site.</div></div>', {
+      '<div class="sub">Switching sites keeps your place: you land on the same screen for the new site.</div>' +
+      (shared || (window.flareweber && window.flareweber.newWorkspace) ? FW.sharedNote(false) : "") + '<div id="workspaces"></div></div>', {
+      newWorkspace: FW.workspaceActions.newWorkspace,
+      workspace: FW.workspaceActions.workspace,
       pick: function (el) {
         FW.selectSite(el.getAttribute("data-id"));
-        FW.go(back === "#/sites" || /^#\/(new|welcome|sites)/.test(back) ? "#/home" : back);
+        FW.setBadge(0);
+        FW.go(back === "#/sites" || /\/\d+/.test(back) || /^#\/(new|welcome|sites)/.test(back) ? "#/home" : back);
       },
       q: function (el) { document.getElementById("site-rows").innerHTML = rows(el.value.trim().toLowerCase()); }
     });
-    var q = document.getElementById("site-q");
-    q.addEventListener("input", function () { document.getElementById("site-rows").innerHTML = rows(q.value.trim().toLowerCase()); });
+    FW.drawWorkspaces(document.getElementById("workspaces"));
   });
 })(window.FW);
 </script>

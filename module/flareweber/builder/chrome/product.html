@@ -1,0 +1,20 @@
+<section class="s s-shop" id="product" data-tone="base" data-space="s" data-pattern="none"><div class="s-in">
+  <nav class="s-crumbs" aria-label="You are here" style="margin-bottom:24px"><a href="{{shop.url}}">{{shop.title}}</a>{{#category}}<span aria-hidden="true">/</span><a href="{{url}}">{{title}}</a>{{/category}}</nav>
+  <div class="s-buy">
+    <div class="photos">{{#photos}}{{img image}}{{/photos}}{{^photos}}<span class="s-empty"></span>{{/photos}}</div>
+    <div class="main product-item-single">
+      <h1 class="s-h2">{{title}}</h1>
+      <div class="module-shop-cart-add s-stack" style="gap:14px;align-items:stretch">
+        <p class="price">{{price}}{{#was}} <del>{{was}}</del>{{/was}}</p>
+        {{#summary}}<p class="s-lead">{{br summary}}</p>{{/summary}}
+        {{^soldOut}}<button class="s-btn" type="button" data-fw-add-to-cart-id="{{id}}">Add to cart</button>{{/soldOut}}
+        {{#soldOut}}<button class="s-btn" type="button" data-fw-add-to-cart-id="{{id}}" data-fw-was-sold-out disabled>Sold out</button>{{/soldOut}}
+      </div>
+      {{#body}}<div class="s-rich">{{&body}}</div>{{/body}}
+    </div>
+  </div>
+</div></section>
+{{#related}}<section class="s s-shop" data-tone="soft" data-space="m" data-pattern="none"><div class="s-in">
+  <div class="s-head"><h2 class="s-h2">You may also like</h2></div>
+  <div class="s-grid -c4 module-shop-products">{{#products}}{{>product}}{{/products}}</div>
+</div></section>{{/related}}

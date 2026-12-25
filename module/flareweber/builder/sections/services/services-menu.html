@@ -1,0 +1,67 @@
+<!--
+{
+  "name": "Menu in groups",
+  "tags": "restaurant cafe food drinks prices",
+  "use": "eyebrow heading text center",
+  "fields": {
+    "items": {
+      "type": "list",
+      "label": "Groups",
+      "itemLabel": "Group",
+      "max": 12,
+      "fields": {
+        "title": "title",
+        "text": "text",
+        "items": "prices"
+      }
+    },
+    "note": "note"
+  },
+  "defaults": {
+    "eyebrow": "Menu",
+    "heading": "Fresh today",
+    "text": "",
+    "center": true,
+    "items": [
+      {
+        "title": "Starters",
+        "text": "",
+        "items": [
+          {
+            "title": "Soup of the day",
+            "price": "$8",
+            "text": "With warm bread"
+          },
+          {
+            "title": "Green salad",
+            "price": "$9",
+            "text": "Herbs, seeds and lemon"
+          }
+        ]
+      },
+      {
+        "title": "Mains",
+        "text": "",
+        "items": [
+          {
+            "title": "Roast vegetables",
+            "price": "$17",
+            "text": "Grains, yoghurt and mint"
+          },
+          {
+            "title": "Catch of the day",
+            "price": "$23",
+            "text": "Potatoes and greens"
+          }
+        ]
+      }
+    ],
+    "note": "Tell us about allergies. We are happy to help."
+  }
+}
+-->
+<div class="s-in">
+  {{>head}}
+  <div class="s-grid -c2">{{#items}}<div class="group"{{e}}><h3 class="s-h3"{{e title}}>{{title}}</h3>{{#text}}<p class="s-text"{{e text}}>{{br text}}</p>{{/text}}<ul class="prices">{{#items}}<li{{e}}><h4 class="s-h4"{{e title}}>{{title}}</h4><span class="price"{{e price}}>{{price}}</span>{{#text}}<p class="s-small"{{e text}}>{{br text}}</p>{{/text}}</li>{{/items}}</ul></div>{{/items}}</div>
+  {{#note}}<p class="s-small" style="margin-top:32px"{{e note}}>{{note}}</p>{{/note}}
+</div>

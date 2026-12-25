@@ -62,10 +62,14 @@ class AssetCollector
 
     /**
      * @param array<int, string> $paths root-relative asset paths referenced from markup
+     * @param array<int, string> $optional paths whose absence is only worth a warning
      */
-    public function collect(array $paths): void
+    public function collect(array $paths, array $optional = []): void
     {
-        $pending = array_map(fn (string $p) => ['path' => $p, 'css' => false], array_values($paths));
+        $pending = [
+            ...array_map(fn (string $p) => ['path' => $p, 'css' => false], array_values($paths)),
+            ...array_map(fn (string $p) => ['path' => $p, 'css' => true], array_values($optional)),
+        ];
 
         while ($pending !== []) {
             ['path' => $path, 'css' => $fromCss] = array_shift($pending);
@@ -82,10 +86,10 @@ class AssetCollector
             $source = $this->resolveOnDisk($path);
             if ($source === null) {
                 if (!$this->fetchDynamic($path)) {
-                    if ($fromCss) {
-                        $this->missingInCss[] = $path;
-                    } else {
+                    if (!$fromCss) {
                         $this->missing[] = $path;
+                    } elseif (pathinfo($path, PATHINFO_EXTENSION) !== '') { // else a folder, not a file to load
+                        $this->missingInCss[] = $path;
                     }
                 }
 

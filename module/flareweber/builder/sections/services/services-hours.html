@@ -1,0 +1,37 @@
+<!--
+{
+  "name": "Opening hours with a photo",
+  "tags": "times schedule open",
+  "use": "eyebrow heading text image reverse",
+  "fields": {
+    "items": "hours"
+  },
+  "defaults": {
+    "eyebrow": "Opening hours",
+    "heading": "Come and see us",
+    "text": "",
+    "image": "photo:home-curved-sofa",
+    "items": [
+      {
+        "title": "Monday to Friday",
+        "text": "9:00 to 18:00"
+      },
+      {
+        "title": "Saturday",
+        "text": "10:00 to 16:00"
+      },
+      {
+        "title": "Sunday",
+        "text": "Closed"
+      }
+    ]
+  }
+}
+-->
+<div class="s-in"><div class="s-split{{#reverse}} -reverse{{/reverse}}">
+  <div>{{img image "s-pic -land"}}</div>
+  <div class="s-stack">
+      {{>copy}}
+      <table class="s-hours"><tbody>{{#items}}<tr{{e}}><th scope="row"{{e title}}>{{title}}</th><td{{e text}}>{{text}}</td></tr>{{/items}}</tbody></table>
+  </div>
+</div></div>

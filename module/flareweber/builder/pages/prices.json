@@ -1,0 +1,108 @@
+{
+ "name": "Prices",
+ "description": "Plans next to each other, with common questions below.",
+ "title": "Prices",
+ "order": 5,
+ "sections": [
+  {
+   "type": "pricing-cards",
+   "props": {
+    "eyebrow": "Prices",
+    "heading": "Pick what fits",
+    "center": true,
+    "items": [
+     {
+      "title": "Small",
+      "price": "$19",
+      "per": "a month",
+      "text": "To get started",
+      "items": [
+       {
+        "text": "First thing"
+       },
+       {
+        "text": "Second thing"
+       }
+      ],
+      "button": {
+       "label": "Choose Small",
+       "href": "page:contact"
+      },
+      "flag": ""
+     },
+     {
+      "title": "Medium",
+      "price": "$39",
+      "per": "a month",
+      "text": "For most people",
+      "items": [
+       {
+        "text": "Everything in Small"
+       },
+       {
+        "text": "Third thing"
+       },
+       {
+        "text": "Fourth thing"
+       }
+      ],
+      "button": {
+       "label": "Choose Medium",
+       "href": "page:contact"
+      },
+      "flag": "Most popular"
+     },
+     {
+      "title": "Large",
+      "price": "$79",
+      "per": "a month",
+      "text": "When it gets serious",
+      "items": [
+       {
+        "text": "Everything in Medium"
+       },
+       {
+        "text": "Fifth thing"
+       },
+       {
+        "text": "Help by phone"
+       }
+      ],
+      "button": {
+       "label": "Choose Large",
+       "href": "page:contact"
+      },
+      "flag": ""
+     }
+    ],
+    "text": ""
+   }
+  },
+  {
+   "type": "faq-list",
+   "props": {
+    "heading": "Questions",
+    "center": true,
+    "items": [
+     {
+      "title": "Can I change later?",
+      "text": "Write your answer here."
+     },
+     {
+      "title": "How do I pay?",
+      "text": "Write your answer here."
+     },
+     {
+      "title": "Can I cancel?",
+      "text": "Write your answer here."
+     }
+    ],
+    "eyebrow": "",
+    "text": ""
+   },
+   "style": {
+    "tone": "soft"
+   }
+  }
+ ]
+}

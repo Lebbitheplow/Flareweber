@@ -55,6 +55,7 @@ class DomainController extends Controller
     public function connect(Request $request, Site $site)
     {
         $domain = $this->domain($request);
+        $includeWww = $request->boolean('include_www');
         $connection = $site->cloudflareConnection;
 
         if ($connection === null) {
@@ -78,7 +79,7 @@ class DomainController extends Controller
                 ], 409);
             }
 
-            $connector->connectWorkerDomain($site, $domain, $connection->account_id, (string) $zone['id']);
+            $connector->connectWorkerDomain($site, $domain, $connection->account_id, (string) $zone['id'], $includeWww);
             $probe = $connector->waitForHttps($domain, 60);
         } catch (\Throwable $e) {
             return response()->json(['error' => 'cloudflare_error', 'message' => Handoff::sanitize($e->getMessage())], 502);
@@ -88,7 +89,26 @@ class DomainController extends Controller
             'domain' => $domain,
             'zone_id' => $zone['id'],
             'live_url' => 'https://' . $domain,
+            'alt_domains' => $site->altDomains(),
+            // Links, the sitemap and www redirects change with the next publish.
+            'publish_required' => $site->published_at !== null,
         ] + $probe);
+    }
+
+    public function disconnect(Site $site)
+    {
+        $connection = $site->cloudflareConnection;
+        if ($connection === null) {
+            return response()->json(['error' => 'connect_cloudflare_first'], 409);
+        }
+
+        try {
+            DomainConnector::forConnection($connection)->disconnect($site, $connection->account_id);
+        } catch (\Throwable $e) {
+            return response()->json(['error' => 'cloudflare_error', 'message' => Handoff::sanitize($e->getMessage())], 502);
+        }
+
+        return response()->json(SitePresenter::present($site->fresh()));
     }
 
     private function domain(Request $request): string

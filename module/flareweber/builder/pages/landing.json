@@ -1,0 +1,94 @@
+{
+ "name": "One offer, one page",
+ "description": "For a campaign: one message, one button.",
+ "title": "Special offer",
+ "order": 11,
+ "menu": false,
+ "sections": [
+  {
+   "type": "hero-facts",
+   "props": {
+    "eyebrow": "Special offer",
+    "heading": "Say what people get, in seven words",
+    "text": "Then say who it is for and why it is worth their time.",
+    "primary": {
+     "label": "Yes, please",
+     "href": "#sign-up"
+    },
+    "image": "photo:office-team-fist-bump",
+    "items": [
+     {
+      "title": "1",
+      "text": "reason to act now"
+     },
+     {
+      "title": "2",
+      "text": "minutes to sign up"
+     },
+     {
+      "title": "0",
+      "text": "risk"
+     }
+    ],
+    "secondary": {
+     "label": "",
+     "href": ""
+    },
+    "reverse": false
+   }
+  },
+  {
+   "type": "features-grid",
+   "props": {
+    "center": true,
+    "heading": "What is included",
+    "items": [
+     {
+      "icon": "gift",
+      "title": "First benefit",
+      "text": "One sentence."
+     },
+     {
+      "icon": "sparkles",
+      "title": "Second benefit",
+      "text": "One sentence."
+     },
+     {
+      "icon": "shield-check",
+      "title": "Third benefit",
+      "text": "One sentence."
+     }
+    ],
+    "eyebrow": "",
+    "text": ""
+   },
+   "style": {
+    "tone": "soft"
+   }
+  },
+  {
+   "type": "testimonials-single",
+   "props": {
+    "quote": "Ask a happy customer for one or two sentences and put them here. Real words work better than polished ones.",
+    "name": "Customer name",
+    "role": "",
+    "image": null
+   }
+  },
+  {
+   "type": "contact-form",
+   "props": {
+    "center": true,
+    "heading": "Sign up",
+    "text": "We get back to you within a day.",
+    "phone": true,
+    "send": "Yes, please",
+    "eyebrow": "",
+    "question": ""
+   },
+   "style": {
+    "anchor": "sign-up"
+   }
+  }
+ ]
+}

@@ -52,6 +52,22 @@ class PublishController extends Controller
         return $this->start($pipeline, $spawner, fn () => $pipeline->rollback($site, $deployment));
     }
 
+    /** Stop a publish. Once the upload has started the new version may already be live. */
+    public function cancel(PublishPipeline $pipeline, Site $site, Deployment $deployment)
+    {
+        abort_unless($deployment->site_id === $site->id, 404);
+
+        if (!$pipeline->cancel($deployment)) {
+            return response()->json([
+                'error' => 'too_late',
+                'message' => 'The upload has already started, so this can no longer be cancelled.',
+                'deployment' => $this->present($deployment),
+            ], 409);
+        }
+
+        return response()->json($this->present($deployment), 202);
+    }
+
     /** @param callable(): Deployment $create */
     private function start(PublishPipeline $pipeline, DeploymentSpawner $spawner, callable $create)
     {
@@ -88,6 +104,7 @@ class PublishController extends Controller
             'steps' => $deployment->stepList(),
             'created_at' => $deployment->created_at?->toIso8601String(),
             'finished_at' => $deployment->finished_at?->toIso8601String(),
+            'cancel_requested' => $deployment->cancel_requested_at !== null,
         ];
     }
 }

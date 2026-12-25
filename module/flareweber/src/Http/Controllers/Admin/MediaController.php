@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 
 class MediaController extends ApiController
 {
-    private const MAX_UPLOAD_KB = 102400;
+    public const MAX_UPLOAD_KB = 102400;
 
     public function __construct(private readonly MediaRepository $media)
     {

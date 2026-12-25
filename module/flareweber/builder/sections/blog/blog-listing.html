@@ -1,0 +1,20 @@
+<!--
+{
+  "name": "All posts, page by page",
+  "tags": "news articles overview",
+  "use": "heading text",
+  "data": "listing",
+  "only": "blog",
+  "defaults": {
+    "heading": "Blog",
+    "text": ""
+  }
+}
+-->
+<div class="s-in">
+  <div class="s-head">{{#title}}<{{@h}} class="s-h2">{{title}}</{{@h}}>{{/title}}{{^title}}{{#heading}}<{{@h}} class="s-h2"{{e heading}}>{{heading}}</{{@h}}>{{/heading}}{{#text}}<p class="s-lead"{{e text}}>{{br text}}</p>{{/text}}{{/title}}</div>
+  {{#chips}}<nav class="s-chips" aria-label="Categories">{{#list}}<a href="{{url}}"{{#current}} aria-current="page"{{/current}}>{{title}}</a>{{/list}}</nav>{{/chips}}
+  {{^posts}}<p class="none">No posts yet.</p>{{/posts}}
+  <div class="s-grid -c3">{{#posts}}{{>post}}{{/posts}}</div>
+  {{>pages}}
+</div>

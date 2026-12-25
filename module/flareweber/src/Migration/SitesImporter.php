@@ -2,6 +2,8 @@
 
 namespace FlareWeber\Migration;
 
+use FlareWeber\Commerce\CommerceSettings;
+use FlareWeber\Compiler\Redirects;
 use FlareWeber\Models\CloudflareConnection;
 use FlareWeber\Models\Site;
 use Illuminate\Database\QueryException;
@@ -16,27 +18,31 @@ use Illuminate\Support\Facades\DB;
 class SitesImporter
 {
     private const ALLOWED_SETTINGS = [
-        'ecommerce', 'forms', 'media', 'template', 'contact_email', 'sync_inventory', 'skip_validation',
+        'ecommerce', 'forms', 'media', 'contact_email', 'sync_inventory', 'skip_validation', 'search', 'accounts',
     ];
 
-    public function __construct(private readonly ContentImporter $content = new ContentImporter())
-    {
+    public function __construct(
+        private readonly ContentImporter $content = new ContentImporter(),
+        private readonly InstallTransfer $install = new InstallTransfer()
+    ) {
     }
 
     /**
      * @param array<string, mixed> $bundle
-     * @return array{sites: int, skipped: int, content: int, categories: int}
+     * @return array{sites: int, skipped: int, content: int, categories: int, content_kept: int, starter_replaced: int, notes: string[]}
      */
     public function import(array $bundle, bool $includeContent = true): array
     {
         $this->validate($bundle);
 
+        $emptyInstall = Site::withTrashed()->doesntExist();
         $imported = 0;
+        $domains = [];
         $skipped = 0;
-        $content = ['content' => 0, 'categories' => 0, 'skipped' => 0];
+        $content = ['content' => 0, 'categories' => 0, 'skipped' => 0, 'replaced' => 0];
 
         try {
-            DB::transaction(function () use ($bundle, $includeContent, &$imported, &$skipped, &$content) {
+            DB::transaction(function () use ($bundle, $includeContent, &$imported, &$skipped, &$content, &$domains) {
                 foreach ($bundle['sites'] as $data) {
                     if ($this->siteExists($data)) {
                         $skipped++;
@@ -46,6 +52,9 @@ class SitesImporter
 
                     $this->createSite($data);
                     $imported++;
+                    if (($data['domain'] ?? '') !== '') {
+                        $domains[] = $data['domain'];
+                    }
                 }
 
                 if ($includeContent && is_array($bundle['content'] ?? null)) {
@@ -56,11 +65,21 @@ class SitesImporter
             throw new \RuntimeException('Import failed and was rolled back: ' . $e->getMessage(), 0, $e);
         }
 
+        $notes = $includeContent && is_array($bundle['install'] ?? null)
+            ? $this->install->import($bundle['install'], $emptyInstall)
+            : [];
+        foreach ($domains as $domain) {
+            $notes[] = $domain . ' still points to the old site. Publish, then connect it again under Domain to move it here.';
+        }
+
         return [
             'sites' => $imported,
             'skipped' => $skipped,
             'content' => $content['content'],
             'categories' => $content['categories'],
+            'content_kept' => $content['skipped'],
+            'starter_replaced' => $content['replaced'],
+            'notes' => $notes,
         ];
     }
 
@@ -115,9 +134,9 @@ class SitesImporter
         $site = new Site();
         $site->forceFill([
             'name' => $this->uniqueName(trim((string) $data['name'])),
-            'domain' => isset($data['domain']) && $data['domain'] !== '' ? (string) $data['domain'] : null,
+            'domain' => null, // still attached to the old Worker, see import()
             'settings' => $this->settings((array) ($data['settings'] ?? [])),
-            'published_at' => $this->timestamp($data['published_at'] ?? null),
+            'published_at' => null, // Live from the old install at most. The history below still shows when.
             'cloudflare_connection_id' => $this->connectionId($data['cloudflare_account_id'] ?? null),
         ])->save();
 
@@ -135,9 +154,11 @@ class SitesImporter
                     ? $deployment['status']
                     : 'success',
                 'artifact_hash' => isset($deployment['artifact_hash']) ? (string) $deployment['artifact_hash'] : null,
-                'worker_version_id' => isset($deployment['worker_version_id']) ? (string) $deployment['worker_version_id'] : null,
+                // A version of the old Worker. The site gets a new one here, which can't roll back to it.
+                'worker_version_id' => null,
                 'url' => isset($deployment['url']) ? (string) $deployment['url'] : null,
                 'finished_at' => $this->timestamp($deployment['finished_at'] ?? null),
+                'created_at' => $this->timestamp($deployment['created_at'] ?? null) ?? now(),
             ]);
         }
 
@@ -158,6 +179,24 @@ class SitesImporter
             if (array_key_exists($key, $settings) && is_scalar($settings[$key])) {
                 $out[$key] = $settings[$key];
             }
+        }
+
+        if (is_array($settings['commerce'] ?? null)) {
+            $out['commerce'] = CommerceSettings::read($settings['commerce']);
+        }
+        try {
+            $out['redirects'] = Redirects::clean((array) ($settings['redirects'] ?? []));
+        } catch (\InvalidArgumentException) {
+            $out['redirects'] = [];
+        }
+        $email = (array) ($settings['email'] ?? []);
+        if (in_array($email['provider'] ?? null, ['resend', 'cloudflare'], true)) {
+            // The Resend key is a secret and never travels in a bundle.
+            $out['email'] = [
+                'provider' => $email['provider'],
+                'from' => (string) ($email['from'] ?? ''),
+                'reply_to' => (string) ($email['reply_to'] ?? ''),
+            ];
         }
 
         return $out;

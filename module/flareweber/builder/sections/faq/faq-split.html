@@ -1,0 +1,43 @@
+<!--
+{
+  "name": "Questions next to a heading",
+  "tags": "accordion help answers",
+  "use": "eyebrow heading text button",
+  "fields": {
+    "items": "questions"
+  },
+  "style": {
+    "tone": "soft"
+  },
+  "defaults": {
+    "eyebrow": "",
+    "heading": "Good questions",
+    "text": "Is your question not here? We are happy to help.",
+    "button": {
+      "label": "Ask us",
+      "href": "page:contact"
+    },
+    "items": [
+      {
+        "title": "What do people ask you most?",
+        "text": "Give a clear, honest answer in a few sentences."
+      },
+      {
+        "title": "How long does it take?",
+        "text": "Name a normal time and say what it depends on."
+      },
+      {
+        "title": "What does it cost?",
+        "text": "A price from, or how you make a quote."
+      }
+    ]
+  }
+}
+-->
+<div class="s-in"><div class="s-split -top -side">
+  <div class="s-stack">
+      {{>copy}}
+      {{>more}}
+  </div>
+  <div>{{#items}}<details{{e}}><summary><span{{e title}}>{{title}}</span></summary><p class="s-text"{{e text}}>{{br text}}</p></details>{{/items}}</div>
+</div></div>

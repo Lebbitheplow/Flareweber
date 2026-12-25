@@ -29,6 +29,15 @@ abstract class ApiController extends Controller
         }
     }
 
+    protected function invalid(string $field, string $message): JsonResponse
+    {
+        return response()->json([
+            'error' => 'validation_failed',
+            'message' => $message,
+            'errors' => [$field => [$message]],
+        ], 422);
+    }
+
     protected function notFound(string $what = 'not_found'): JsonResponse
     {
         return response()->json(['error' => $what], 404);

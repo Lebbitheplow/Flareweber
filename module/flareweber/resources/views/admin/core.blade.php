@@ -8,14 +8,13 @@ window.FW = (function () {
   var API = boot.api || "/flareweber/api";
   var app = document.getElementById("app");
   var toastEl = document.getElementById("toast");
-  var sheetBg = document.getElementById("sheet-bg");
-  var sheetBody = document.getElementById("sheet-body");
   var nav = document.getElementById("nav");
   var H = {};
   ["back", "avatar", "title", "chev", "sub", "pill", "pill-text", "right"].forEach(function (k) { H[k] = document.getElementById("hdr-" + k); });
 
   var FW = {
-    boot: null, cfg: boot, routes: [], actions: {}, sheetActions: {},
+    boot: null, cfg: boot, routes: [], actions: {}, seq: 0,
+    LOW_STOCK: 3, // same threshold as ProductRepository::LOW_STOCK_THRESHOLD
     state: { sites: [], site: null, cf: null, ready: false, from: null }
   };
 
@@ -32,9 +31,14 @@ window.FW = (function () {
     if (!parts.length) return "FW";
     return (parts[0][0] + (parts[1] ? parts[1][0] : (parts[0][1] || ""))).toUpperCase();
   }
+  /* Dates arrive as ISO strings or as SQLite "YYYY-MM-DD HH:MM:SS" in UTC. */
+  function date(v) {
+    if (typeof v === "string" && /^\d{4}-\d\d-\d\d \d\d:\d\d/.test(v)) v = v.replace(" ", "T") + (/(Z|[+-]\d\d:?\d\d)$/.test(v) ? "" : "Z");
+    return new Date(v);
+  }
   function ago(iso) {
     if (!iso) return "never";
-    var t = new Date(iso).getTime();
+    var t = date(iso).getTime();
     if (isNaN(t)) return String(iso);
     var s = (Date.now() - t) / 1000;
     if (s < 45) return "just now";
@@ -48,7 +52,7 @@ window.FW = (function () {
   }
   function when(iso) {
     if (!iso) return "";
-    var d = new Date(iso);
+    var d = date(iso);
     if (isNaN(d.getTime())) return String(iso);
     var pad = function (n) { return (n < 10 ? "0" : "") + n; };
     var time = pad(d.getHours()) + ":" + pad(d.getMinutes());
@@ -81,18 +85,44 @@ window.FW = (function () {
 
   /* ---------- toast ---------- */
 
+  // Screen readers get the text through two always-present live regions; the
+  // visible toast itself is hidden from them so nothing is read twice.
+  function say(msg, urgent) {
+    var el = document.getElementById(urgent ? "say-now" : "say");
+    el.textContent = "";
+    setTimeout(function () { el.textContent = msg; }, 30);
+  }
   function toast(msg, isError) {
-    toastEl.textContent = msg;
+    say(msg, isError);
+    toastEl.textContent = (isError ? "Problem: " : "") + msg;
     toastEl.className = "show" + (isError ? " error" : "");
     clearTimeout(toast._t);
-    toast._t = setTimeout(function () { toastEl.className = ""; }, isError ? 5000 : 3200);
+    toast._t = setTimeout(function () { toastEl.className = ""; }, isError ? 6000 : 3200);
   }
 
   /* ---------- API ---------- */
 
+  function urlFor(path) { return path.indexOf("/api/") === 0 ? API + path.slice(4) : BASE + path; }
+  var ERRORS = {
+    connect_cloudflare_first: "Connect a Cloudflare account for this site first", stripe_not_connected: "Connect Stripe for this site first", not_found: "This item no longer exists",
+    no_database: "The site has no database yet. Publish it first.", deployment_in_progress: "A build is already running", validation_failed: "Some of the values are not valid"
+  };
+  function errorFrom(status, data) {
+    var msg = data.message || data.error || (status === 413 ? "That file is larger than this server accepts" : "Request failed (" + status + ")");
+    if (status === 419) msg = "Your session expired. Reload the page and try again.";
+    if (data.errors && typeof data.errors === "object") {
+      var first = Object.keys(data.errors)[0];
+      if (first && data.errors[first]) msg = Array.isArray(data.errors[first]) ? data.errors[first][0] : data.errors[first];
+    }
+    // Errors without a message only carry a code such as connect_cloudflare_first.
+    if (/^[a-z]+(_[a-z]+)*$/.test(msg)) msg = ERRORS[msg] || msg.charAt(0).toUpperCase() + msg.slice(1).replace(/_/g, " ");
+    var err = new Error(typeof msg === "string" ? msg : JSON.stringify(msg));
+    err.status = status; err.data = data; err.code = data.error;
+    return err;
+  }
   function api(path, options) {
     options = options || {};
-    var url = path.indexOf("/api/") === 0 ? API + path.slice(4) : BASE + path;
+    var url = urlFor(path);
     var headers = { "Accept": "application/json", "X-CSRF-TOKEN": csrf(), "X-Requested-With": "XMLHttpRequest" };
     var body;
     if (options.form) { body = options.form; }
@@ -102,16 +132,11 @@ window.FW = (function () {
         window.location.href = "/admin/login";
         return new Promise(function () {});
       }
+      // A login page served with status 200 must never look like a successful save.
+      if (res.ok && (res.headers.get("Content-Type") || "").indexOf("text/html") === 0) throw new Error("The server sent an unexpected page. Reload and sign in again.");
       return res.json().catch(function () { return {}; }).then(function (data) {
         if (!res.ok) {
-          var msg = data.message || data.error || ("Request failed (" + res.status + ")");
-          if (data.errors && typeof data.errors === "object") {
-            var first = Object.keys(data.errors)[0];
-            if (first && data.errors[first] && data.errors[first][0]) msg = data.errors[first][0];
-          }
-          var err = new Error(typeof msg === "string" ? msg : JSON.stringify(msg));
-          err.status = res.status; err.data = data; err.code = data.error;
-          throw err;
+          throw errorFrom(res.status, data);
         }
         if (data && typeof data === "object" && !Array.isArray(data)) data._status = res.status;
         return data;
@@ -182,7 +207,21 @@ window.FW = (function () {
   function view(html, actions) {
     FW.actions = actions || {};
     app.innerHTML = html;
+    var tab = app.querySelector(".tabs .on");
+    if (tab) tab.parentNode.scrollLeft = tab.offsetLeft - (tab.parentNode.clientWidth - tab.offsetWidth) / 2;
     window.scrollTo(0, 0);
+    if (document.activeElement === document.body || !document.activeElement) app.focus({ preventScroll: true });
+  }
+  // Returns a check that turns false once the user moved to another screen.
+  function alive() { var seq = FW.seq; return function () { return seq === FW.seq; }; }
+  // Shows the spinner, then draws the screen unless the user already left it.
+  function load(promise, draw, dark) {
+    var here = alive();
+    loading(dark);
+    return promise.then(function (r) { if (here()) draw(r); }).catch(function (e) {
+      if (!e || e.status === undefined) console.error(e);
+      if (here()) errorView(e, location.hash);
+    });
   }
   function loading(dark) {
     view(dark ? '<div class="dk"><div class="empty" style="color:#9ba9be"><span class="spin"></span></div></div>' : '<div class="empty"><span class="spin-dark"></span></div>');
@@ -209,8 +248,16 @@ window.FW = (function () {
     H.sub.textContent = o.sub || "";
     H.right.innerHTML = o.right || "";
     document.getElementById("nav-shop").hidden = !(site && site.ecommerce);
-    nav.querySelectorAll("a").forEach(function (a) { a.className = a.getAttribute("data-nav") === o.tab ? "on" : ""; });
+    nav.querySelectorAll("a").forEach(function (a) { var on = a.getAttribute("data-nav") === o.tab; a.className = on ? "on" : ""; if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     updatePill();
+    setBadge(FW.state.unread || 0);
+  }
+  function setSub(text) { H.sub.hidden = !text; H.sub.textContent = text || ""; }
+  function setBadge(n) {
+    FW.state.unread = Number(n) || 0;
+    var el = document.getElementById("nav-badge");
+    el.hidden = !FW.state.unread;
+    el.innerHTML = FW.state.unread ? (FW.state.unread > 99 ? "99+" : FW.state.unread) + '<span class="sr"> unread messages</span>' : "";
   }
   function updatePill() {
     var d = FW.deploy.current;
@@ -221,48 +268,13 @@ window.FW = (function () {
     }
   }
 
-  /* ---------- sheet, confirm, prompt ---------- */
-
-  function sheet(html, actions) {
-    FW.sheetActions = actions || {};
-    sheetBody.innerHTML = html;
-    sheetBg.hidden = false;
-  }
-  function closeSheet() { sheetBg.hidden = true; sheetBody.innerHTML = ""; FW.sheetActions = {}; }
-  sheetBg.addEventListener("click", function (e) { if (e.target === sheetBg) closeSheet(); });
-
-  function confirm(o) {
-    return new Promise(function (resolve) {
-      sheet('<h3>' + esc(o.title) + '</h3><div class="sub">' + esc(o.text || "") + '</div>' +
-        '<div class="btn-row"><button class="btn" data-act="no">Cancel</button>' +
-        '<button class="btn ' + (o.danger ? "danger" : "primary") + '" data-act="yes">' + esc(o.ok || "Confirm") + '</button></div>',
-        { yes: function () { closeSheet(); resolve(true); }, no: function () { closeSheet(); resolve(false); } });
-    });
-  }
-  function prompt(o) {
-    return new Promise(function (resolve) {
-      var fields = (o.fields || []).map(function (f) {
-        return '<div class="field"><label class="lbl" for="pf-' + esc(f.name) + '">' + esc(f.label) + '</label>' +
-          '<input type="' + esc(f.type || "text") + '" id="pf-' + esc(f.name) + '" name="' + esc(f.name) + '" value="' + esc(f.value || "") +
-          '" placeholder="' + esc(f.placeholder || "") + '"' + (f.step ? ' step="' + esc(f.step) + '"' : "") + (f.min != null ? ' min="' + esc(f.min) + '"' : "") + '></div>';
-      }).join("");
-      sheet('<h3>' + esc(o.title) + '</h3>' + (o.text ? '<div class="sub">' + esc(o.text) + '</div>' : "") +
-        '<form data-form="ok">' + fields + '<div class="btn-row"><button type="button" class="btn" data-act="no">Cancel</button>' +
-        '<button type="submit" class="btn primary">' + esc(o.ok || "Save") + '</button></div></form>',
-        { no: function () { closeSheet(); resolve(null); },
-          ok: function (form) { var v = {}; (o.fields || []).forEach(function (f) { v[f.name] = form.elements[f.name].value; }); closeSheet(); resolve(v); } });
-      var first = sheetBody.querySelector("input");
-      if (first) setTimeout(function () { first.focus(); }, 50);
-    });
-  }
-
   /* ---------- action delegation ---------- */
 
-  function delegate(root, mapName) {
+  function delegate(root, getMap) {
     root.addEventListener("click", function (e) {
       var el = e.target.closest("[data-act]");
       if (!el || !root.contains(el)) return;
-      var fn = FW[mapName][el.getAttribute("data-act")];
+      var fn = getMap()[el.getAttribute("data-act")];
       if (!fn) return;
       if (el.tagName === "A" && !el.hasAttribute("data-follow")) e.preventDefault();
       fn(el, e);
@@ -270,20 +282,26 @@ window.FW = (function () {
     root.addEventListener("change", function (e) {
       var el = e.target.closest("[data-change]");
       if (!el) return;
-      var fn = FW[mapName][el.getAttribute("data-change")];
+      var fn = getMap()[el.getAttribute("data-change")];
+      if (fn) fn(el, e);
+    });
+    root.addEventListener("input", function (e) {
+      var el = e.target.closest("[data-input]");
+      if (!el) return;
+      var fn = getMap()[el.getAttribute("data-input")];
       if (fn) fn(el, e);
     });
     root.addEventListener("submit", function (e) {
       var el = e.target.closest("[data-form]");
       if (!el) return;
       e.preventDefault();
-      var fn = FW[mapName][el.getAttribute("data-form")];
+      var fn = getMap()[el.getAttribute("data-form")];
       if (fn) fn(el, e);
     });
   }
-  delegate(app, "actions");
-  delegate(H.right, "actions");
-  delegate(document.getElementById("sheet"), "sheetActions");
+  function screenActions() { return FW.actions; }
+  delegate(app, screenActions);
+  delegate(H.right, screenActions);
 
   /* ---------- state ---------- */
 
@@ -330,22 +348,51 @@ window.FW = (function () {
   function requireSite(fn) {
     return function (m) {
       if (FW.state.site) return fn(m, FW.state.site);
-      go(FW.state.cf && FW.state.cf.connected ? "#/new" : "#/welcome");
+      go("#/new"); // building comes first, Cloudflare is asked for when publishing
     };
   }
+  /* Screens with unsaved work set FW.guard = {dirty(), save() -> Promise, auto}.
+     With auto the work is saved silently; the user is only asked when that fails. */
+  var shown = "";
+  function mayLeave() {
+    var g = FW.guard;
+    if (!g || !g.dirty()) return Promise.resolve(true);
+    return (g.auto ? g.save().then(function () { return !g.dirty(); }, function () { return false; }) : Promise.resolve(false)).then(function (ok) {
+      return ok || FW.askLeave(g);
+    }).then(function (ok) { if (ok) FW.guard = null; return ok; });
+  }
+  function onHash() {
+    var target = location.hash;
+    if (FW.guard && FW.guard.dirty() && target !== shown) {
+      history.replaceState(null, "", shown);
+      mayLeave().then(function (ok) { if (ok) go(target); });
+      return;
+    }
+    render();
+  }
+  function leaveTo(url) {
+    url = FW.safeUrl(url);
+    if (!url) { toast("This item has no editor link", true); return; }
+    mayLeave().then(function (ok) { if (ok) window.location.href = url; });
+  }
+  window.addEventListener("beforeunload", function (e) { if (FW.guard && FW.guard.dirty()) { e.preventDefault(); e.returnValue = ""; } });
+
   function render() {
     if (!FW.state.ready) return;
-    closeSheet();
+    FW.seq++;
+    FW.guard = null;
+    shown = location.hash;
+    FW.closeAll();
     document.querySelectorAll(".oauth-status").forEach(function (el) { el.remove(); });
     var hash = location.hash || "#/";
-    if (hash === "#/" || hash === "#") { go(FW.state.site ? "#/home" : (FW.state.cf && FW.state.cf.connected ? "#/new" : "#/welcome")); return; }
+    if (hash === "#/" || hash === "#") { go(FW.state.site ? "#/home" : "#/new"); return; }
     for (var i = 0; i < FW.routes.length; i++) {
       var m = hash.match(FW.routes[i][0]);
       if (m) { FW.routes[i][1](m); return; }
     }
     go("#/");
   }
-  window.addEventListener("hashchange", render);
+  window.addEventListener("hashchange", onHash);
 
   /* ---------- deployment watcher (survives navigation) ---------- */
 
@@ -367,20 +414,19 @@ window.FW = (function () {
         if (!self.current || self.current.dep.id !== dep.id) return;
         self.current.dep = dep;
         self.emit();
-        if (dep.status === "success" || dep.status === "failed") self.finish(dep);
+        if (dep.status === "success" || dep.status === "failed" || dep.status === "cancelled") self.finish(dep);
       }).catch(function () { /* keep polling on transient errors */ });
     },
     finish: function (dep) {
-      var c = this.current;
       if (this.timer) clearInterval(this.timer);
       this.timer = null;
       this.current = null;
       updatePill();
       if (dep.status === "success") toast(dep.environment === "preview" ? "Preview is ready" : "Published to " + (hostOf(dep.url) || "Cloudflare"));
+      else if (dep.status === "cancelled") toast("Build cancelled");
       else toast((dep.environment === "preview" ? "Preview build" : "Deploy") + " failed", true);
       var self = this;
       refreshSite().catch(function () {}).then(function () { self.emit(dep, true); });
-      void c;
     },
     stop: function () { if (this.timer) clearInterval(this.timer); this.timer = null; this.current = null; updatePill(); },
     emit: function (dep, done) {
@@ -410,7 +456,8 @@ window.FW = (function () {
   FW.esc = esc; FW.toast = toast; FW.api = api; FW.oauthHandoff = oauthHandoff;
   FW.ago = ago; FW.when = when; FW.money = money; FW.price = price; FW.bytes = bytes; FW.hostOf = hostOf; FW.initials = initials;
   FW.view = view; FW.loading = loading; FW.error = errorView; FW.screen = screen;
-  FW.sheet = sheet; FW.closeSheet = closeSheet; FW.confirm = confirm; FW.prompt = prompt;
+  FW.delegate = delegate; FW.date = date; FW.say = say; FW.urlFor = urlFor; FW.csrf = csrf; FW.errorFrom = errorFrom;
+  FW.alive = alive; FW.load = load; FW.setSub = setSub; FW.setBadge = setBadge; FW.leaveTo = leaveTo; FW.mayLeave = mayLeave;
   FW.route = route; FW.go = go; FW.render = render; FW.requireSite = requireSite;
   FW.loadSites = loadSites; FW.loadCloudflare = loadCloudflare; FW.selectSite = selectSite; FW.refreshSite = refreshSite;
   FW.updatePill = updatePill;

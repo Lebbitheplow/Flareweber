@@ -4,11 +4,15 @@ const { app, BrowserWindow, Menu, shell, ipcMain, clipboard, dialog } = require(
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
-const { paths } = require('./paths');
+const { paths, isPackaged, workspace, workspaceStore } = require('./paths');
 const { PhpServer } = require('./php-server');
 const { FirstRun } = require('./first-run');
 const deepLink = require('./deep-link');
 const nav = require('./navigation');
+const updates = require('./updates');
+const { partitionFor } = require('./workspaces');
+const { WorkspaceControl } = require('./workspace-control');
+const { openDialogWindow } = require('./dialog-window');
 
 // Custom scheme the OS hands OAuth callbacks back to us with, e.g.
 // flareweber://cloudflare/callback?code=...&state=...
@@ -20,8 +24,17 @@ const desktopToken = crypto.randomBytes(32).toString('hex');
 
 let window = null;
 let server = null;
+let firstRun = null;
+let update = null;
 let status = { state: 'starting', message: '', notice: '', url: null };
 let pendingDeepLink = null;
+
+const workspaces = new WorkspaceControl({
+  store: workspaceStore,
+  current: workspace,
+  getWindow: () => window,
+  getLocalUrl: () => status.url,
+});
 
 function setStatus(next) {
   status = { ...status, ...next };
@@ -126,7 +139,7 @@ async function warnPortFallback() {
 
 async function boot(windowShown) {
   const p = paths();
-  const firstRun = new FirstRun(p, { bundleVersion: app.getVersion() });
+  firstRun = new FirstRun(p, { bundleVersion: app.getVersion() });
   server = new PhpServer(p);
 
   try {
@@ -141,6 +154,7 @@ async function boot(windowShown) {
     if (server.portWasFallback) await warnPortFallback();
 
     await firstRun.ensureInstalled({ onLog: logTo, url });
+    await firstRun.ensureMigrated({ onLog: logTo, url });
 
     setStatus({ message: 'Starting local site...' });
     await server.start({ onLog: logTo, desktopToken });
@@ -167,6 +181,9 @@ function createWindow() {
     show: false,
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
+      // Keeps the login cookies of one workspace away from the others.
+      partition: partitionFor(workspace),
+      sandbox: true,
       contextIsolation: true,
       nodeIntegration: false,
     },
@@ -230,7 +247,8 @@ function registerProtocol() {
 }
 
 function copyToClipboard(text) {
-  if (text) clipboard.writeText(text);
+  // writeText returns a promise since Electron 44.
+  if (text) clipboard.writeText(text).catch((err) => note(`[clipboard] ${err.message}`));
 }
 
 function showCredentials() {
@@ -253,6 +271,32 @@ function loadLocal(pathname) {
   }
 }
 
+function openWorkspacesFolder() {
+  fs.mkdirSync(workspaceStore.folder, { recursive: true });
+  shell.openPath(workspaceStore.folder);
+}
+
+/** Packaged builds only. There is no auto install: the builds are unsigned. */
+async function announceUpdate() {
+  if (!isPackaged) return;
+  update = await updates.checkForUpdate({
+    currentVersion: app.getVersion(),
+    stateFile: paths().updateStateFile,
+  });
+  if (!update) return;
+  buildMenu();
+  // The menu item stays; the notice only follows an actual (daily) check.
+  if (!update.fresh) return;
+  const { confirmed } = await openDialogWindow({
+    title: 'Update available',
+    message: `FlareWeber ${update.version} is available`,
+    detail: `You are using ${app.getVersion()}. Download the new installer from the release page; your sites are kept.`,
+    confirmLabel: 'Open Download Page',
+    cancelLabel: 'Later',
+  });
+  if (confirmed) shell.openExternal(updates.RELEASES_PAGE);
+}
+
 function buildMenu() {
   const template = [
     {
@@ -272,11 +316,21 @@ function buildMenu() {
         },
         { label: 'Copy Stripe Redirect URI', click: () => copyToClipboard(stripeRedirectUri()) },
         { type: 'separator' },
+        ...(update
+          ? [
+              {
+                label: `Download FlareWeber ${update.version}...`,
+                click: () => shell.openExternal(updates.RELEASES_PAGE),
+              },
+              { type: 'separator' },
+            ]
+          : []),
         { label: 'Show Logs', click: () => shell.openPath(path.dirname(paths().logFile)) },
         { label: 'Show Data Folder', click: () => shell.openPath(paths().dataDir) },
         { role: 'quit' },
       ],
     },
+    workspaces.menu(openWorkspacesFolder),
     { role: 'editMenu' },
     { role: 'viewMenu' },
   ];
@@ -305,6 +359,7 @@ if (!gotLock) {
     buildMenu();
     const shown = createWindow();
     boot(shown);
+    shown.then(announceUpdate).catch((err) => note(`[update] ${err.message}`));
 
     const launchLink = deepLink.fromArgv(process.argv);
     if (launchLink) handleDeepLink(launchLink);
@@ -323,11 +378,14 @@ if (!gotLock) {
   ipcMain.handle('flareweber:credentials-file', () => paths().credentialsFile);
   ipcMain.handle('flareweber:stripe-redirect-uri', () => stripeRedirectUri());
 
+  workspaces.registerIpc();
+
   app.on('window-all-closed', () => {
     if (process.platform !== 'darwin') app.quit();
   });
 
   app.on('before-quit', async (event) => {
+    firstRun?.stop();
     if (server?.child) {
       event.preventDefault();
       await server.stop();

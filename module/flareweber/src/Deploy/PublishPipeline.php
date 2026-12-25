@@ -2,6 +2,7 @@
 
 namespace FlareWeber\Deploy;
 
+use FlareWeber\Commerce\InventorySync;
 use FlareWeber\Compiler\CompiledSite;
 use FlareWeber\Compiler\SiteCompiler;
 use FlareWeber\Models\Deployment;
@@ -25,7 +26,8 @@ class PublishPipeline
     public function __construct(
         private readonly SiteCompiler $compiler,
         private readonly DeploymentProviderInterface $provider,
-        private readonly PublishValidator $validator
+        private readonly PublishValidator $validator,
+        private readonly InventorySync $inventory = new InventorySync()
     ) {
     }
 
@@ -79,7 +81,11 @@ class PublishPipeline
             $mediaViaR2 = $this->mediaStep($site, $deployment);
 
             $compiled = null;
-            $this->step($deployment, 'compile', function () use ($site, $deployment, $mediaViaR2, &$compiled) {
+            $contentAsOf = now()->subSecond();
+            $this->step($deployment, 'compile', function () use ($site, $deployment, $environment, $mediaViaR2, &$compiled) {
+                if ($environment === 'production') {
+                    $this->inventory->pullBeforePublish($site, $deployment);
+                }
                 $compiled = $this->compiler->compile($site, mediaViaR2: $mediaViaR2);
                 $deployment->forceFill(['artifact_hash' => $compiled->hash()])->save();
                 $this->validator->validateCompiled($compiled, $deployment);
@@ -91,6 +97,7 @@ class PublishPipeline
                 );
             });
 
+            $this->abortIfCancelled($deployment);
             $result = $this->deployStep($site, $deployment, $compiled, $environment);
 
             $this->step($deployment, 'health', fn () => $this->healthCheck($deployment, $site, (string) $result->url, $environment));
@@ -99,8 +106,14 @@ class PublishPipeline
             $this->finish($deployment, 'success');
 
             if ($environment === 'production') {
-                $site->forceFill(['published_at' => now()])->save();
+                // The moment the pages were read, not the end of the run, so
+                // edits made during the publish still count as unpublished.
+                $site->forceFill(['published_at' => $contentAsOf])->save();
             }
+        } catch (DeploymentCancelledException) {
+            $deployment->finishRemainingSteps('skipped');
+            $deployment->appendLog('Cancelled. The live site was not changed.');
+            $this->finish($deployment, 'cancelled');
         } catch (\Throwable $e) {
             $deployment->appendLog('FAILED: ' . $e->getMessage());
             $deployment->finishRemainingSteps('skipped');
@@ -109,6 +122,34 @@ class PublishPipeline
         }
 
         return $deployment;
+    }
+
+    /**
+     * Ask a running deployment to stop. Only possible until the upload starts;
+     * returns false once it is too late.
+     */
+    public function cancel(Deployment $deployment): bool
+    {
+        $deployment->refresh();
+        $upload = collect($deployment->stepList())->firstWhere('key', 'upload');
+
+        if ($deployment->status !== 'running' || ($upload['status'] ?? 'pending') !== 'pending') {
+            return false;
+        }
+
+        $deployment->forceFill(['cancel_requested_at' => now()])->save();
+
+        return true;
+    }
+
+    private function abortIfCancelled(Deployment $deployment): void
+    {
+        $row = Deployment::query()->whereKey($deployment->id)->first(['status', 'cancel_requested_at']);
+        $upload = collect($deployment->stepList())->firstWhere('key', 'upload');
+
+        if ($row?->cancel_requested_at !== null && ($upload['status'] ?? 'pending') === 'pending') {
+            throw new DeploymentCancelledException();
+        }
     }
 
     private function runRollback(Site $site, Deployment $deployment): Deployment
@@ -153,6 +194,7 @@ class PublishPipeline
      */
     private function step(Deployment $deployment, string $key, callable $fn): mixed
     {
+        $this->abortIfCancelled($deployment);
         $deployment->setStep($key, 'running');
         $deployment->appendLog(Deployment::STEPS[$key] . '...');
 
@@ -189,11 +231,6 @@ class PublishPipeline
             $deployment->appendLog('Warning: ' . $warning);
         }
 
-        $errors = $this->validator->errors($site);
-        if ($errors !== []) {
-            throw new \RuntimeException(implode(' ', $errors));
-        }
-
         return 'OK';
     }
 
@@ -206,7 +243,7 @@ class PublishPipeline
             . ', D1 ' . ($resources['d1'] ? ($site->d1_database_name ?: 'yes') : 'none')
             . ', R2 ' . ($resources['r2'] ? ($site->r2_bucket_name ?: 'yes') : 'none');
 
-        if ($environment === 'production' && $site->requiresEcommerce()) {
+        if ($environment === 'production' && $site->requiresEcommerce() && $site->stripeMethod() !== null) {
             $secret = app(StripeConnectService::class)->registerWebhook($site);
             $deployment->appendLog($secret !== null
                 ? 'Stripe webhook endpoint registered.'

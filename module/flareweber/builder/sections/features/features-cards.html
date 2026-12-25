@@ -1,0 +1,39 @@
+<!--
+{
+  "name": "Cards with icons",
+  "tags": "benefits services boxes",
+  "use": "eyebrow heading text center",
+  "fields": {
+    "items": "features"
+  },
+  "style": {
+    "tone": "soft"
+  },
+  "defaults": {
+    "eyebrow": "What we do",
+    "heading": "Everything you need",
+    "text": "",
+    "items": [
+      {
+        "icon": "sparkles",
+        "title": "First service",
+        "text": "One or two sentences that explain it in plain words."
+      },
+      {
+        "icon": "wrench",
+        "title": "Second service",
+        "text": "What is included, and who is it for?"
+      },
+      {
+        "icon": "shield-check",
+        "title": "Third service",
+        "text": "Mention the result people can expect."
+      }
+    ]
+  }
+}
+-->
+<div class="s-in">
+  {{>head}}
+  <div class="s-grid -c3">{{#items}}<div class="s-card"{{e}}><span class="s-badge">{{icon icon}}</span><h3 class="s-h3"{{e title}}>{{title}}</h3>{{#text}}<p class="s-text"{{e text}}>{{br text}}</p>{{/text}}</div>{{/items}}</div>
+</div>

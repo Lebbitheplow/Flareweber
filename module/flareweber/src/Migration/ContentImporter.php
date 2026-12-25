@@ -2,6 +2,9 @@
 
 namespace FlareWeber\Migration;
 
+use FlareWeber\Admin\StarterContent;
+use FlareWeber\Admin\ProductPricing;
+use FlareWeber\Admin\VariantSet;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -29,12 +32,15 @@ class ContentImporter
     /** @var array<int, int> old content id => new id */
     private array $contentIds = [];
 
+    /** @var array<int, int> the part of $contentIds this import created */
+    private array $createdIds = [];
+
     /** @var array<int, int> old category id => new id */
     private array $categoryIds = [];
 
     /**
      * @param array{content?: array<int, array<string, mixed>>, categories?: array<int, array<string, mixed>>} $data
-     * @return array{content: int, categories: int, skipped: int}
+     * @return array{content: int, categories: int, skipped: int, replaced: int}
      */
     public function import(array $data): array
     {
@@ -49,6 +55,8 @@ class ContentImporter
             fn ($row) => is_array($row) && in_array($row['content_type'] ?? '', array_keys(self::MODELS), true)
         ));
         $categories = array_values(array_filter($data['categories'] ?? [], 'is_array'));
+
+        $replaced = $content !== [] ? StarterContent::trash() : 0;
 
         // Pass 1: content rows in parent-first order (parents get new ids before children).
         $created = 0;
@@ -74,6 +82,12 @@ class ContentImporter
             $this->linkCategories($row);
         }
 
+        if ($created > 0) {
+            StarterContent::mark();
+        }
+
+        (new LayoutImporter())->import($data, $this->contentIds, $this->createdIds, $this->categoryIds);
+
         if (function_exists('clearcache')) {
             try {
                 clearcache();
@@ -82,7 +96,7 @@ class ContentImporter
             }
         }
 
-        return ['content' => $created, 'categories' => $categoryCount, 'skipped' => $skipped];
+        return ['content' => $created, 'categories' => $categoryCount, 'skipped' => $skipped, 'replaced' => $replaced];
     }
 
     /**
@@ -105,6 +119,15 @@ class ContentImporter
             return null;
         }
 
+        // Importing twice, or into an install that has the page, keeps what is there.
+        $existing = DB::table('content')->where('content_type', $type)->where('url', trim((string) ($row['url'] ?? ''), '/'))
+            ->where(fn ($q) => $q->whereNull('is_deleted')->orWhere('is_deleted', 0))->value('id');
+        if ($existing !== null) {
+            $this->contentIds[(int) ($row['old_id'] ?? 0)] = (int) $existing;
+
+            return null;
+        }
+
         $attributes['content_type'] = $type;
         $attributes['url'] = $this->uniqueUrl((string) ($row['url'] ?? ''), $attributes['title']);
         $attributes['parent'] = $this->contentIds[(int) ($row['parent'] ?? 0)] ?? 0;
@@ -112,6 +135,8 @@ class ContentImporter
         $attributes['is_home'] = (int) ($row['is_home'] ?? 0) === 1 && !$this->homeExists() ? 1 : 0;
 
         $contentData = is_array($row['content_data'] ?? null) ? $row['content_data'] : [];
+        $variants = $contentData[VariantSet::FIELD] ?? null;
+        unset($contentData[VariantSet::FIELD]);
         if ($contentData !== []) {
             $attributes['content_data'] = array_map(fn ($v) => is_scalar($v) ? (string) $v : json_encode($v), $contentData);
         }
@@ -130,8 +155,19 @@ class ContentImporter
         $entity->save();
         $newId = (int) $entity->id;
         $this->contentIds[(int) $row['old_id']] = $newId;
+        $this->createdIds[(int) $row['old_id']] = $newId;
 
         $this->createCustomFields($newId, is_array($row['custom_fields'] ?? null) ? $row['custom_fields'] : []);
+
+        // Variant ids are derived from the product id, which has just changed.
+        if ($variants !== null) {
+            $entity->setContentData([
+                VariantSet::FIELD => VariantSet::decode((int) $row['old_id'], $variants)->copyTo($newId)->encode(),
+            ])->save();
+        }
+        if ($type === 'product' && is_numeric($row['sale']['price'] ?? null) && is_numeric($row['sale']['compare_at'] ?? null)) {
+            ProductPricing::write($entity, (float) $row['sale']['price'], (float) $row['sale']['compare_at']);
+        }
 
         return $newId;
     }
@@ -218,6 +254,16 @@ class ContentImporter
             return null;
         }
 
+        $owner = $this->contentIds[(int) ($row['rel_id'] ?? 0)] ?? 0;
+        $existing = DB::table('categories')->where('data_type', (string) ($row['data_type'] ?? 'category'))
+            ->where('title', $title)->where('rel_id', $owner)
+            ->where(fn ($q) => $q->whereNull('is_deleted')->orWhere('is_deleted', 0))->value('id');
+        if ($existing !== null) {
+            $this->categoryIds[(int) ($row['old_id'] ?? 0)] = (int) $existing;
+
+            return null;
+        }
+
         $category = new $model();
         $category->fill([
             'title' => $title,
@@ -226,7 +272,7 @@ class ContentImporter
             'content' => $row['content'] ?? null,
             'data_type' => (string) ($row['data_type'] ?? 'category'),
             'rel_type' => 'content',
-            'rel_id' => $this->contentIds[(int) ($row['rel_id'] ?? 0)] ?? 0,
+            'rel_id' => $owner,
             'parent_id' => $this->categoryIds[(int) ($row['parent_id'] ?? 0)] ?? 0,
             'position' => (int) ($row['position'] ?? 0),
             'is_active' => (int) ($row['is_active'] ?? 1),
@@ -246,7 +292,7 @@ class ContentImporter
      */
     private function linkCategories(array $row): void
     {
-        $newId = $this->contentIds[(int) ($row['old_id'] ?? 0)] ?? null;
+        $newId = $this->createdIds[(int) ($row['old_id'] ?? 0)] ?? null;
         if ($newId === null) {
             return;
         }

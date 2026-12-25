@@ -1,0 +1,59 @@
+{
+ "name": "Events",
+ "description": "Dates, places and tickets.",
+ "title": "Events",
+ "order": 10,
+ "sections": [
+  {
+   "type": "events-cards",
+   "props": {
+    "eyebrow": "Dates",
+    "heading": "What is on",
+    "items": [
+     {
+      "when": "1 June",
+      "title": "First event",
+      "text": "Say what happens and who it is for.",
+      "link": {
+       "label": "Sign up",
+       "href": "page:contact"
+      },
+      "image": "photo:events-concert-crowd"
+     },
+     {
+      "when": "15 June",
+      "title": "Second event",
+      "text": "Say what happens and who it is for.",
+      "link": {
+       "label": "Sign up",
+       "href": "page:contact"
+      },
+      "image": "photo:events-buffet-table"
+     },
+     {
+      "when": "1 July",
+      "title": "Third event",
+      "text": "Say what happens and who it is for.",
+      "link": {
+       "label": "Sign up",
+       "href": "page:contact"
+      },
+      "image": "photo:events-vintage-microphone"
+     }
+    ],
+    "text": "",
+    "center": false
+   }
+  },
+  {
+   "type": "contact-newsletter",
+   "props": {
+    "heading": "Never miss a date",
+    "text": "We write when something new is planned.",
+    "send": "Sign up",
+    "eyebrow": "",
+    "note": ""
+   }
+  }
+ ]
+}

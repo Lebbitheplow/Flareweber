@@ -1,0 +1,37 @@
+<!--
+{
+  "name": "Numbered points",
+  "tags": "steps approach process",
+  "use": "eyebrow heading text center",
+  "fields": {
+    "items": "points"
+  },
+  "defaults": {
+    "eyebrow": "Our approach",
+    "heading": "How we work",
+    "text": "",
+    "items": [
+      {
+        "title": "Listen",
+        "text": "We start with your questions and wishes."
+      },
+      {
+        "title": "Design",
+        "text": "You see a plan before anything is made."
+      },
+      {
+        "title": "Build",
+        "text": "We keep you up to date along the way."
+      },
+      {
+        "title": "Care",
+        "text": "We stay around after it is finished."
+      }
+    ]
+  }
+}
+-->
+<div class="s-in">
+  {{>head}}
+  <ol class="s-grid -c4">{{#items}}<li{{e}}><span class="num">{{@n}}</span><h3 class="s-h3"{{e title}}>{{title}}</h3>{{#text}}<p class="s-text"{{e text}}>{{br text}}</p>{{/text}}</li>{{/items}}</ol>
+</div>

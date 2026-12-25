@@ -1,0 +1,119 @@
+<!--
+{
+  "name": "Plans side by side",
+  "tags": "packages subscription compare",
+  "use": "eyebrow heading text center",
+  "fields": {
+    "items": {
+      "type": "list",
+      "label": "Plans",
+      "itemLabel": "Plan",
+      "max": 4,
+      "fields": {
+        "title": "title",
+        "price": "price",
+        "per": {
+          "type": "text",
+          "label": "Per what"
+        },
+        "text": "text",
+        "items": {
+          "type": "list",
+          "label": "What is included",
+          "itemLabel": "Line",
+          "max": 14,
+          "fields": {
+            "text": "line"
+          }
+        },
+        "button": "button",
+        "flag": {
+          "type": "text",
+          "label": "Label on top (highlights this plan)"
+        }
+      }
+    }
+  },
+  "defaults": {
+    "eyebrow": "Pricing",
+    "heading": "Pick a plan that fits",
+    "text": "",
+    "center": true,
+    "items": [
+      {
+        "title": "Basic",
+        "price": "$19",
+        "per": "a month",
+        "text": "For getting started",
+        "items": [
+          {
+            "text": "The most important thing"
+          },
+          {
+            "text": "Something useful"
+          },
+          {
+            "text": "Help by email"
+          }
+        ],
+        "button": {
+          "label": "Choose Basic",
+          "href": "page:contact"
+        },
+        "flag": ""
+      },
+      {
+        "title": "Plus",
+        "price": "$39",
+        "per": "a month",
+        "text": "For most people",
+        "items": [
+          {
+            "text": "Everything in Basic"
+          },
+          {
+            "text": "Something extra"
+          },
+          {
+            "text": "Another good thing"
+          },
+          {
+            "text": "Help by phone"
+          }
+        ],
+        "button": {
+          "label": "Choose Plus",
+          "href": "page:contact"
+        },
+        "flag": "Most chosen"
+      },
+      {
+        "title": "Pro",
+        "price": "$79",
+        "per": "a month",
+        "text": "For larger teams",
+        "items": [
+          {
+            "text": "Everything in Plus"
+          },
+          {
+            "text": "The best thing you offer"
+          },
+          {
+            "text": "Your own contact person"
+          }
+        ],
+        "button": {
+          "label": "Choose Pro",
+          "href": "page:contact"
+        },
+        "flag": ""
+      }
+    ]
+  }
+}
+-->
+<div class="s-in">
+  {{>head}}
+  <div class="s-grid -c3">{{#items}}<div class="s-card plan{{#flag}} -hot{{/flag}}"{{e}}>{{#flag}}<span class="flag"{{e flag}}>{{flag}}</span>{{/flag}}<h3 class="s-h3"{{e title}}>{{title}}</h3>{{#text}}<p class="s-text"{{e text}}>{{br text}}</p>{{/text}}<p class="amount"><span{{e price}}>{{price}}</span>{{#per}} <small{{e per}}>{{per}}</small>{{/per}}</p><ul>{{#items}}<li{{e}}>{{icon =check}}<span{{e text}}>{{text}}</span></li>{{/items}}</ul>{{btn button}}</div>{{/items}}</div>
+</div>

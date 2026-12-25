@@ -31,7 +31,10 @@ class DeploymentSpawner
         $php = $this->phpBinary();
         $logFile = $this->logFile($deployment);
 
-        $command = escapeshellarg($php) . ' ' . escapeshellarg($artisan)
+        // Without a php.ini the CLI prints every deprecation notice from the
+        // vendored packages into the deployment log.
+        $command = escapeshellarg($php) . ' -d display_errors=0 -d error_reporting=' . (E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED)
+            . ' ' . escapeshellarg($artisan)
             . ' flareweber:run-deployment ' . (int) $deployment->id;
 
         try {

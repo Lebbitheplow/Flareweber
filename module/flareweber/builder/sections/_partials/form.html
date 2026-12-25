@@ -1,0 +1,10 @@
+<form class="s-form" data-fw-form="contact" method="post" action="#">
+        <div class="two">
+          <label>Your name<input type="text" name="name" autocomplete="name" required></label>
+          <label>Email address<input type="email" name="email" autocomplete="email" required></label>
+        </div>
+        {{#phone}}<label>Phone number (optional)<input type="tel" name="phone" autocomplete="tel"></label>{{/phone}}
+        {{#question}}<label><span{{e question}}>{{question}}</span><input type="text" name="subject"></label>{{/question}}
+        <label>Message<textarea name="message" rows="5" required></textarea></label>
+        <button class="s-btn" type="submit"{{e send}}>{{send}}</button>
+      </form>

@@ -15,9 +15,19 @@ class SeedGenerator
     public const UNLIMITED = -1;
 
     /**
+     * Apply only what changed in the CMS since the last publish, so items sold
+     * on the live site in the meantime are not put back into stock.
+     */
+    private const MERGE_STOCK = 'UPDATE SET quantity = CASE '
+        . 'WHEN excluded.quantity = -1 THEN -1 '
+        . 'WHEN inventory.synced_quantity IS NULL OR inventory.synced_quantity = -1 OR inventory.quantity = -1 THEN excluded.quantity '
+        . 'ELSE MAX(inventory.quantity + excluded.quantity - inventory.synced_quantity, 0) END, '
+        . 'synced_quantity = excluded.quantity';
+
+    /**
      * @param array<int, array<string, mixed>> $products
      * @param array<string, scalar|null> $settings   key/value rows for the settings table
-     * @param bool $syncInventory   when false, existing inventory quantities are left alone
+     * @param bool $syncInventory   when false, stock on the live site is never changed
      */
     public function generate(array $products, array $settings = [], bool $syncInventory = true): string
     {
@@ -79,18 +89,22 @@ class SeedGenerator
                 $slug = 'category-' . $id;
             }
 
-            $parent = isset($category['parent_id']) && (int) $category['parent_id'] > 0
-                ? (string) (int) $category['parent_id']
-                : 'NULL';
-
+            $sql .= $this->freeSlug('categories', $slug, $id);
             $sql .= sprintf(
-                "INSERT INTO categories (id, slug, name, parent_id) VALUES (%d, %s, %s, %s) "
-                . "ON CONFLICT(id) DO UPDATE SET slug = excluded.slug, name = excluded.name, parent_id = excluded.parent_id;\n",
+                "INSERT INTO categories (id, slug, name, parent_id) VALUES (%d, %s, %s, NULL) "
+                . "ON CONFLICT(id) DO UPDATE SET slug = excluded.slug, name = excluded.name, parent_id = NULL;\n",
                 $id,
                 $this->quote($slug),
-                $this->quote($name),
-                $parent
+                $this->quote($name)
             );
+        }
+
+        // D1 enforces foreign keys, so parents are linked once every row exists.
+        foreach ($categories as $id => $category) {
+            $parent = (int) ($category['parent_id'] ?? 0);
+            if (isset($categories[$parent]) && $parent !== $id) {
+                $sql .= sprintf("UPDATE categories SET parent_id = %d WHERE id = %d;\n", $parent, $id);
+            }
         }
 
         return $sql . "\n";
@@ -103,15 +117,23 @@ class SeedGenerator
 
         $variants = $this->variantsFor($product, $id);
         $images = array_values(array_filter(array_map('strval', (array) ($product['images'] ?? []))));
+        $options = array_values((array) ($product['options'] ?? []));
 
-        $sql = sprintf(
-            "INSERT INTO products (id, slug, title, description, image, is_active, price_cents, currency, sku, images_json) "
-            . "VALUES (%d, %s, %s, %s, %s, %d, %d, %s, %s, %s) "
+        // Slugs are unique; one that moved to another product has to be freed first.
+        $slug = (string) ($product['slug'] ?? ('product-' . $id));
+        $sql = $this->freeSlug('products', $slug, $id);
+
+        $sql .= sprintf(
+            "INSERT INTO products (id, slug, title, description, image, is_active, price_cents, currency, sku, images_json, "
+            . "options_json, compare_at_cents, requires_shipping) "
+            . "VALUES (%d, %s, %s, %s, %s, %d, %d, %s, %s, %s, %s, %s, %d) "
             . "ON CONFLICT(id) DO UPDATE SET slug = excluded.slug, title = excluded.title, "
             . "description = excluded.description, image = excluded.image, is_active = excluded.is_active, "
-            . "price_cents = excluded.price_cents, currency = excluded.currency, sku = excluded.sku, images_json = excluded.images_json;\n",
+            . "price_cents = excluded.price_cents, currency = excluded.currency, sku = excluded.sku, images_json = excluded.images_json, "
+            . "options_json = excluded.options_json, compare_at_cents = excluded.compare_at_cents, "
+            . "requires_shipping = excluded.requires_shipping;\n",
             $id,
-            $this->quote((string) ($product['slug'] ?? ('product-' . $id))),
+            $this->quote($slug),
             $this->quote((string) ($product['title'] ?? '')),
             $this->quote((string) ($product['description'] ?? '')),
             $this->nullableQuote($product['image'] ?? null),
@@ -119,29 +141,44 @@ class SeedGenerator
             (int) ($product['price_cents'] ?? $variants[0]['price_cents']),
             $this->quote($variants[0]['currency']),
             $this->nullableQuote($product['sku'] ?? null),
-            $this->quote((string) json_encode($images, JSON_UNESCAPED_SLASHES))
+            $this->quote((string) json_encode($images, JSON_UNESCAPED_SLASHES)),
+            $options !== [] ? $this->quote($this->json($options)) : 'NULL',
+            isset($product['compare_at_cents']) ? (string) (int) $product['compare_at_cents'] : 'NULL',
+            ($product['requires_shipping'] ?? true) ? 1 : 0
         );
 
-        foreach ($variants as $variant) {
+        foreach ($variants as $position => $variant) {
             $sql .= sprintf(
-                "INSERT INTO product_variants (id, product_id, sku, title, price_cents, currency) VALUES (%d, %d, %s, %s, %d, %s) "
+                "INSERT INTO product_variants (id, product_id, sku, title, price_cents, currency, is_active, options_json, position) "
+                . "VALUES (%d, %d, %s, %s, %d, %s, 1, %s, %d) "
                 . "ON CONFLICT(id) DO UPDATE SET product_id = excluded.product_id, sku = excluded.sku, "
-                . "title = excluded.title, price_cents = excluded.price_cents, currency = excluded.currency;\n",
+                . "title = excluded.title, price_cents = excluded.price_cents, currency = excluded.currency, "
+                . "is_active = 1, options_json = excluded.options_json, position = excluded.position;\n",
                 $variant['id'],
                 $id,
                 $this->nullableQuote($variant['sku']),
                 $this->quote($variant['title']),
                 $variant['price_cents'],
-                $this->quote($variant['currency'])
+                $this->quote($variant['currency']),
+                $variant['options'] !== [] ? $this->quote($this->json($variant['options'])) : 'NULL',
+                $position
             );
 
             $sql .= sprintf(
-                "INSERT INTO inventory (variant_id, quantity) VALUES (%d, %d) ON CONFLICT(variant_id) DO %s;\n",
+                "INSERT INTO inventory (variant_id, quantity, synced_quantity) VALUES (%d, %d, %d) ON CONFLICT(variant_id) DO %s;\n",
                 $variant['id'],
                 $variant['quantity'],
-                $syncInventory ? 'UPDATE SET quantity = excluded.quantity' : 'NOTHING'
+                $variant['quantity'],
+                $syncInventory ? self::MERGE_STOCK : 'NOTHING'
             );
         }
+
+        // Variants removed in the CMS stay for old orders but can't be bought.
+        $sql .= sprintf(
+            "UPDATE product_variants SET is_active = 0 WHERE product_id = %d AND id NOT IN (%s);\n",
+            $id,
+            implode(', ', array_column($variants, 'id'))
+        );
 
         $categoryIds = [];
         foreach ($product['categories'] ?? [] as $category) {
@@ -172,7 +209,7 @@ class SeedGenerator
      * store shim relies on.
      *
      * @param array<string, mixed> $product
-     * @return array<int, array{id: int, sku: string|null, title: string, price_cents: int, currency: string, quantity: int}>
+     * @return array<int, array{id: int, sku: string|null, title: string, options: array<int, string>, price_cents: int, currency: string, quantity: int}>
      */
     private function variantsFor(array $product, int $productId): array
     {
@@ -189,6 +226,7 @@ class SeedGenerator
                 'id' => $variantId,
                 'sku' => isset($variant['sku']) && $variant['sku'] !== '' ? (string) $variant['sku'] : null,
                 'title' => (string) ($variant['title'] ?? 'Default'),
+                'options' => array_values((array) ($variant['options'] ?? [])),
                 'price_cents' => (int) ($variant['price_cents'] ?? $product['price_cents'] ?? 0),
                 'currency' => $currency,
                 'quantity' => $this->quantity($variant['quantity'] ?? $product['quantity'] ?? self::UNLIMITED),
@@ -203,6 +241,7 @@ class SeedGenerator
             'id' => $productId * 10,
             'sku' => isset($product['sku']) && $product['sku'] !== '' ? (string) $product['sku'] : null,
             'title' => 'Default',
+            'options' => [],
             'price_cents' => (int) ($product['price_cents'] ?? 0),
             'currency' => $currency,
             'quantity' => $this->quantity($product['quantity'] ?? self::UNLIMITED),
@@ -219,6 +258,11 @@ class SeedGenerator
         return 'UPDATE products SET is_active = 0 WHERE id NOT IN (' . implode(', ', $ids) . ");\n\n";
     }
 
+    private function freeSlug(string $table, string $slug, int $id): string
+    {
+        return sprintf("UPDATE %s SET slug = slug || '-old-' || id WHERE slug = %s AND id <> %d;\n", $table, $this->quote($slug), $id);
+    }
+
     private function quantity(mixed $value): int
     {
         if ($value === null || $value === '' || $value === 'nolimit') {
@@ -228,6 +272,11 @@ class SeedGenerator
         $quantity = (int) $value;
 
         return $quantity < 0 ? self::UNLIMITED : $quantity;
+    }
+
+    private function json(array $value): string
+    {
+        return (string) json_encode($value, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     }
 
     private function nullableQuote(mixed $value): string

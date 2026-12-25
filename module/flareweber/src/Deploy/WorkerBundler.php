@@ -91,6 +91,6 @@ class WorkerBundler
             return $local;
         }
 
-        return 'npx --yes esbuild@0.25';
+        return 'npx --yes esbuild@0.28';
     }
 }

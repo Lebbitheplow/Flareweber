@@ -1,0 +1,173 @@
+{
+ "name": "Blog or magazine",
+ "description": "Made for reading: your latest posts first, with a sign-up for your letter.",
+ "order": 14,
+ "design": {
+  "palette": "desert-and-sea",
+  "fonts": {
+   "heading": "newsreader",
+   "body": "instrument-sans",
+   "weight": "500"
+  },
+  "radius": "s",
+  "buttons": "solid",
+  "pill": false,
+  "size": "m",
+  "header": {
+   "layout": "split",
+   "sticky": true,
+   "tone": "base",
+   "search": true,
+   "account": false
+  },
+  "footer": {
+   "layout": "simple",
+   "tone": "soft",
+   "text": "",
+   "copyright": "",
+   "social": [],
+   "contact": [
+    {
+     "icon": "mail",
+     "text": "hello@example.com",
+     "href": "mailto:hello@example.com"
+    },
+    {
+     "icon": "phone",
+     "text": "+1 555 0100",
+     "href": "tel:+15550100"
+    }
+   ]
+  }
+ },
+ "pages": [
+  {
+   "slug": "home",
+   "title": "Home",
+   "sections": [
+    {
+     "type": "hero-minimal",
+     "props": {
+      "heading": "Notes on cooking, walking and paying attention",
+      "text": "{name} is a small magazine written at a kitchen table. New stories every week.",
+      "eyebrow": "",
+      "primary": {
+       "label": "",
+       "href": ""
+      }
+     },
+     "style": {
+      "space": "m"
+     }
+    },
+    {
+     "type": "blog-grid",
+     "props": {
+      "heading": "Latest stories",
+      "count": 6,
+      "button": {
+       "label": "All stories",
+       "href": "page:blog"
+      },
+      "eyebrow": "",
+      "text": "",
+      "center": false
+     }
+    },
+    {
+     "type": "contact-newsletter",
+     "props": {
+      "heading": "The Sunday letter",
+      "text": "One story, one recipe and one good question. Every Sunday morning.",
+      "send": "Sign up",
+      "eyebrow": "",
+      "note": ""
+     },
+     "style": {
+      "tone": "brand"
+     }
+    },
+    {
+     "type": "content-image",
+     "props": {
+      "eyebrow": "About",
+      "heading": "Who writes this",
+      "text": "Introduce yourself in three sentences. Readers like to know who is talking to them.",
+      "button": {
+       "label": "More",
+       "href": "page:about"
+      },
+      "image": "photo:education-reading-book",
+      "reverse": true
+     }
+    }
+   ]
+  },
+  {
+   "slug": "blog",
+   "title": "Stories",
+   "kind": "blog",
+   "sections": [
+    {
+     "type": "blog-listing",
+     "props": {
+      "heading": "All stories",
+      "text": ""
+     }
+    }
+   ]
+  },
+  {
+   "slug": "about",
+   "title": "About",
+   "sections": [
+    {
+     "type": "content-overlap",
+     "props": {
+      "eyebrow": "About",
+      "heading": "Written slowly, on purpose",
+      "text": "Say why you write, what you write about and how often. Then stop. The stories do the rest.",
+      "image": "photo:education-open-book-outdoors",
+      "button": {
+       "label": "",
+       "href": ""
+      }
+     }
+    },
+    {
+     "type": "content-text",
+     "props": {
+      "heading": "Write with us",
+      "body": "<p>We like stories from people who know one thing very well. Send us an idea in five lines and we will answer within two weeks.</p>",
+      "eyebrow": "",
+      "center": false
+     }
+    }
+   ]
+  },
+  {
+   "slug": "contact",
+   "title": "Contact",
+   "sections": [
+    {
+     "type": "contact-split",
+     "props": {
+      "eyebrow": "Contact",
+      "heading": "Write to us",
+      "text": "Send a message and we will answer as soon as we can.",
+      "items": [
+       {
+        "icon": "mail",
+        "title": "Email",
+        "text": "hello@example.com",
+        "link": "mailto:hello@example.com"
+       }
+      ],
+      "phone": false,
+      "question": ""
+     }
+    }
+   ]
+  }
+ ]
+}

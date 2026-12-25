@@ -1,0 +1,27 @@
+<!--
+{
+  "name": "Newsletter sign-up",
+  "tags": "email subscribe list",
+  "use": "eyebrow heading text send",
+  "fields": {
+    "note": "note"
+  },
+  "form": true,
+  "style": {
+    "tone": "soft",
+    "space": "s"
+  },
+  "defaults": {
+    "eyebrow": "",
+    "heading": "Stay in the loop",
+    "text": "News and offers in your inbox, about once a month.",
+    "send": "Sign up",
+    "note": "You can stop at any time."
+  }
+}
+-->
+<div class="s-in"><div class="s-stack -center">
+      {{>copy}}
+      <form class="s-form" data-fw-form="newsletter" method="post" action="#"><label>Email address<input type="email" name="email" autocomplete="email" required></label><button class="s-btn" type="submit"{{e send}}>{{send}}</button></form>
+      {{#note}}<p class="s-small"{{e note}}>{{note}}</p>{{/note}}
+</div></div>

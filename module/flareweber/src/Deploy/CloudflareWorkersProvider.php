@@ -56,15 +56,24 @@ class CloudflareWorkersProvider implements DeploymentProviderInterface
         $steps = [];
         $log = [];
 
+        $migrated = 0;
+
         try {
             $modulePath = $this->prepareModule($compiled, $environment, $log);
+
+            // Schema changes only add to the database, so the live version
+            // keeps working while the new one finds its columns on arrival.
+            if (!$preview && $site->requiresD1()) {
+                $migrated = $this->migrateDatabase($site, $compiled, $client, $connection->account_id);
+            }
+
             $assetsDir = $compiled->directory . '/worker/assets';
 
             $versionId = $uploader->deploy(
                 $workerName,
                 $modulePath,
                 $uploader->hasAssets($assetsDir) ? $assetsDir : null,
-                $this->uploadMetadata($site, $environment)
+                WorkerMetadata::build($site->fresh(), $environment, $compiled)
             );
             $uploader->enableSubdomain($workerName);
 
@@ -92,7 +101,7 @@ class CloudflareWorkersProvider implements DeploymentProviderInterface
             $steps['seed'] = ['status' => 'skipped', 'detail' => 'Site has no database'];
         } else {
             try {
-                $count = $this->seedDatabase($site, $compiled, $client, $connection->account_id);
+                $count = $migrated + $this->seedDatabase($site, $compiled, $client, $connection->account_id);
                 $steps['seed'] = ['status' => 'done', 'detail' => "Applied {$count} statements to {$site->d1_database_name}"];
                 $log[] = "Seeded D1 {$site->d1_database_name} ({$count} statements)";
             } catch (\Throwable $e) {
@@ -200,21 +209,19 @@ class CloudflareWorkersProvider implements DeploymentProviderInterface
     {
         $secrets = ['CART_SECRET' => $site->cartSecret()];
 
-        if (!$preview && $site->requiresEcommerce()) {
-            $stripeSecret = (string) $site->secret('stripe_secret_key');
-
-            if ($stripeSecret === '') {
-                throw new \RuntimeException(
-                    'Ecommerce site is missing its Stripe secret key. Reconnect Stripe in site settings.'
-                );
-            }
-
+        $stripeSecret = (string) $site->secret('stripe_secret_key');
+        // Without one the shop is a catalogue: its checkout says that it cannot take payments yet.
+        if (!$preview && $site->requiresEcommerce() && $stripeSecret !== '') {
             $secrets['STRIPE_SECRET_KEY'] = $stripeSecret;
 
             $webhookSecret = (string) $site->secret('stripe_webhook_secret');
             if ($webhookSecret !== '') {
                 $secrets['STRIPE_WEBHOOK_SECRET'] = $webhookSecret;
             }
+        }
+
+        if (!$preview && $site->emailSettings()['provider'] === 'resend' && $site->emailSettings()['ready']) {
+            $secrets['RESEND_API_KEY'] = (string) $site->secret('resend_api_key');
         }
 
         foreach ($secrets as $name => $value) {
@@ -224,19 +231,14 @@ class CloudflareWorkersProvider implements DeploymentProviderInterface
         return array_keys($secrets);
     }
 
-    private function seedDatabase(Site $site, CompiledSite $compiled, CloudflareClient $client, string $accountId): int
+    private function migrateDatabase(Site $site, CompiledSite $compiled, CloudflareClient $client, string $accountId): int
     {
-        $databaseId = $site->d1DatabaseId();
-
-        if ($databaseId === null) {
-            throw new \RuntimeException('The D1 database id is unknown; provisioning did not record it.');
-        }
-
+        $databaseId = $this->databaseId($site);
         $template = rtrim((string) config('flareweber.worker.template_path'), '/');
         $seeder = new D1Seeder($client);
         $count = 0;
 
-        // 1. baseline schema (compiled copy, else the template's)
+        // Baseline schema (compiled copy, else the template's)
         $schema = File::exists($compiled->directory . '/worker/schema.sql')
             ? $compiled->directory . '/worker/schema.sql'
             : $template . '/schema.sql';
@@ -244,15 +246,23 @@ class CloudflareWorkersProvider implements DeploymentProviderInterface
             $count += $seeder->applySql($accountId, $databaseId, File::get($schema));
         }
 
-        // 2. incremental migrations, once each (schema_migrations bookkeeping)
-        $count += count($seeder->applyMigrations($accountId, $databaseId, $template . '/migrations'));
+        // Incremental migrations, once each (schema_migrations bookkeeping)
+        return $count + count($seeder->applyMigrations($accountId, $databaseId, $template . '/migrations'));
+    }
 
-        // 3. content upserts
-        if (File::exists($compiled->directory . '/seed.sql')) {
-            $count += $seeder->applySql($accountId, $databaseId, File::get($compiled->directory . '/seed.sql'));
-        }
+    private function seedDatabase(Site $site, CompiledSite $compiled, CloudflareClient $client, string $accountId): int
+    {
+        $seed = $compiled->directory . '/seed.sql';
 
-        return $count;
+        return File::exists($seed)
+            ? (new D1Seeder($client))->applySql($accountId, $this->databaseId($site), File::get($seed))
+            : 0;
+    }
+
+    private function databaseId(Site $site): string
+    {
+        return $site->fresh()->d1DatabaseId()
+            ?? throw new \RuntimeException('The D1 database id is unknown; provisioning did not record it.');
     }
 
     /**
@@ -295,58 +305,6 @@ class CloudflareWorkersProvider implements DeploymentProviderInterface
         throw new \RuntimeException(
             'Unable to bundle the Worker. Run "npm run bundle" in the worker template to produce dist/worker.mjs.'
         );
-    }
-
-    /**
-     * Workers upload metadata (contract B): bindings, vars, compatibility.
-     *
-     * @return array<string, mixed>
-     */
-    private function uploadMetadata(Site $site, string $environment): array
-    {
-        $preview = $environment === 'preview';
-        $site = $site->fresh();
-
-        $bindings = [
-            ['type' => 'assets', 'name' => 'ASSETS'],
-        ];
-
-        $d1Id = $site->d1DatabaseId();
-        if (!$preview && $site->requiresD1() && $d1Id !== null) {
-            $bindings[] = ['type' => 'd1', 'name' => 'DB', 'id' => $d1Id];
-        }
-
-        if ($site->requiresR2() && $site->r2_bucket_name) {
-            $bindings[] = ['type' => 'r2_bucket', 'name' => 'MEDIA', 'bucket_name' => $site->r2_bucket_name];
-        }
-
-        $siteUrl = $preview ? $site->previewUrl() : $site->liveUrl();
-        $features = [
-            'ecommerce' => !$preview && $site->requiresEcommerce(),
-            'forms' => !$preview && (bool) ($site->settings['forms'] ?? false),
-        ];
-
-        $vars = [
-            'SITE_NAME' => (string) $site->name,
-            'SITE_URL' => (string) $siteUrl,
-            'SITE_DOMAIN' => (string) ($site->domain ?? ''),
-            'CURRENCY' => strtoupper((string) ($site->settings['currency'] ?? 'USD')),
-            'FEATURES' => (string) json_encode($features),
-        ];
-
-        foreach ($vars as $name => $text) {
-            $bindings[] = ['type' => 'plain_text', 'name' => $name, 'text' => $text];
-        }
-
-        return [
-            'main_module' => 'worker.mjs',
-            'compatibility_date' => (string) config('flareweber.cloudflare.worker_compatibility_date', '2025-09-01'),
-            'compatibility_flags' => ['nodejs_compat'],
-            'bindings' => $bindings,
-            'keep_bindings' => ['secret_text', 'secret_key'],
-            'assets' => ['config' => WorkerUploader::ASSETS_CONFIG],
-            'observability' => ['enabled' => true],
-        ];
     }
 
     private function workerName(Site $site, string $environment): string

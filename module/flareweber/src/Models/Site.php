@@ -161,6 +161,46 @@ class Site extends Model
         return is_string($id) && $id !== '' ? $id : null;
     }
 
+    /** @return array<int, string> extra hostnames that redirect to the main domain */
+    public function altDomains(): array
+    {
+        return array_values(array_filter(array_map('strval', (array) ($this->settings['alt_domains'] ?? []))));
+    }
+
+    /** @return array<int, array{from: string, to: string, code: int}> */
+    public function redirects(): array
+    {
+        return array_values(array_filter((array) ($this->settings['redirects'] ?? []), 'is_array'));
+    }
+
+    /** @return array{provider: string, from: string, reply_to: string, has_key: bool, ready: bool} */
+    public function emailSettings(): array
+    {
+        $email = (array) ($this->settings['email'] ?? []);
+        $provider = in_array($email['provider'] ?? null, ['resend', 'cloudflare'], true) ? $email['provider'] : 'none';
+        $from = (string) ($email['from'] ?? '');
+        $hasKey = (string) $this->secret('resend_api_key') !== '';
+
+        return [
+            'provider' => $provider,
+            'from' => $from,
+            'reply_to' => (string) ($email['reply_to'] ?? ''),
+            'has_key' => $hasKey,
+            'ready' => $from !== '' && ($provider === 'cloudflare' || ($provider === 'resend' && $hasKey)),
+        ];
+    }
+
+    /** @return array{ecommerce: bool, forms: bool, accounts: bool, search: bool} */
+    public function features(): array
+    {
+        return [
+            'ecommerce' => $this->requiresEcommerce(),
+            'forms' => (bool) ($this->settings['forms'] ?? false),
+            'accounts' => $this->requiresEcommerce() && (bool) ($this->settings['accounts'] ?? true),
+            'search' => (bool) ($this->settings['search'] ?? true),
+        ];
+    }
+
     public function stripeMethod(): ?string
     {
         $method = $this->settings['stripe_method'] ?? null;

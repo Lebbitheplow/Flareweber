@@ -1,0 +1,24 @@
+<!--
+{
+  "name": "Text and photo",
+  "tags": "about image story",
+  "use": "eyebrow heading text button image reverse",
+  "defaults": {
+    "eyebrow": "About us",
+    "heading": "A few words about who you are",
+    "text": "Tell your story here. How did it start, and what do you care about? People like to know who they are dealing with.",
+    "button": {
+      "label": "More about us",
+      "href": "page:about"
+    },
+    "image": "photo:office-team-hands-laptops"
+  }
+}
+-->
+<div class="s-in"><div class="s-split{{#reverse}} -reverse{{/reverse}}">
+  <div>{{img image "s-pic -land"}}</div>
+  <div class="s-stack">
+      {{>copy}}
+      {{>more}}
+  </div>
+</div></div>

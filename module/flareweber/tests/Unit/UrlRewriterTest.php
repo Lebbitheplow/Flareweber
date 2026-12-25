@@ -101,7 +101,7 @@ class UrlRewriterTest extends TestCase
 
         $this->assertStringContainsString('<link rel="canonical" href="https://shop.example.com/about/">', $out);
         $this->assertStringContainsString('<meta property="og:url" content="https://shop.example.com/about/">', $out);
-        $this->assertStringContainsString('<meta property="og:image" content="/media/og.png">', $out);
+        $this->assertStringContainsString('<meta property="og:image" content="https://shop.example.com/media/og.png">', $out);
         $this->assertStringContainsString('href="/userfiles/templates/t/css/s.css"', $out);
         $this->assertStringContainsString('url("/userfiles/templates/t/img/bg.png")', $out);
         $this->assertStringContainsString('<a href="/">Home</a>', $out);
@@ -152,6 +152,43 @@ class UrlRewriterTest extends TestCase
             '{"url":"/red-mug","image":"\/userfiles\/media\/a.png"}',
             $this->rewriter()->rewriteStructuredData($json)
         );
+        $this->assertStringContainsString('\/\/shop.example.com\/media\/a.png', $this->rewriter(true, 'https://shop.example.com')->rewriteStructuredData($json));
+    }
+
+    public function testLocalAddressesInCustomAttributesAndScriptsAreRewritten(): void
+    {
+        $o = 'http://127.0.0.1:8471';
+        $doc = HtmlDocument::parse('<html><head><meta name="x" content="' . $o . '/about"></head><body>'
+            . '<div data-background-image="' . $o . '/userfiles/media/bg.jpg" data-config=\'{"img":"http:\/\/127.0.0.1:8471\/userfiles\/templates\/t\/a.png"}\'></div>'
+            . '<a href="https://share.example/?u=' . rawurlencode($o . '/about') . '&v=' . $o . '/about">Share</a>'
+            . '<script>var root = "' . $o . '", api = "' . $o . '/", next = \'' . $o . '/shop/item?x=1\'; go("http://127.0.0.1:84710/x");</script>'
+            . '</body></html>');
+        $r = $this->rewriter(true, 'https://shop.example.com');
+        $r->rewriteDocument($doc, '/');
+        $out = HtmlDocument::serialize($doc);
+
+        $this->assertStringContainsString('content="https://shop.example.com/about"', $out);
+        $this->assertStringContainsString('data-background-image="/media/bg.jpg"', $out);
+        $this->assertStringContainsString('"img":"\/userfiles\/templates\/t\/a.png"', html_entity_decode($out));
+        $this->assertStringContainsString('u=https%3A%2F%2Fshop.example.com%2Fabout&amp;v=https://shop.example.com/about', $out);
+        $this->assertStringContainsString('var root = "", api = "/", next = \'/shop/item/?x=1\';', $out);
+        $this->assertStringContainsString('go("http://127.0.0.1:84710/x")', $out, 'another port is another site');
+        $this->assertSame([], $r->assets(), 'a mention must not block publishing');
+        $this->assertSame(['/userfiles/templates/t/a.png'], $r->mentionedAssets());
+    }
+
+    public function testThumbnailsMadeOnRequestAreAssetsWhereverTheyAppear(): void
+    {
+        $url = 'http://127.0.0.1:8471/api/image-generate-tn-request/';
+        $doc = HtmlDocument::parse('<html><body><a href="' . $url . 'a-1?finded" onclick="show(\'' . $url . 'b-2?finded\', 0)">x</a></body></html>');
+        $r = $this->rewriter();
+        $r->rewriteDocument($doc, '/');
+        $out = HtmlDocument::serialize($doc);
+
+        $this->assertStringContainsString('href="/api/image-generate-tn-request/a-1"', $out);
+        $this->assertStringContainsString("show('/api/image-generate-tn-request/b-2', 0)", $out);
+        $this->assertSame(['/api/image-generate-tn-request/a-1'], $r->assets());
+        $this->assertSame(['/api/image-generate-tn-request/b-2'], $r->mentionedAssets());
     }
 
     public function testCanonicalIsRootRelativeWithoutPublicUrl(): void

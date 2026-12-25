@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'"
+    />
+    <title>FlareWeber</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #0d1117;
+        color: #e6edf3;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        font-size: 14px;
+      }
+      form {
+        box-sizing: border-box;
+        height: 100%;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      #message {
+        font-size: 16px;
+        font-weight: 600;
+      }
+      #detail {
+        color: #8b949e;
+        line-height: 1.45;
+      }
+      #error {
+        color: #f85149;
+        min-height: 18px;
+        font-size: 13px;
+      }
+      input {
+        box-sizing: border-box;
+        width: 100%;
+        padding: 9px 10px;
+        border: 1px solid #30363d;
+        border-radius: 6px;
+        background: #161b22;
+        color: inherit;
+        font: inherit;
+      }
+      .buttons {
+        margin-top: auto;
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+      }
+      button {
+        padding: 8px 16px;
+        border: 1px solid #30363d;
+        border-radius: 6px;
+        background: #21262d;
+        color: inherit;
+        font: inherit;
+      }
+      #confirm {
+        background: #f68b1f;
+        border-color: #f68b1f;
+        color: #0d1117;
+        font-weight: 600;
+      }
+      :focus-visible {
+        outline: 2px solid #f68b1f;
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <form id="form">
+      <div id="message"></div>
+      <div id="detail"></div>
+      <input id="value" type="text" maxlength="60" autocomplete="off" hidden />
+      <div id="error" role="alert"></div>
+      <div class="buttons">
+        <button type="button" id="cancel"></button>
+        <button type="submit" id="confirm"></button>
+      </div>
+    </form>
+    <script src="dialog.js"></script>
+  </body>
+</html>

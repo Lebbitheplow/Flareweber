@@ -1,0 +1,46 @@
+{
+ "name": "Photo gallery",
+ "description": "A page full of pictures.",
+ "title": "Gallery",
+ "order": 6,
+ "sections": [
+  {
+   "type": "gallery-masonry",
+   "props": {
+    "heading": "Gallery",
+    "center": true,
+    "items": [
+     {
+      "image": "photo:home-plants-by-window"
+     },
+     {
+      "image": "photo:trades-pottery-wheel"
+     },
+     {
+      "image": "photo:cafe-latte-art"
+     },
+     {
+      "image": "photo:health-mindful-view"
+     },
+     {
+      "image": "photo:products-ring-vase"
+     },
+     {
+      "image": "photo:tech-drone-lake"
+     },
+     {
+      "image": "photo:food-salad-bowl"
+     },
+     {
+      "image": "photo:beauty-pink-peonies"
+     },
+     {
+      "image": "photo:home-yellow-armchair"
+     }
+    ],
+    "eyebrow": "",
+    "text": ""
+   }
+  }
+ ]
+}

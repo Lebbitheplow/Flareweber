@@ -1,0 +1,379 @@
+{
+ "name": "Agency",
+ "description": "A confident look for studios and teams that work for other companies.",
+ "order": 7,
+ "design": {
+  "palette": "electric-blue",
+  "fonts": {
+   "heading": "bricolage-grotesque",
+   "body": "instrument-sans",
+   "weight": "800"
+  },
+  "radius": "l",
+  "buttons": "solid",
+  "pill": true,
+  "size": "m",
+  "header": {
+   "layout": "left",
+   "sticky": true,
+   "tone": "base",
+   "search": false,
+   "account": false,
+   "button": {
+    "label": "Start a project",
+    "href": "page:contact"
+   }
+  },
+  "footer": {
+   "layout": "columns",
+   "tone": "dark",
+   "text": "Design and technology for good companies.",
+   "copyright": "",
+   "social": [],
+   "contact": [
+    {
+     "icon": "mail",
+     "text": "hello@example.com",
+     "href": "mailto:hello@example.com"
+    },
+    {
+     "icon": "phone",
+     "text": "+1 555 0100",
+     "href": "tel:+15550100"
+    }
+   ]
+  }
+ },
+ "pages": [
+  {
+   "slug": "home",
+   "title": "Home",
+   "sections": [
+    {
+     "type": "hero-below",
+     "props": {
+      "eyebrow": "Design and technology",
+      "heading": "We build the digital side of good companies",
+      "text": "Strategy, design and code from one team. Small enough to care, experienced enough to deliver.",
+      "primary": {
+       "label": "Start a project",
+       "href": "page:contact"
+      },
+      "secondary": {
+       "label": "What we do",
+       "href": "page:services"
+      },
+      "image": "photo:office-team-hands-laptops"
+     }
+    },
+    {
+     "type": "logos-row",
+     "props": {
+      "text": "Companies we work with",
+      "items": [
+       {
+        "image": null,
+        "icon": "hexagon",
+        "title": "Company one"
+       },
+       {
+        "image": null,
+        "icon": "triangle",
+        "title": "Company two"
+       },
+       {
+        "image": null,
+        "icon": "circle",
+        "title": "Company three"
+       },
+       {
+        "image": null,
+        "icon": "square",
+        "title": "Company four"
+       },
+       {
+        "image": null,
+        "icon": "star",
+        "title": "Company five"
+       }
+      ]
+     }
+    },
+    {
+     "type": "features-bento",
+     "props": {
+      "eyebrow": "What we do",
+      "heading": "One team for the whole thing",
+      "items": [
+       {
+        "image": "photo:office-wireframe-sketch",
+        "icon": "pen-tool",
+        "title": "Design",
+        "text": "Interfaces people understand without a manual."
+       },
+       {
+        "image": null,
+        "icon": "code",
+        "title": "Development",
+        "text": "Fast, tidy and easy to maintain."
+       },
+       {
+        "image": null,
+        "icon": "search",
+        "title": "Research",
+        "text": "We ask your customers before we draw."
+       },
+       {
+        "image": null,
+        "icon": "chart-line",
+        "title": "Growth",
+        "text": "We measure and improve, month after month."
+       },
+       {
+        "image": "photo:office-meeting-room",
+        "icon": "users",
+        "title": "Workshops",
+        "text": "Two days that save two months."
+       }
+      ],
+      "text": "",
+      "center": false
+     }
+    },
+    {
+     "type": "stats-split",
+     "props": {
+      "heading": "Numbers we are happy with",
+      "text": "Replace these with your own. Honest numbers beat round ones.",
+      "items": [
+       {
+        "title": "40+",
+        "text": "projects finished"
+       },
+       {
+        "title": "9",
+        "text": "people"
+       },
+       {
+        "title": "2",
+        "text": "weeks to a first version"
+       },
+       {
+        "title": "1",
+        "text": "person you talk to"
+       }
+      ],
+      "eyebrow": "",
+      "button": {
+       "label": "",
+       "href": ""
+      }
+     }
+    },
+    {
+     "type": "testimonials-single",
+     "props": {
+      "quote": "Ask a happy customer for one or two sentences and put them here. Real words work better than polished ones.",
+      "name": "Customer name",
+      "role": "Company",
+      "image": null
+     }
+    },
+    {
+     "type": "cta-card",
+     "props": {
+      "eyebrow": "Next step",
+      "heading": "Tell us what you are working on",
+      "text": "We answer within one working day, also when we are not the right team.",
+      "primary": {
+       "label": "Start a project",
+       "href": "page:contact"
+      },
+      "secondary": {
+       "label": "",
+       "href": ""
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "services",
+   "title": "Services",
+   "sections": [
+    {
+     "type": "hero-center",
+     "props": {
+      "eyebrow": "Services",
+      "heading": "What we can do for you",
+      "text": "Take one piece or the whole thing.",
+      "primary": {
+       "label": "",
+       "href": ""
+      },
+      "secondary": {
+       "label": "",
+       "href": ""
+      },
+      "note": ""
+     },
+     "style": {
+      "space": "m"
+     }
+    },
+    {
+     "type": "features-cards",
+     "props": {
+      "items": [
+       {
+        "icon": "compass",
+        "title": "Strategy",
+        "text": "Goals, audience and a plan that fits on one page."
+       },
+       {
+        "icon": "pen-tool",
+        "title": "Brand and design",
+        "text": "A look that works on a phone and on a truck."
+       },
+       {
+        "icon": "code",
+        "title": "Websites and apps",
+        "text": "Built with proven tools, tested on real devices."
+       },
+       {
+        "icon": "shopping-bag",
+        "title": "Online shops",
+        "text": "From the first product to the thousandth order."
+       },
+       {
+        "icon": "megaphone",
+        "title": "Campaigns",
+        "text": "Clear messages in the right places."
+       },
+       {
+        "icon": "life-buoy",
+        "title": "Support",
+        "text": "We stay around after launch."
+       }
+      ],
+      "eyebrow": "",
+      "heading": "",
+      "text": "",
+      "center": false
+     }
+    },
+    {
+     "type": "content-steps",
+     "props": {
+      "heading": "How a project runs",
+      "items": [
+       {
+        "title": "Listen",
+        "text": "One workshop, many questions."
+       },
+       {
+        "title": "Sketch",
+        "text": "A first version you can click in two weeks."
+       },
+       {
+        "title": "Build",
+        "text": "Short steps, a demo every Friday."
+       },
+       {
+        "title": "Improve",
+        "text": "We look at the numbers together."
+       }
+      ],
+      "eyebrow": "",
+      "text": "",
+      "center": false,
+      "button": {
+       "label": "",
+       "href": ""
+      }
+     },
+     "style": {
+      "tone": "base"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "about",
+   "title": "Team",
+   "sections": [
+    {
+     "type": "content-overlap",
+     "props": {
+      "eyebrow": "About us",
+      "heading": "Nine people, one long table",
+      "text": "We are designers, developers and one very organised project manager. {name} is owned by the people who work here.",
+      "image": "photo:office-lounge",
+      "button": {
+       "label": "",
+       "href": ""
+      }
+     }
+    },
+    {
+     "type": "team-grid",
+     "props": {
+      "heading": "The team",
+      "center": true,
+      "items": [
+       {
+        "image": null,
+        "name": "First name",
+        "role": "Design",
+        "text": ""
+       },
+       {
+        "image": null,
+        "name": "First name",
+        "role": "Development",
+        "text": ""
+       },
+       {
+        "image": null,
+        "name": "First name",
+        "role": "Projects",
+        "text": ""
+       }
+      ],
+      "eyebrow": "",
+      "text": ""
+     }
+    }
+   ]
+  },
+  {
+   "slug": "contact",
+   "title": "Contact",
+   "sections": [
+    {
+     "type": "hero-form",
+     "props": {
+      "eyebrow": "Contact",
+      "heading": "Let us talk about your project",
+      "text": "A few lines are enough. We come back with questions.",
+      "items": [
+       {
+        "text": "An answer within one working day"
+       },
+       {
+        "text": "A first call without obligation"
+       },
+       {
+        "text": "An honest estimate"
+       }
+      ],
+      "formtitle": "Start a project",
+      "send": "Send",
+      "phone": true,
+      "question": "What are you planning?"
+     }
+    }
+   ]
+  }
+ ]
+}

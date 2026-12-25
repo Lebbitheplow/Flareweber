@@ -27,6 +27,7 @@ class Deployment extends Model
     protected $casts = [
         'steps' => 'array',
         'finished_at' => 'datetime',
+        'cancel_requested_at' => 'datetime',
     ];
 
     public function site(): BelongsTo

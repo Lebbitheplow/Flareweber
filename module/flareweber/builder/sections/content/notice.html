@@ -1,0 +1,28 @@
+<!--
+{
+  "name": "Announcement bar",
+  "tags": "news sale message banner",
+  "fields": {
+    "text": {
+      "type": "text",
+      "label": "Message"
+    },
+    "link": {
+      "type": "button",
+      "label": "Link"
+    }
+  },
+  "style": {
+    "tone": "brand",
+    "space": "none"
+  },
+  "defaults": {
+    "text": "Closed on public holidays. We are back the day after.",
+    "link": {
+      "label": "",
+      "href": ""
+    }
+  }
+}
+-->
+<div class="s-in"><p{{e text}}>{{text}}</p>{{btn link "s-link"}}</div>

@@ -1,0 +1,50 @@
+<!--
+{
+  "name": "Photos and text in turns",
+  "tags": "zigzag services images alternating",
+  "use": "eyebrow heading text center",
+  "fields": {
+    "items": {
+      "type": "list",
+      "label": "Rows",
+      "itemLabel": "Row",
+      "max": 10,
+      "fields": {
+        "image": "image",
+        "title": "title",
+        "text": "text",
+        "link": "link"
+      }
+    }
+  },
+  "defaults": {
+    "eyebrow": "",
+    "heading": "",
+    "text": "",
+    "items": [
+      {
+        "image": "photo:trades-pottery-wheel",
+        "title": "The first thing to show",
+        "text": "Describe it in a few sentences. What is it, and what does it do for people?",
+        "link": {
+          "label": "",
+          "href": ""
+        }
+      },
+      {
+        "image": "photo:trades-carpenter-hands",
+        "title": "The second thing to show",
+        "text": "Photos and text change sides by themselves, so long pages stay pleasant to read.",
+        "link": {
+          "label": "",
+          "href": ""
+        }
+      }
+    ]
+  }
+}
+-->
+<div class="s-in">
+  {{>head}}
+  <div class="rows">{{#items}}<div class="s-split"{{e}}><div>{{img image "s-pic -land"}}</div><div class="s-stack"><h3 class="s-h2"{{e title}}>{{title}}</h3>{{#text}}<p class="s-lead"{{e text}}>{{br text}}</p>{{/text}}{{btn link "s-link"}}</div></div>{{/items}}</div>
+</div>

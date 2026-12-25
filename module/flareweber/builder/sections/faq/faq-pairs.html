@@ -1,0 +1,37 @@
+<!--
+{
+  "name": "Questions, all visible",
+  "tags": "help answers columns",
+  "use": "eyebrow heading text center",
+  "fields": {
+    "items": "questions"
+  },
+  "defaults": {
+    "eyebrow": "",
+    "heading": "Good to know",
+    "text": "",
+    "items": [
+      {
+        "title": "Do you work on weekends?",
+        "text": "Answer in one or two sentences."
+      },
+      {
+        "title": "Can I change my booking?",
+        "text": "Answer in one or two sentences."
+      },
+      {
+        "title": "Where can I park?",
+        "text": "Answer in one or two sentences."
+      },
+      {
+        "title": "Can I bring my dog?",
+        "text": "Answer in one or two sentences."
+      }
+    ]
+  }
+}
+-->
+<div class="s-in">
+  {{>head}}
+  <div class="pairs">{{#items}}<div{{e}}><h3 class="s-h3"{{e title}}>{{title}}</h3><p class="s-text"{{e text}}>{{br text}}</p></div>{{/items}}</div>
+</div>

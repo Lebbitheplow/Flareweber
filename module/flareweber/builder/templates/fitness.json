@@ -1,0 +1,410 @@
+{
+ "name": "Gym or sports club",
+ "description": "Loud, fast and clear: classes, prices and a free trial.",
+ "order": 11,
+ "design": {
+  "palette": "charcoal-and-coral",
+  "fonts": {
+   "heading": "oswald",
+   "body": "source-sans-3",
+   "weight": "600"
+  },
+  "radius": "none",
+  "buttons": "solid",
+  "pill": false,
+  "size": "l",
+  "header": {
+   "layout": "left",
+   "sticky": true,
+   "tone": "dark",
+   "search": false,
+   "account": false,
+   "button": {
+    "label": "Try a class",
+    "href": "page:contact"
+   }
+  },
+  "footer": {
+   "layout": "columns",
+   "tone": "dark",
+   "text": "",
+   "copyright": "",
+   "social": [],
+   "contact": [
+    {
+     "icon": "mail",
+     "text": "hello@example.com",
+     "href": "mailto:hello@example.com"
+    },
+    {
+     "icon": "phone",
+     "text": "+1 555 0100",
+     "href": "tel:+15550100"
+    }
+   ]
+  }
+ },
+ "pages": [
+  {
+   "slug": "home",
+   "title": "Home",
+   "sections": [
+    {
+     "type": "hero-cover",
+     "props": {
+      "eyebrow": "First class free",
+      "heading": "Get strong. Stay for the people.",
+      "text": "Small groups, real coaches and a time that fits your day.",
+      "primary": {
+       "label": "Try a class",
+       "href": "page:contact"
+      },
+      "secondary": {
+       "label": "See the classes",
+       "href": "page:classes"
+      }
+     },
+     "style": {
+      "image": "photo:fitness-gym-machines"
+     }
+    },
+    {
+     "type": "stats-row",
+     "props": {
+      "items": [
+       {
+        "title": "28",
+        "text": "classes a week"
+       },
+       {
+        "title": "12",
+        "text": "people at most"
+       },
+       {
+        "title": "6:00",
+        "text": "first class"
+       },
+       {
+        "title": "0",
+        "text": "mirrors"
+       }
+      ],
+      "eyebrow": "",
+      "heading": "",
+      "text": "",
+      "center": false
+     },
+     "style": {
+      "tone": "brand",
+      "space": "s"
+     }
+    },
+    {
+     "type": "features-photos",
+     "props": {
+      "eyebrow": "Train with us",
+      "heading": "Pick your thing",
+      "items": [
+       {
+        "image": "photo:fitness-yoga-sunset",
+        "title": "Yoga",
+        "text": "Slow mornings, long exhales.",
+        "link": {
+         "label": "Classes",
+         "href": "page:classes"
+        }
+       },
+       {
+        "image": "photo:fitness-swimmer",
+        "title": "Swimming",
+        "text": "Technique in the morning, lengths in the evening.",
+        "link": {
+         "label": "Classes",
+         "href": "page:classes"
+        }
+       },
+       {
+        "image": "photo:fitness-basketball-player",
+        "title": "Basketball",
+        "text": "Three on three, every Thursday.",
+        "link": {
+         "label": "Classes",
+         "href": "page:classes"
+        }
+       }
+      ],
+      "text": "",
+      "center": false
+     }
+    },
+    {
+     "type": "content-steps",
+     "props": {
+      "heading": "How to start",
+      "items": [
+       {
+        "title": "Come by",
+        "text": "Try any class for free."
+       },
+       {
+        "title": "Talk to a coach",
+        "text": "Ten minutes about what you want."
+       },
+       {
+        "title": "Pick a plan",
+        "text": "Month by month. No small print."
+       }
+      ],
+      "eyebrow": "",
+      "text": "",
+      "center": false,
+      "button": {
+       "label": "",
+       "href": ""
+      }
+     }
+    },
+    {
+     "type": "cta-photo",
+     "props": {
+      "heading": "Your first class is on us",
+      "text": "Bring shoes and water. We have the rest.",
+      "primary": {
+       "label": "Try a class",
+       "href": "page:contact"
+      },
+      "image": "photo:fitness-basketball-court",
+      "eyebrow": "",
+      "secondary": {
+       "label": "",
+       "href": ""
+      }
+     },
+     "style": {
+      "tone": "base"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "classes",
+   "title": "Classes",
+   "sections": [
+    {
+     "type": "services-prices",
+     "props": {
+      "eyebrow": "Week plan",
+      "heading": "Classes",
+      "text": "Come ten minutes early the first time.",
+      "items": [
+       {
+        "title": "Strength",
+        "price": "Mon and Fri, 6:00",
+        "text": "60 minutes, all levels"
+       },
+       {
+        "title": "Yoga for beginners",
+        "price": "Tue, 18:30",
+        "text": "75 minutes, mats included"
+       },
+       {
+        "title": "Swim technique",
+        "price": "Wed, 7:00",
+        "text": "45 minutes"
+       },
+       {
+        "title": "Basketball, three on three",
+        "price": "Thu, 19:00",
+        "text": "Teams are mixed on the spot"
+       },
+       {
+        "title": "Mobility",
+        "price": "Sat, 10:00",
+        "text": "60 slow minutes for tired legs"
+       }
+      ],
+      "center": false,
+      "note": ""
+     }
+    },
+    {
+     "type": "gallery-scroller",
+     "props": {
+      "heading": "Our place",
+      "items": [
+       {
+        "image": "photo:fitness-gym-machines"
+       },
+       {
+        "image": "photo:fitness-dumbbells"
+       },
+       {
+        "image": "photo:fitness-pool-ring"
+       },
+       {
+        "image": "photo:fitness-tennis-court"
+       },
+       {
+        "image": "photo:fitness-basketball-hoop-sky"
+       }
+      ],
+      "eyebrow": "",
+      "text": ""
+     }
+    }
+   ]
+  },
+  {
+   "slug": "prices",
+   "title": "Prices",
+   "sections": [
+    {
+     "type": "pricing-cards",
+     "props": {
+      "eyebrow": "Prices",
+      "heading": "Month by month",
+      "center": true,
+      "items": [
+       {
+        "title": "Drop in",
+        "price": "$15",
+        "per": "a class",
+        "text": "",
+        "items": [
+         {
+          "text": "Any class"
+         },
+         {
+          "text": "No contract"
+         }
+        ],
+        "button": {
+         "label": "Come by",
+         "href": "page:contact"
+        },
+        "flag": ""
+       },
+       {
+        "title": "Member",
+        "price": "$59",
+        "per": "a month",
+        "text": "",
+        "items": [
+         {
+          "text": "All classes"
+         },
+         {
+          "text": "Open gym"
+         },
+         {
+          "text": "Bring a friend on Sundays"
+         }
+        ],
+        "button": {
+         "label": "Become a member",
+         "href": "page:contact"
+        },
+        "flag": "Best value"
+       },
+       {
+        "title": "Student",
+        "price": "$39",
+        "per": "a month",
+        "text": "",
+        "items": [
+         {
+          "text": "All classes"
+         },
+         {
+          "text": "Open gym before 16:00"
+         }
+        ],
+        "button": {
+         "label": "Join",
+         "href": "page:contact"
+        },
+        "flag": ""
+       }
+      ],
+      "text": ""
+     }
+    },
+    {
+     "type": "faq-list",
+     "props": {
+      "heading": "Questions",
+      "items": [
+       {
+        "title": "Can I pause?",
+        "text": "Yes, for up to two months a year."
+       },
+       {
+        "title": "I have never trained before.",
+        "text": "Good. Most of us started that way."
+       },
+       {
+        "title": "Are there showers?",
+        "text": "Yes, with hot water and towels to borrow."
+       }
+      ],
+      "eyebrow": "",
+      "text": "",
+      "center": false
+     },
+     "style": {
+      "tone": "soft"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "contact",
+   "title": "Contact",
+   "sections": [
+    {
+     "type": "contact-split",
+     "props": {
+      "eyebrow": "Contact",
+      "heading": "Book your free class",
+      "text": "Tell us which class and which day.",
+      "items": [
+       {
+        "icon": "phone",
+        "title": "Phone",
+        "text": "+1 555 0100",
+        "link": "tel:+15550100"
+       },
+       {
+        "icon": "mail",
+        "title": "Email",
+        "text": "hello@example.com",
+        "link": "mailto:hello@example.com"
+       },
+       {
+        "icon": "map-pin",
+        "title": "Address",
+        "text": "12 Example Street, Your Town",
+        "link": ""
+       }
+      ],
+      "phone": true,
+      "question": "Class and day"
+     }
+    },
+    {
+     "type": "contact-map",
+     "props": {
+      "address": "12 Example Street, Your Town",
+      "heading": "Find us",
+      "eyebrow": "",
+      "text": "",
+      "button": {
+       "label": "",
+       "href": ""
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

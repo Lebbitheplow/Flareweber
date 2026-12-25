@@ -3,7 +3,7 @@
   "productName": "FlareWeber",
   "version": "0.1.0",
   "description": "Desktop website builder: bundled Microweber authoring, publish to your own Cloudflare account.",
-  "homepage": "https://github.com/flareweber/flareweber",
+  "homepage": "https://github.com/Lebbitheplow/Flareweber",
   "main": "src/main.js",
   "author": "FlareWeber",
   "license": "MIT",
@@ -20,8 +20,8 @@
     "postinstall": "electron-builder install-app-deps"
   },
   "devDependencies": {
-    "electron": "^33.0.0",
-    "electron-builder": "^25.1.8"
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
   },
   "build": {
     "appId": "com.flareweber.desktop",

@@ -3,6 +3,7 @@
 namespace FlareWeber\Domain;
 
 use FlareWeber\Cloudflare\CloudflareClient;
+use FlareWeber\Cloudflare\ResourceRemover;
 use FlareWeber\Deploy\HealthChecker;
 use FlareWeber\Models\CloudflareConnection;
 use FlareWeber\Models\Site;
@@ -116,24 +117,59 @@ class DomainConnector
      * Attach the hostname to the site's production Worker
      * (PUT /accounts/{account}/workers/domains).
      */
-    public function connectWorkerDomain(Site $site, string $hostname, string $accountId, string $zoneId): array
+    public function connectWorkerDomain(Site $site, string $hostname, string $accountId, string $zoneId, bool $includeWww = false): array
     {
         if (!$site->worker_name) {
             throw new \RuntimeException('Publish the site once before connecting a domain.');
         }
 
-        $response = $this->client->put("/accounts/{$accountId}/workers/domains", [
-            'hostname' => $hostname,
-            'service' => $site->worker_name,
-            'environment' => 'production',
-            'zone_id' => $zoneId,
-        ]);
+        $alternate = $includeWww ? self::wwwCounterpart($hostname) : null;
+        $previous = array_filter([$site->domain, ...$site->altDomains()]);
+        $result = [];
+
+        foreach (array_filter([$hostname, $alternate]) as $name) {
+            $response = $this->client->put("/accounts/{$accountId}/workers/domains", [
+                'hostname' => $name,
+                'service' => $site->worker_name,
+                'environment' => 'production',
+                'zone_id' => $zoneId,
+            ]);
+            $result = $result ?: (array) ($response['result'] ?? []);
+        }
 
         $settings = $site->settings ?? [];
         $settings['zone_id'] = $zoneId;
+        $settings['alt_domains'] = $alternate !== null ? [$alternate] : [];
         $site->forceFill(['domain' => $hostname, 'settings' => $settings])->save();
 
-        return (array) ($response['result'] ?? []);
+        // Hostnames that were replaced would otherwise keep serving the site.
+        $remover = new ResourceRemover($this->client, $accountId);
+        foreach (array_diff($previous, [$hostname, $alternate]) as $old) {
+            $remover->detachDomains($site->worker_name, $old);
+        }
+
+        return $result;
+    }
+
+    /** Detach every custom domain; the site stays up on its workers.dev address. */
+    public function disconnect(Site $site, string $accountId): void
+    {
+        if ($site->worker_name) {
+            $remover = new ResourceRemover($this->client, $accountId);
+            foreach (array_filter([$site->domain, ...$site->altDomains()]) as $hostname) {
+                $remover->detachDomains($site->worker_name, $hostname);
+            }
+        }
+
+        $settings = $site->settings ?? [];
+        unset($settings['zone_id'], $settings['alt_domains']);
+        $site->forceFill(['domain' => null, 'settings' => $settings])->save();
+    }
+
+    /** example.com <-> www.example.com */
+    public static function wwwCounterpart(string $hostname): string
+    {
+        return str_starts_with($hostname, 'www.') ? substr($hostname, 4) : 'www.' . $hostname;
     }
 
     /**

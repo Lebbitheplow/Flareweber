@@ -1,0 +1,29 @@
+<!--
+{
+  "name": "Text with three photos",
+  "tags": "images gallery",
+  "use": "eyebrow heading text primary secondary image image2 image3 reverse",
+  "defaults": {
+    "eyebrow": "Welcome",
+    "heading": "See a little of everything",
+    "text": "Three photos say more than one. Show your place, your people and your work.",
+    "primary": {
+      "label": "Look around",
+      "href": "page:about"
+    },
+    "secondary": {
+      "label": "",
+      "href": ""
+    },
+    "image": "photo:home-curved-sofa",
+    "image2": "photo:food-fruit-flatlay",
+    "image3": "photo:trades-carpenter-hands"
+  }
+}
+-->
+<div class="s-in"><div class="s-split{{#reverse}} -reverse{{/reverse}}">
+  <div class="s-stack">
+    {{>intro}}
+  </div>
+  <div class="collage">{{img image "s-pic"}}{{img image2 "s-pic"}}{{img image3 "s-pic"}}</div>
+</div></div>

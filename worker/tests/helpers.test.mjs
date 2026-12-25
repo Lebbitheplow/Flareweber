@@ -38,7 +38,7 @@ test('readCookie and buildCookie keep the expected flags', async () => {
 
 test('customer session payload parsing enforces expiry', () => {
   const now = 1_000_000
-  assert.equal(lib.parseCustomerSession(`42:${now + 10}`, now), 42)
+  assert.equal(lib.parseCustomerSession(`42:${now + 10}`, now)?.id, 42)
   assert.equal(lib.parseCustomerSession(`42:${now - 1}`, now), null)
   assert.equal(lib.parseCustomerSession('abc', now), null)
   assert.equal(lib.parseCustomerSession('0:99999999', now), null)
@@ -70,13 +70,16 @@ test('stripe signature verification accepts a valid header and rejects bad ones'
 
 test('checkout session body contains contract fields', () => {
   const body = lib.buildCheckoutSessionBody({
-    items: [{ name: 'Hat', images: ['https://x.test/media/hat.jpg'], currency: 'USD', unitAmount: 1250, quantity: 2 }],
+    items: [{ name: 'Hat', images: ['https://x.test/media/hat.jpg'], currency: 'USD', unitCents: 1250, quantity: 2 }],
+    allowPromotionCodes: true,
+    collectPhone: false,
+    tax: { automatic: false, behavior: 'exclusive' },
+    shipping: null,
     successUrl: 'https://x.test/thank-you/?session_id={CHECKOUT_SESSION_ID}',
     cancelUrl: 'https://x.test/',
     clientReferenceId: 'cart-1',
     customerEmail: 'a@b.co',
     metadata: { cart_id: 'cart-1' },
-    idempotencyKey: 'k',
   })
   assert.equal(body.get('mode'), 'payment')
   assert.equal(body.get('allow_promotion_codes'), 'true')

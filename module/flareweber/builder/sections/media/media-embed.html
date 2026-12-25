@@ -1,0 +1,34 @@
+<!--
+{
+  "name": "Another website in your page",
+  "tags": "embed booking calendar calendly form widget",
+  "use": "eyebrow heading text center",
+  "fields": {
+    "address": {
+      "type": "text",
+      "label": "Address (https://...)"
+    },
+    "height": {
+      "type": "select",
+      "label": "Height",
+      "options": {
+        "s": "Low",
+        "m": "Normal",
+        "l": "High"
+      }
+    }
+  },
+  "defaults": {
+    "eyebrow": "",
+    "heading": "Book a time",
+    "text": "",
+    "center": true,
+    "address": "",
+    "height": "m"
+  }
+}
+-->
+<div class="s-in">
+  {{>head}}
+  <div class="s-embed -{{height}}">{{frame address}}{{^address}}<div class="s-map-blank">Paste the address of your booking page or calendar</div>{{/address}}</div>
+</div>

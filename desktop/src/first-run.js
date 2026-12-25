@@ -6,9 +6,9 @@ const path = require('path');
 const { spawn } = require('child_process');
 const crypto = require('crypto');
 const rules = require('./copy-rules');
-const { phpIniArgs } = require('./php-server');
+const { ERROR_REPORTING, phpIniArgs } = require('./php-server');
 
-const INSTALL_TIMEOUT_MS = 600000;
+const ARTISAN_TIMEOUT_MS = 600000;
 const MARKER = '.flareweber-install.json';
 
 /**
@@ -22,6 +22,7 @@ class FirstRun {
     this.paths = paths;
     this.bundleVersion = bundleVersion;
     this.markerFile = path.join(paths.appDir, MARKER);
+    this.child = null;
   }
 
   readMarker() {
@@ -65,6 +66,7 @@ class FirstRun {
     );
 
     if (!plan.firstCopy) {
+      await this.backupDatabase(bundleId);
       for (const rel of rules.UPGRADE_REFRESH) {
         await fsp.rm(path.join(this.paths.appDir, ...rel.split('/')), { recursive: true, force: true });
       }
@@ -77,11 +79,57 @@ class FirstRun {
       recursive: true,
       force: true,
       dereference: true,
+      // Reflink where the file system can (btrfs, XFS, APFS), else a copy.
+      mode: fs.constants.COPYFILE_FICLONE,
       filter: (src) => !rules.shouldSkip(path.relative(srcRoot, src), skipList),
     });
 
-    this.writeMarker({ copied: bundleId, copiedAt: new Date().toISOString() });
+    for (const rel of rules.REQUIRED_DIRS) {
+      await fsp.mkdir(path.join(this.paths.appDir, ...rel.split('/')), { recursive: true });
+    }
+
+    this.writeMarker({
+      copied: bundleId,
+      copiedAt: new Date().toISOString(),
+      // Stays set until ensureMigrated succeeds, so an interrupted upgrade is
+      // finished by the next launch.
+      ...(plan.firstCopy ? {} : { migrationPending: true }),
+    });
     onLog('App files ready.\n');
+    return true;
+  }
+
+  /** Keep the database as it was before an upgrade; one copy per bundle. */
+  async backupDatabase(bundleId) {
+    if (!fs.existsSync(this.paths.databaseFile)) return;
+    const name = `database-before-${bundleId.replace(/[^\w.-]+/g, '_')}.sqlite`;
+    const dir = path.join(this.paths.dataDir, 'backups');
+    const target = path.join(dir, name);
+    // A retry must not replace the good copy with a half-migrated one.
+    if (fs.existsSync(target)) return;
+    await fsp.mkdir(dir, { recursive: true });
+    await fsp.copyFile(this.paths.databaseFile, `${target}.tmp`, fs.constants.COPYFILE_FICLONE);
+    await fsp.rename(`${target}.tmp`, target);
+  }
+
+  /**
+   * After the installer or an upgrade copy: run the Laravel migrations, then Microweber's own
+   * post-update (schema sync, module rescan, cache reset). Modules only
+   * register their migrations after that rescan, hence the second migrate.
+   */
+  async ensureMigrated({ onLog = () => {}, url } = {}) {
+    const marker = this.readMarker();
+    if (!marker || !marker.installedAt || !marker.migrationPending) return false;
+
+    onLog('Preparing the database...\n');
+    const label = 'Database update';
+    const migrate = ['migrate', '--force', '--no-interaction'];
+    for (const command of [migrate, ['microweber:reload-database', '--no-interaction'], migrate]) {
+      await this.runArtisan(command, { onLog, url, label });
+    }
+
+    this.writeMarker({ migrationPending: false, migratedAt: new Date().toISOString() });
+    onLog('Database is up to date.\n');
     return true;
   }
 
@@ -95,16 +143,13 @@ class FirstRun {
 
     const adminPassword = crypto.randomBytes(12).toString('base64url');
     const adminEmail = process.env.FLAREWEBER_ADMIN_EMAIL || 'admin@localhost.local';
-    // Microweber 2.0.20 ships the "default" and "big" templates only.
-    const template = process.env.FLAREWEBER_TEMPLATE || 'default';
+    // Of the two templates Microweber ships, only "big" shows product photos and descriptions.
+    const template = process.env.FLAREWEBER_TEMPLATE || 'big';
 
     await fsp.mkdir(path.dirname(this.paths.databaseFile), { recursive: true });
 
     const args = [
-      ...phpIniArgs(this.paths),
-      '-d', 'memory_limit=1024M',
-      '-d', 'max_execution_time=0',
-      'artisan', 'microweber:install',
+      'microweber:install',
       '--db-driver=sqlite',
       `--db-name=${this.paths.databaseFile}`,
       `--email=${adminEmail}`,
@@ -115,7 +160,7 @@ class FirstRun {
     ];
 
     onLog('Running Microweber installer (SQLite)...\n');
-    await this.runInstaller(args, { onLog, url });
+    await this.runArtisan(args, { onLog, url, label: 'Microweber install' });
 
     fs.writeFileSync(
       this.paths.credentialsFile,
@@ -125,13 +170,31 @@ class FirstRun {
         2
       )
     );
-    this.writeMarker({ installedAt: new Date().toISOString(), template });
+    // Microweber's installer has its own migrator that can record module
+    // migrations without running them, so ensureMigrated always follows.
+    this.writeMarker({ installedAt: new Date().toISOString(), template, migrationPending: true });
 
     onLog('Microweber installed. Admin credentials written to admin-credentials.json\n');
     return true;
   }
 
-  runInstaller(args, { onLog, url }) {
+  /** Quitting while an artisan command runs must not leave it orphaned. */
+  stop() {
+    if (this.child) this.child.kill('SIGKILL');
+  }
+
+  runArtisan(command, { onLog, url, label }) {
+    const args = [
+      ...phpIniArgs(this.paths),
+      // Real errors reach the log through stderr, deprecations do not.
+      '-d', 'display_errors=stderr',
+      '-d', `error_reporting=${ERROR_REPORTING}`,
+      '-d', 'memory_limit=1024M',
+      '-d', 'max_execution_time=0',
+      'artisan',
+      ...command,
+    ];
+
     return new Promise((resolve, reject) => {
       fs.mkdirSync(path.dirname(this.paths.logFile), { recursive: true });
       const logStream = fs.createWriteStream(this.paths.logFile, { flags: 'a' });
@@ -147,11 +210,12 @@ class FirstRun {
         },
         stdio: ['ignore', 'pipe', 'pipe'],
       });
+      this.child = child;
 
       const timer = setTimeout(() => {
         timedOut = true;
         child.kill('SIGKILL');
-      }, INSTALL_TIMEOUT_MS);
+      }, ARTISAN_TIMEOUT_MS);
 
       const relay = (chunk) => {
         const text = chunk.toString();
@@ -164,16 +228,18 @@ class FirstRun {
       child.on('error', (err) => {
         clearTimeout(timer);
         logStream.end();
-        reject(new Error(`Could not start the Microweber installer: ${err.message}`));
+        this.child = null;
+        reject(new Error(`${label} could not start: ${err.message}`));
       });
 
       child.on('exit', (code) => {
         clearTimeout(timer);
         logStream.end();
+        this.child = null;
         if (timedOut) {
-          reject(new Error(`Microweber install timed out after ${INSTALL_TIMEOUT_MS / 1000}s. See ${this.paths.logFile}`));
+          reject(new Error(`${label} timed out after ${ARTISAN_TIMEOUT_MS / 1000}s. See ${this.paths.logFile}`));
         } else if (code !== 0) {
-          reject(new Error(`Microweber install failed (exit ${code}). See ${this.paths.logFile}`));
+          reject(new Error(`${label} failed (exit ${code}). See ${this.paths.logFile}`));
         } else {
           resolve();
         }
@@ -192,4 +258,4 @@ class FirstRun {
   }
 }
 
-module.exports = { FirstRun, INSTALL_TIMEOUT_MS, MARKER };
+module.exports = { FirstRun, ARTISAN_TIMEOUT_MS, MARKER };

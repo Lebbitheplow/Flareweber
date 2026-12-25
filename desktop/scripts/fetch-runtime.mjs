@@ -5,7 +5,7 @@
  *
  * Windows: official php.net non-thread-safe (nts) x64 zip. The zip ships the
  * extension DLLs under ext/ but no php.ini, so this script writes one next
- * to php.exe that enables everything Microweber 2.0.20 needs (intl, sodium,
+ * to php.exe that enables everything Microweber 2.0.23 needs (intl, sodium,
  * gd, zip, ...). php-server.js and first-run.js pass it with -c.
  * Linux/macOS: pass --url pointing at a prebuilt static PHP
  * (e.g. from static-php-cli, see .github/workflows/desktop.yml) or set
@@ -33,18 +33,22 @@ import path from 'node:path';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
+// PHP 8.4 is built with the vs17 toolset (8.3 and older used vs16).
 const WINDOWS_LATEST =
-  'https://windows.php.net/downloads/releases/latest/php-8.3-nts-Win32-vs16-x64-latest.zip';
+  'https://windows.php.net/downloads/releases/latest/php-8.4-nts-Win32-vs17-x64-latest.zip';
 
 // Extensions enabled in the generated php.ini. php.net zips include every one
-// of these as ext/php_<name>.dll (sodium ships as php_sodium.dll).
+// of these as ext/php_<name>.dll. bcmath, ctype, tokenizer and the XML family
+// are compiled into php8.dll and have no DLL to enable.
 const WINDOWS_EXTENSIONS = [
   'curl', 'openssl', 'mbstring', 'pdo_sqlite', 'sqlite3', 'fileinfo',
-  'gd', 'intl', 'zip', 'sodium', 'exif', 'bcmath',
+  'gd', 'intl', 'zip', 'sodium', 'exif',
 ];
 
 // Extensions the runtime must be able to load, whatever the platform.
-const REQUIRED_EXTENSIONS = ['intl', 'sodium', 'pdo_sqlite', 'gd', 'zip', 'mbstring', 'curl', 'openssl'];
+const REQUIRED_EXTENSIONS = [
+  'intl', 'sodium', 'pdo_sqlite', 'gd', 'zip', 'mbstring', 'curl', 'openssl', 'bcmath',
+];
 
 function arg(name, fallback) {
   const i = process.argv.indexOf(`--${name}`);
@@ -97,7 +101,7 @@ function writeWindowsIni(outDir) {
     'post_max_size = 64M',
     'display_errors = Off',
     'log_errors = On',
-    'error_reporting = E_ALL & ~E_DEPRECATED & ~E_STRICT',
+    'error_reporting = E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED',
     'date.timezone = UTC',
     '',
   ];

@@ -1,0 +1,256 @@
+{
+ "name": "Portfolio",
+ "description": "For designers, makers and other people whose work speaks for itself.",
+ "order": 5,
+ "design": {
+  "palette": "paper-and-ink",
+  "fonts": {
+   "heading": "syne",
+   "body": "hanken-grotesk",
+   "weight": "700"
+  },
+  "radius": "none",
+  "buttons": "solid",
+  "pill": false,
+  "size": "l",
+  "header": {
+   "layout": "split",
+   "sticky": true,
+   "tone": "base",
+   "search": false,
+   "account": false
+  },
+  "footer": {
+   "layout": "simple",
+   "tone": "base",
+   "text": "",
+   "copyright": "",
+   "social": [],
+   "contact": [
+    {
+     "icon": "mail",
+     "text": "hello@example.com",
+     "href": "mailto:hello@example.com"
+    },
+    {
+     "icon": "phone",
+     "text": "+1 555 0100",
+     "href": "tel:+15550100"
+    }
+   ]
+  }
+ },
+ "pages": [
+  {
+   "slug": "home",
+   "title": "Work",
+   "sections": [
+    {
+     "type": "hero-minimal",
+     "props": {
+      "heading": "I design things people enjoy using",
+      "text": "Independent designer for brands, packaging and websites. Taking on two projects this season.",
+      "primary": {
+       "label": "Write to me",
+       "href": "page:contact"
+      },
+      "eyebrow": ""
+     }
+    },
+    {
+     "type": "gallery-masonry",
+     "props": {
+      "items": [
+       {
+        "image": "photo:office-wireframe-sketch",
+        "caption": "App concept"
+       },
+       {
+        "image": "photo:products-reed-diffuser",
+        "caption": "Packaging"
+       },
+       {
+        "image": "photo:tech-laptop-marble",
+        "caption": "Website"
+       },
+       {
+        "image": "photo:education-sketchbook-paints",
+        "caption": "Illustration"
+       },
+       {
+        "image": "photo:products-ring-vase",
+        "caption": "Product photos"
+       },
+       {
+        "image": "photo:office-notebook-dark-desk",
+        "caption": "Stationery"
+       }
+      ],
+      "eyebrow": "",
+      "heading": "",
+      "text": "",
+      "center": false
+     },
+     "style": {
+      "space": "s"
+     }
+    },
+    {
+     "type": "content-facts",
+     "props": {
+      "eyebrow": "What I do",
+      "heading": "Three things, done well",
+      "items": [
+       {
+        "title": "Brand",
+        "text": "A name, a logo and the rules that keep it all together."
+       },
+       {
+        "title": "Packaging",
+        "text": "Boxes and labels that survive shipping and look good on a shelf."
+       },
+       {
+        "title": "Web",
+        "text": "Clear websites you can update yourself."
+       }
+      ],
+      "text": ""
+     },
+     "style": {
+      "tone": "soft"
+     }
+    },
+    {
+     "type": "content-quote",
+     "props": {
+      "text": "Good design explains itself. Everything else is decoration.",
+      "eyebrow": "",
+      "by": ""
+     }
+    },
+    {
+     "type": "cta-center",
+     "props": {
+      "heading": "Have something in mind?",
+      "text": "Two lines are enough to start.",
+      "primary": {
+       "label": "Say hello",
+       "href": "page:contact"
+      },
+      "eyebrow": "",
+      "secondary": {
+       "label": "",
+       "href": ""
+      }
+     },
+     "style": {
+      "tone": "base"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "about",
+   "title": "About",
+   "sections": [
+    {
+     "type": "content-image",
+     "props": {
+      "eyebrow": "About",
+      "heading": "Hello, I am the person behind {name}",
+      "text": "Write a few sentences about yourself here: where you work, what you care about and what you are like to work with.",
+      "image": "photo:education-study-desk",
+      "button": {
+       "label": "",
+       "href": ""
+      },
+      "reverse": false
+     }
+    },
+    {
+     "type": "content-timeline",
+     "props": {
+      "eyebrow": "So far",
+      "heading": "The short version",
+      "items": [
+       {
+        "when": "Today",
+        "title": "Working for myself",
+        "text": "Small teams, short lines, good work."
+       },
+       {
+        "when": "Before",
+        "title": "Studio",
+        "text": "Say where you learned the most."
+       },
+       {
+        "when": "At the start",
+        "title": "School",
+        "text": "Say what you studied, or what you skipped."
+       }
+      ],
+      "text": "",
+      "center": false
+     }
+    },
+    {
+     "type": "logos-row",
+     "props": {
+      "text": "People I have worked with",
+      "items": [
+       {
+        "image": null,
+        "icon": "mountain",
+        "title": "Client one"
+       },
+       {
+        "image": null,
+        "icon": "feather",
+        "title": "Client two"
+       },
+       {
+        "image": null,
+        "icon": "sun",
+        "title": "Client three"
+       },
+       {
+        "image": null,
+        "icon": "anchor",
+        "title": "Client four"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "slug": "contact",
+   "title": "Contact",
+   "sections": [
+    {
+     "type": "hero-form",
+     "props": {
+      "eyebrow": "Contact",
+      "heading": "Tell me about your project",
+      "text": "What is it, when do you need it and what have you tried so far?",
+      "items": [
+       {
+        "text": "An answer within two days"
+       },
+       {
+        "text": "A first call that costs nothing"
+       },
+       {
+        "text": "A fixed price before we start"
+       }
+      ],
+      "formtitle": "Write to me",
+      "send": "Send",
+      "phone": false,
+      "question": ""
+     }
+    }
+   ]
+  }
+ ]
+}

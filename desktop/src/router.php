@@ -2,7 +2,7 @@
 /**
  * Router script for PHP's built-in server (desktop app only).
  *
- * Microweber 2.0.20 is served from the app root, which also holds .env,
+ * Microweber 2.0.23 is served from the app root, which also holds .env,
  * vendor/, storage/ and friends. Apache honours the root .htaccess that
  * denies them; php -S does not, so this script emulates the same rules:
  *   - deny dotfiles and the private directories (404)

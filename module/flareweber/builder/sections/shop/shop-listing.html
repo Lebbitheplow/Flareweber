@@ -1,0 +1,22 @@
+<!--
+{
+  "name": "All products, page by page",
+  "tags": "store shop overview",
+  "use": "heading text columns buttons",
+  "data": "listing",
+  "only": "shop",
+  "defaults": {
+    "heading": "Shop",
+    "text": "",
+    "columns": "4",
+    "buttons": true
+  }
+}
+-->
+<div class="s-in">
+  <div class="s-head">{{#title}}<{{@h}} class="s-h2">{{title}}</{{@h}}>{{/title}}{{^title}}{{#heading}}<{{@h}} class="s-h2"{{e heading}}>{{heading}}</{{@h}}>{{/heading}}{{#text}}<p class="s-lead"{{e text}}>{{br text}}</p>{{/text}}{{/title}}</div>
+  {{#chips}}<nav class="s-chips" aria-label="Categories">{{#list}}<a href="{{url}}"{{#current}} aria-current="page"{{/current}}>{{title}}</a>{{/list}}</nav>{{/chips}}
+  {{^products}}<p class="none">No products yet.</p>{{/products}}
+  <div class="s-grid -c{{columns}}">{{#products}}{{>product}}{{/products}}</div>
+  {{>pages}}
+</div>

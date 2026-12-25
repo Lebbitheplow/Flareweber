@@ -1,0 +1,75 @@
+{
+ "name": "Team",
+ "description": "Introduce the people you work with.",
+ "title": "Team",
+ "order": 8,
+ "sections": [
+  {
+   "type": "team-grid",
+   "props": {
+    "eyebrow": "Team",
+    "heading": "The people you will meet",
+    "center": true,
+    "items": [
+     {
+      "image": null,
+      "name": "First name",
+      "role": "Role",
+      "text": "One sentence about this person."
+     },
+     {
+      "image": null,
+      "name": "First name",
+      "role": "Role",
+      "text": "One sentence about this person."
+     },
+     {
+      "image": null,
+      "name": "First name",
+      "role": "Role",
+      "text": "One sentence about this person."
+     },
+     {
+      "image": null,
+      "name": "First name",
+      "role": "Role",
+      "text": "One sentence about this person."
+     },
+     {
+      "image": null,
+      "name": "First name",
+      "role": "Role",
+      "text": "One sentence about this person."
+     },
+     {
+      "image": null,
+      "name": "First name",
+      "role": "Role",
+      "text": "One sentence about this person."
+     }
+    ],
+    "text": ""
+   }
+  },
+  {
+   "type": "cta-photo",
+   "props": {
+    "heading": "Work with us",
+    "text": "We are always happy to meet good people.",
+    "primary": {
+     "label": "Write to us",
+     "href": "page:contact"
+    },
+    "image": "photo:office-lounge",
+    "eyebrow": "",
+    "secondary": {
+     "label": "",
+     "href": ""
+    }
+   },
+   "style": {
+    "tone": "soft"
+   }
+  }
+ ]
+}

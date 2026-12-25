@@ -1,0 +1,62 @@
+<!--
+{
+  "name": "Tiles in different sizes",
+  "tags": "mosaic modern boxes images",
+  "use": "eyebrow heading text center",
+  "fields": {
+    "items": {
+      "type": "list",
+      "label": "Tiles",
+      "itemLabel": "Tile",
+      "max": 10,
+      "fields": {
+        "image": "image",
+        "icon": "icon",
+        "title": "title",
+        "text": "text"
+      }
+    }
+  },
+  "defaults": {
+    "eyebrow": "",
+    "heading": "All in one place",
+    "text": "",
+    "items": [
+      {
+        "image": "photo:office-hands-laptop-plans",
+        "icon": "",
+        "title": "A tile with a photo",
+        "text": "The text stays readable on top."
+      },
+      {
+        "image": null,
+        "icon": "zap",
+        "title": "Fast",
+        "text": "Say it in a few words."
+      },
+      {
+        "image": null,
+        "icon": "lock",
+        "title": "Safe",
+        "text": "A reason to trust you."
+      },
+      {
+        "image": null,
+        "icon": "chart-line",
+        "title": "Grows with you",
+        "text": "Room for what comes next."
+      },
+      {
+        "image": "photo:office-team-hands-laptops",
+        "icon": "",
+        "title": "People first",
+        "text": "Someone is always there to help."
+      }
+    ]
+  }
+}
+-->
+<div class="s-in">
+  {{>head}}
+  <div class="s-grid bento">{{#items}}<div class="s-card"{{e}}>{{#image}}{{img image "s-pic"}}{{/image}}{{#icon}}<span class="s-badge">{{icon icon}}</span>{{/icon}}<h3 class="s-h3"{{e title}}>{{title}}</h3>{{#text}}<p class="s-text"{{e text}}>{{br text}}</p>{{/text}}</div>{{/items}}</div>
+</div>

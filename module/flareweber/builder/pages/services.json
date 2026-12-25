@@ -1,0 +1,115 @@
+{
+ "name": "Services",
+ "description": "What you offer, how it works and what it costs.",
+ "title": "Services",
+ "order": 3,
+ "sections": [
+  {
+   "type": "hero-center",
+   "props": {
+    "eyebrow": "Services",
+    "heading": "What we can do for you",
+    "text": "Sum up your offer in one or two sentences.",
+    "primary": {
+     "label": "",
+     "href": ""
+    },
+    "secondary": {
+     "label": "",
+     "href": ""
+    },
+    "note": ""
+   },
+   "style": {
+    "space": "m"
+   }
+  },
+  {
+   "type": "services-cards",
+   "props": {
+    "items": [
+     {
+      "image": "photo:office-white-desk",
+      "title": "First service",
+      "price": "from $90",
+      "text": "Say what people get.",
+      "link": {
+       "label": "Ask us",
+       "href": "page:contact"
+      }
+     },
+     {
+      "image": "photo:office-meeting-room",
+      "title": "Second service",
+      "price": "from $150",
+      "text": "Say what people get.",
+      "link": {
+       "label": "Ask us",
+       "href": "page:contact"
+      }
+     },
+     {
+      "image": "photo:office-laptop-flatlay",
+      "title": "Third service",
+      "price": "from $240",
+      "text": "Say what people get.",
+      "link": {
+       "label": "Ask us",
+       "href": "page:contact"
+      }
+     }
+    ],
+    "eyebrow": "",
+    "heading": "",
+    "text": "",
+    "center": false
+   }
+  },
+  {
+   "type": "content-steps",
+   "props": {
+    "heading": "How it works",
+    "items": [
+     {
+      "title": "You write to us",
+      "text": "Tell us what you need."
+     },
+     {
+      "title": "You get a price",
+      "text": "Clear and in writing."
+     },
+     {
+      "title": "We get to work",
+      "text": "And keep you posted."
+     }
+    ],
+    "eyebrow": "",
+    "text": "",
+    "center": false,
+    "button": {
+     "label": "",
+     "href": ""
+    }
+   },
+   "style": {
+    "tone": "base"
+   }
+  },
+  {
+   "type": "cta-center",
+   "props": {
+    "heading": "Shall we start?",
+    "text": "The first talk costs nothing.",
+    "primary": {
+     "label": "Get in touch",
+     "href": "page:contact"
+    },
+    "eyebrow": "",
+    "secondary": {
+     "label": "",
+     "href": ""
+    }
+   }
+  }
+ ]
+}

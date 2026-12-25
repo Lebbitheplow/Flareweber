@@ -1,0 +1,44 @@
+<!--
+{
+  "name": "One large photo, more around it",
+  "tags": "images collage portfolio",
+  "use": "eyebrow heading text center",
+  "fields": {
+    "items": "photos"
+  },
+  "style": {
+    "space": "s"
+  },
+  "defaults": {
+    "eyebrow": "",
+    "heading": "",
+    "text": "",
+    "items": [
+      {
+        "image": "photo:nature-misty-forest",
+        "caption": ""
+      },
+      {
+        "image": "photo:home-curved-sofa",
+        "caption": ""
+      },
+      {
+        "image": "photo:food-fruit-flatlay",
+        "caption": ""
+      },
+      {
+        "image": "photo:trades-carpenter-hands",
+        "caption": ""
+      },
+      {
+        "image": "photo:travel-lake-pier",
+        "caption": ""
+      }
+    ]
+  }
+}
+-->
+<div class="s-in -wide">
+  {{>head}}
+  <div class="mosaic">{{#items}}<figure{{e}}>{{img image "s-pic"}}</figure>{{/items}}</div>
+</div>

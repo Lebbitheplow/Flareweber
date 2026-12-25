@@ -2,6 +2,8 @@
 
 namespace FlareWeber\Admin;
 
+use FlareWeber\Builder\Design;
+use FlareWeber\Builder\PageStore;
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
@@ -21,6 +23,10 @@ class ContentRepository
     private const CHANGE_TYPES = ['page', 'post', 'product'];
 
     private const MAX_DEPTH = 20;
+
+    public function __construct(private readonly ListingPages $listings)
+    {
+    }
 
     public function count(string $type): int
     {
@@ -63,13 +69,19 @@ class ContentRepository
     /**
      * Content rows edited after $since (or every row when $since is null).
      *
-     * @return array<int, array{type: string, id: int, title: string, updated_at: ?string}>
+     * @return array<int, array{type: string, id: int, title: string, updated_at: ?string, deleted: bool}>
      */
     public function changesSince(?CarbonInterface $since, int $limit = 200): array
     {
         $query = Content::query()
             ->whereIn('content_type', self::CHANGE_TYPES)
-            ->where(fn (Builder $q) => $q->whereNull('is_deleted')->orWhere('is_deleted', 0))
+            ->where(function (Builder $q) use ($since) {
+                $q->whereNull('is_deleted')->orWhere('is_deleted', 0);
+                // Something trashed since the last publish is still on the live site.
+                if ($since !== null) {
+                    $q->orWhere('created_at', '<=', $since->copy()->utc()->format('Y-m-d H:i:s'));
+                }
+            })
             ->orderByDesc('updated_at')
             ->orderByDesc('id')
             ->limit($limit);
@@ -78,21 +90,31 @@ class ContentRepository
             $query->where('updated_at', '>', $since->copy()->utc()->format('Y-m-d H:i:s'));
         }
 
-        return $query->get(['id', 'title', 'content_type', 'updated_at'])
+        return $query->get(['id', 'title', 'content_type', 'updated_at', 'is_deleted'])
             ->map(fn (Content $row) => [
                 'type' => (string) $row->content_type,
                 'id' => (int) $row->id,
                 'title' => (string) $row->title,
                 'updated_at' => $this->iso($row->updated_at),
+                'deleted' => (int) $row->is_deleted === 1,
             ])
+            ->when($since !== null && Design::changedSince($since), fn ($rows) => $rows->prepend([
+                'type' => 'design', 'id' => 0, 'title' => 'Site design', 'updated_at' => $this->iso(Design::changedAt()), 'deleted' => false,
+            ]))
             ->values()
             ->all();
     }
 
+    /** New posts go under the blog page, because that is where themes list them. */
     public function create(string $type, string $title, ?int $parentId = null): int
     {
-        $result = \save_content([
+        if ($type === 'post' && $parentId === null) {
+            $parentId = $this->listings->findOrCreate('post');
+        }
+
+        $result = \save_content(($type === 'post' ? ContentEditor::bodyColumns('post', '') : []) + [
             'title' => $title,
+            'url' => ContentEditor::slug('', $title),
             'content_type' => $type,
             'subtype' => $type === 'page' ? 'static' : 'post',
             'parent' => $parentId ?? 0,
@@ -100,27 +122,6 @@ class ContentRepository
         ]);
 
         return $this->idFromSaveResult($result);
-    }
-
-    /**
-     * @param array{title?: string, is_active?: bool} $fields
-     */
-    public function update(int $id, array $fields): void
-    {
-        $data = ['id' => $id];
-
-        if (array_key_exists('title', $fields)) {
-            $data['title'] = $fields['title'];
-        }
-        if (array_key_exists('is_active', $fields)) {
-            $data['is_active'] = $fields['is_active'] ? 1 : 0;
-        }
-
-        if (count($data) === 1) {
-            return;
-        }
-
-        $this->idFromSaveResult(\save_content($data));
     }
 
     /**
@@ -144,18 +145,32 @@ class ContentRepository
     }
 
     /**
-     * Live-edit URL for a page or post. Microweber 2.0.20 resolves the legacy
+     * Live-edit URL for a page or post. Microweber resolves the legacy
      * `{url}?editmode=y` link to `{admin}/live-edit?url={page url}` (see
      * FrontendController), so this returns that target directly.
      */
     public function liveEditUrl(int $id): ?string
     {
+        if (PageStore::active() || !self::hasLiveEditor()) {
+            return null;
+        }
+
         $link = $this->link($id);
         if ($link === null) {
             return null;
         }
 
         return \admin_url('live-edit') . '?url=' . rawurlencode($link);
+    }
+
+    /** Microweber's Composer package comes without the scripts of its editor. */
+    public static function hasLiveEditor(): bool
+    {
+        $manifest = public_path('build/manifest.json');
+        $files = is_file($manifest) ? json_decode((string) file_get_contents($manifest), true) : [];
+        $script = $files['src/MicroweberPackages/LiveEdit/resources/js/ui/live-edit-app.js']['file'] ?? null;
+
+        return is_string($script) && is_file(public_path('build/' . $script));
     }
 
     /**
@@ -167,6 +182,8 @@ class ContentRepository
         return [
             'id' => (int) $row->id,
             'title' => (string) $row->title,
+            'slug' => (string) $row->getRawOriginal('url'),
+            'is_home' => (int) $row->is_home === 1,
             'url' => $this->link((int) $row->id),
             'parent_id' => (int) $row->parent,
             'is_active' => (int) $row->is_active === 1,

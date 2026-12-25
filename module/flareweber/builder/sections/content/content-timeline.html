@@ -1,0 +1,46 @@
+<!--
+{
+  "name": "Timeline",
+  "tags": "history story years steps",
+  "use": "eyebrow heading text center",
+  "fields": {
+    "items": {
+      "type": "list",
+      "label": "Moments",
+      "itemLabel": "Moment",
+      "max": 20,
+      "fields": {
+        "when": "when",
+        "title": "title",
+        "text": "text"
+      }
+    }
+  },
+  "defaults": {
+    "eyebrow": "Our story",
+    "heading": "How we got here",
+    "text": "",
+    "items": [
+      {
+        "when": "2015",
+        "title": "The beginning",
+        "text": "What you started with, and why."
+      },
+      {
+        "when": "2019",
+        "title": "A bigger place",
+        "text": "A step that made a difference."
+      },
+      {
+        "when": "Today",
+        "title": "Still going strong",
+        "text": "What you are working on now."
+      }
+    ]
+  }
+}
+-->
+<div class="s-in -narrow">
+  {{>head}}
+  <ol>{{#items}}<li{{e}}>{{#when}}<span class="when"{{e when}}>{{when}}</span>{{/when}}<h3 class="s-h3"{{e title}}>{{title}}</h3>{{#text}}<p class="s-text"{{e text}}>{{br text}}</p>{{/text}}</li>{{/items}}</ol>
+</div>

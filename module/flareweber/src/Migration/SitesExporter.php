@@ -24,7 +24,8 @@ class SitesExporter
 
     public function __construct(
         private readonly ContentExporter $content = new ContentExporter(),
-        private readonly BundleArchive $archive = new BundleArchive()
+        private readonly BundleArchive $archive = new BundleArchive(),
+        private readonly InstallTransfer $install = new InstallTransfer()
     ) {
     }
 
@@ -59,6 +60,7 @@ class SitesExporter
 
         if ($includeContent) {
             $bundle['content'] = $this->content->export();
+            $bundle['install'] = $this->install->export();
         }
 
         return $bundle;

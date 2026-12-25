@@ -1,0 +1,58 @@
+<!--
+{
+  "name": "Logos of partners",
+  "tags": "brands clients press",
+  "fields": {
+    "text": {
+      "type": "text",
+      "label": "Text above"
+    },
+    "items": {
+      "type": "list",
+      "label": "Logos",
+      "itemLabel": "Logo",
+      "max": 14,
+      "fields": {
+        "image": {
+          "type": "image",
+          "label": "Logo"
+        },
+        "icon": "icon",
+        "title": "name"
+      }
+    }
+  },
+  "style": {
+    "space": "s"
+  },
+  "defaults": {
+    "text": "We work with",
+    "items": [
+      {
+        "image": null,
+        "icon": "mountain",
+        "title": "Partner one"
+      },
+      {
+        "image": null,
+        "icon": "feather",
+        "title": "Partner two"
+      },
+      {
+        "image": null,
+        "icon": "sun",
+        "title": "Partner three"
+      },
+      {
+        "image": null,
+        "icon": "anchor",
+        "title": "Partner four"
+      }
+    ]
+  }
+}
+-->
+<div class="s-in"><div class="s-stack -center">
+  {{#text}}<p class="s-text"{{e text}}>{{text}}</p>{{/text}}
+  <ul class="logos">{{#items}}<li{{e}}>{{#image}}{{img image}}{{/image}}{{^image}}{{icon icon}}<span{{e title}}>{{title}}</span>{{/image}}</li>{{/items}}</ul>
+</div></div>

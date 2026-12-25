@@ -1,0 +1,51 @@
+<!--
+{
+  "name": "Photo with a checklist",
+  "tags": "list benefits image",
+  "use": "eyebrow heading text button image reverse",
+  "fields": {
+    "items": {
+      "type": "list",
+      "label": "List",
+      "itemLabel": "Line",
+      "max": 10,
+      "fields": {
+        "text": "line"
+      }
+    }
+  },
+  "defaults": {
+    "eyebrow": "",
+    "heading": "What you can expect",
+    "text": "",
+    "items": [
+      {
+        "text": "The first good reason to choose you"
+      },
+      {
+        "text": "Something you do better than others"
+      },
+      {
+        "text": "A promise you always keep"
+      },
+      {
+        "text": "One more thing people love"
+      }
+    ],
+    "button": {
+      "label": "Get in touch",
+      "href": "page:contact"
+    },
+    "image": "photo:trades-carpenter-hands",
+    "reverse": true
+  }
+}
+-->
+<div class="s-in"><div class="s-split{{#reverse}} -reverse{{/reverse}}">
+  <div>{{img image "s-pic -land"}}</div>
+  <div class="s-stack">
+      {{>copy}}
+      <ul>{{#items}}<li{{e}}><span class="s-ico">{{icon =circle-check}}</span><span{{e text}}>{{text}}</span></li>{{/items}}</ul>
+      {{>more}}
+  </div>
+</div></div>

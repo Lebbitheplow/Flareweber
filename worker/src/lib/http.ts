@@ -35,6 +35,26 @@ export function requireCartSecret(c: Context<Env>): string | Response {
   return secret
 }
 
+export type Guard = { db: D1Database; secret: string } | Response
+
+/** Database plus signing secret, or the 503 response explaining what is missing. */
+export function requireDbAndSecret(c: Context<Env>): Guard {
+  const db = requireDb(c)
+  if (db instanceof Response) return db
+  const secret = requireCartSecret(c)
+  if (secret instanceof Response) return secret
+  return { db, secret }
+}
+
+/** Runs work after the response; its failure never reaches the visitor. */
+export function runAfter(c: Context<Env>, work: Promise<unknown>): void {
+  c.executionCtx.waitUntil(
+    work.catch((error) => {
+      console.error('background task failed:', error instanceof Error ? error.message : String(error))
+    })
+  )
+}
+
 export function isUniqueViolation(error: unknown): boolean {
   return error instanceof Error && /UNIQUE constraint failed/i.test(error.message)
 }

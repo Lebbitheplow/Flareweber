@@ -1,0 +1,57 @@
+<!--
+{
+  "name": "One offer",
+  "tags": "package price deal",
+  "use": "eyebrow heading text",
+  "fields": {
+    "price": "price",
+    "per": {
+      "type": "text",
+      "label": "Per what"
+    },
+    "items": {
+      "type": "list",
+      "label": "What is included",
+      "itemLabel": "Line",
+      "max": 14,
+      "fields": {
+        "text": "line"
+      }
+    },
+    "button": "button",
+    "note": "note"
+  },
+  "style": {
+    "tone": "soft"
+  },
+  "defaults": {
+    "eyebrow": "",
+    "heading": "One price, everything included",
+    "text": "Explain what people get and why it is worth it.",
+    "price": "$120",
+    "per": "per session",
+    "items": [
+      {
+        "text": "First thing that is included"
+      },
+      {
+        "text": "Second thing that is included"
+      },
+      {
+        "text": "Third thing that is included"
+      }
+    ],
+    "button": {
+      "label": "Book now",
+      "href": "page:contact"
+    },
+    "note": ""
+  }
+}
+-->
+<div class="s-in"><div class="s-split">
+  <div class="s-stack">
+      {{>copy}}
+  </div>
+  <div class="s-card plan -hot"><p class="amount"><span{{e price}}>{{price}}</span>{{#per}} <small{{e per}}>{{per}}</small>{{/per}}</p><ul>{{#items}}<li{{e}}>{{icon =check}}<span{{e text}}>{{text}}</span></li>{{/items}}</ul>{{btn button}}{{#note}}<p class="s-small"{{e note}}>{{note}}</p>{{/note}}</div>
+</div></div>

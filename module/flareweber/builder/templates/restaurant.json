@@ -1,0 +1,469 @@
+{
+ "name": "Restaurant",
+ "description": "Menu, opening hours and table bookings for a place to eat out.",
+ "order": 1,
+ "design": {
+  "palette": "burgundy-wine",
+  "fonts": {
+   "heading": "playfair-display",
+   "body": "source-sans-3",
+   "weight": "600"
+  },
+  "radius": "s",
+  "buttons": "solid",
+  "pill": false,
+  "size": "m",
+  "header": {
+   "layout": "left",
+   "sticky": true,
+   "tone": "base",
+   "search": false,
+   "account": false,
+   "button": {
+    "label": "Book a table",
+    "href": "page:book"
+   }
+  },
+  "footer": {
+   "layout": "columns",
+   "tone": "dark",
+   "text": "Seasonal cooking and good wine, Tuesday to Sunday.",
+   "copyright": "",
+   "social": [],
+   "contact": [
+    {
+     "icon": "mail",
+     "text": "hello@example.com",
+     "href": "mailto:hello@example.com"
+    },
+    {
+     "icon": "phone",
+     "text": "+1 555 0100",
+     "href": "tel:+15550100"
+    }
+   ]
+  }
+ },
+ "pages": [
+  {
+   "slug": "home",
+   "title": "Home",
+   "sections": [
+    {
+     "type": "hero-cover",
+     "props": {
+      "eyebrow": "Dinner from Tuesday to Sunday",
+      "heading": "Good food, good wine and no hurry",
+      "text": "We cook with the seasons and change the menu every few weeks. Come hungry, stay as long as you like.",
+      "primary": {
+       "label": "Book a table",
+       "href": "page:book"
+      },
+      "secondary": {
+       "label": "See the menu",
+       "href": "page:menu"
+      }
+     },
+     "style": {
+      "image": "photo:food-restaurant-evening-lights"
+     }
+    },
+    {
+     "type": "content-image",
+     "props": {
+      "eyebrow": "The kitchen",
+      "heading": "A short menu, cooked properly",
+      "text": "Our vegetables come from two farms nearby and the pasta is rolled every morning. When something runs out, it runs out, and we cook something else.",
+      "button": {
+       "label": "About us",
+       "href": "page:about"
+      },
+      "image": "photo:food-pasta-basil",
+      "reverse": false
+     }
+    },
+    {
+     "type": "services-menu",
+     "props": {
+      "eyebrow": "From the menu",
+      "heading": "Tonight",
+      "center": true,
+      "items": [
+       {
+        "title": "To start",
+        "text": "",
+        "items": [
+         {
+          "title": "Roast red peppers",
+          "price": "$11",
+          "text": "Whipped feta, hazelnuts"
+         },
+         {
+          "title": "Bread and olive oil",
+          "price": "$6",
+          "text": "Baked this morning"
+         },
+         {
+          "title": "Winter salad",
+          "price": "$12",
+          "text": "Bitter leaves, pear, walnut"
+         }
+        ]
+       },
+       {
+        "title": "Mains",
+        "text": "",
+        "items": [
+         {
+          "title": "Fresh tagliatelle",
+          "price": "$19",
+          "text": "Tomato, basil, pecorino"
+         },
+         {
+          "title": "Slow cooked beef",
+          "price": "$27",
+          "text": "Celeriac and red wine"
+         },
+         {
+          "title": "Sea bream",
+          "price": "$26",
+          "text": "Fennel, lemon, potatoes"
+         }
+        ]
+       }
+      ],
+      "note": "Something missing? The full menu has starters, mains, desserts and wine.",
+      "text": ""
+     },
+     "style": {
+      "tone": "soft"
+     }
+    },
+    {
+     "type": "gallery-mosaic",
+     "props": {
+      "items": [
+       {
+        "image": "photo:food-pizza-dark-table"
+       },
+       {
+        "image": "photo:food-red-peppers"
+       },
+       {
+        "image": "photo:food-cocktail-dark-bar"
+       },
+       {
+        "image": "photo:food-salad-bowl"
+       },
+       {
+        "image": "photo:food-fruit-dessert"
+       }
+      ],
+      "eyebrow": "",
+      "heading": "",
+      "text": "",
+      "center": false
+     }
+    },
+    {
+     "type": "services-hours",
+     "props": {
+      "eyebrow": "Opening hours",
+      "heading": "When we are open",
+      "text": "The kitchen takes the last orders 45 minutes before we close.",
+      "image": "photo:food-restaurant-modern-tables",
+      "items": [
+       {
+        "title": "Tuesday to Thursday",
+        "text": "17:00 to 22:00"
+       },
+       {
+        "title": "Friday and Saturday",
+        "text": "17:00 to 23:00"
+       },
+       {
+        "title": "Sunday",
+        "text": "12:00 to 20:00"
+       },
+       {
+        "title": "Monday",
+        "text": "Closed"
+       }
+      ],
+      "reverse": false
+     }
+    },
+    {
+     "type": "cta-photo",
+     "props": {
+      "heading": "Save a table",
+      "text": "We keep a few tables free for people who walk in, but on weekends it is safer to book.",
+      "primary": {
+       "label": "Book a table",
+       "href": "page:book"
+      },
+      "image": "photo:food-cocktail-orange",
+      "eyebrow": "",
+      "secondary": {
+       "label": "",
+       "href": ""
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "menu",
+   "title": "Menu",
+   "sections": [
+    {
+     "type": "hero-minimal",
+     "props": {
+      "eyebrow": "Menu",
+      "heading": "What we are cooking",
+      "text": "Prices include tax. The menu changes with the season.",
+      "primary": {
+       "label": "",
+       "href": ""
+      }
+     },
+     "style": {
+      "space": "m"
+     }
+    },
+    {
+     "type": "services-menu",
+     "props": {
+      "items": [
+       {
+        "title": "To start",
+        "text": "",
+        "items": [
+         {
+          "title": "Bread and olive oil",
+          "price": "$6",
+          "text": "Baked this morning"
+         },
+         {
+          "title": "Roast red peppers",
+          "price": "$11",
+          "text": "Whipped feta, hazelnuts"
+         },
+         {
+          "title": "Winter salad",
+          "price": "$12",
+          "text": "Bitter leaves, pear, walnut"
+         },
+         {
+          "title": "Soup of the day",
+          "price": "$9",
+          "text": "Ask us what is in it"
+         }
+        ]
+       },
+       {
+        "title": "Mains",
+        "text": "",
+        "items": [
+         {
+          "title": "Fresh tagliatelle",
+          "price": "$19",
+          "text": "Tomato, basil, pecorino"
+         },
+         {
+          "title": "Mushroom risotto",
+          "price": "$21",
+          "text": "Brown butter, thyme"
+         },
+         {
+          "title": "Slow cooked beef",
+          "price": "$27",
+          "text": "Celeriac and red wine"
+         },
+         {
+          "title": "Sea bream",
+          "price": "$26",
+          "text": "Fennel, lemon, potatoes"
+         }
+        ]
+       },
+       {
+        "title": "Dessert",
+        "text": "",
+        "items": [
+         {
+          "title": "Chocolate tart",
+          "price": "$9",
+          "text": "Sea salt, cream"
+         },
+         {
+          "title": "Baked fruit",
+          "price": "$8",
+          "text": "Vanilla ice cream"
+         },
+         {
+          "title": "Cheese",
+          "price": "$13",
+          "text": "Three kinds, with quince"
+         }
+        ]
+       },
+       {
+        "title": "Drinks",
+        "text": "",
+        "items": [
+         {
+          "title": "House wine",
+          "price": "$8",
+          "text": "White, red or rosé, by the glass"
+         },
+         {
+          "title": "Spritz",
+          "price": "$11",
+          "text": "Bitter orange and soda"
+         },
+         {
+          "title": "Lemonade",
+          "price": "$5",
+          "text": "Made here"
+         }
+        ]
+       }
+      ],
+      "note": "Please tell us about allergies before you order.",
+      "eyebrow": "",
+      "heading": "",
+      "text": "",
+      "center": false
+     }
+    },
+    {
+     "type": "cta-banner",
+     "props": {
+      "heading": "Coming with a larger group?",
+      "text": "From eight people we put a menu together with you.",
+      "primary": {
+       "label": "Ask us",
+       "href": "page:book"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "about",
+   "title": "About",
+   "sections": [
+    {
+     "type": "content-overlap",
+     "props": {
+      "eyebrow": "About us",
+      "heading": "A small restaurant with an open kitchen",
+      "text": "We opened {name} because we wanted a place where you can eat well on an ordinary Tuesday. There are forty seats, one long bar and a kitchen you can look into.",
+      "image": "photo:food-restaurant-evening-lights",
+      "button": {
+       "label": "",
+       "href": ""
+      }
+     }
+    },
+    {
+     "type": "content-rows",
+     "props": {
+      "items": [
+       {
+        "image": "photo:food-red-peppers",
+        "title": "Bought nearby",
+        "text": "Most of what we cook grows within an hour of the restaurant. We know the people who grow it."
+       },
+       {
+        "image": "photo:food-cocktail-dark-bar",
+        "title": "A bar worth arriving early for",
+        "text": "Sit down with a drink before dinner, or come only for the bar. Both are fine with us."
+       }
+      ],
+      "eyebrow": "",
+      "heading": "",
+      "text": "",
+      "center": false
+     }
+    },
+    {
+     "type": "team-list",
+     "props": {
+      "eyebrow": "The people",
+      "heading": "Who you will meet",
+      "items": [
+       {
+        "image": null,
+        "name": "First name",
+        "role": "Kitchen",
+        "text": "Say in one sentence what this person does and what they love to cook."
+       },
+       {
+        "image": null,
+        "name": "First name",
+        "role": "Bar and wine",
+        "text": "Say in one sentence what this person does and what to ask them about."
+       }
+      ],
+      "text": ""
+     },
+     "style": {
+      "tone": "soft"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "book",
+   "title": "Book a table",
+   "sections": [
+    {
+     "type": "contact-split",
+     "props": {
+      "eyebrow": "Reservations",
+      "heading": "Book a table",
+      "text": "Tell us the day, the time and how many of you are coming. We confirm by email. For today, please call.",
+      "items": [
+       {
+        "icon": "phone",
+        "title": "Phone",
+        "text": "+1 555 0100",
+        "link": "tel:+15550100"
+       },
+       {
+        "icon": "mail",
+        "title": "Email",
+        "text": "hello@example.com",
+        "link": "mailto:hello@example.com"
+       },
+       {
+        "icon": "map-pin",
+        "title": "Address",
+        "text": "12 Example Street, Your Town",
+        "link": ""
+       }
+      ],
+      "phone": true,
+      "question": "Day, time and number of people",
+      "send": "Ask for a table"
+     }
+    },
+    {
+     "type": "contact-map",
+     "props": {
+      "heading": "How to find us",
+      "address": "12 Example Street, Your Town",
+      "eyebrow": "",
+      "text": "",
+      "button": {
+       "label": "",
+       "href": ""
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

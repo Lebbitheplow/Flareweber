@@ -1,0 +1,24 @@
+<!--
+{
+  "name": "Latest posts",
+  "tags": "news articles",
+  "use": "eyebrow heading text center count category button",
+  "data": "posts",
+  "defaults": {
+    "eyebrow": "",
+    "heading": "From the blog",
+    "text": "",
+    "count": 3,
+    "category": 0,
+    "button": {
+      "label": "Read more posts",
+      "href": "page:blog"
+    }
+  }
+}
+-->
+<div class="s-in">
+  {{>head}}
+  <div class="s-grid -c3">{{#posts}}{{>post}}{{/posts}}</div>
+  <div class="s-stack -center" style="margin-top:36px">{{>more}}</div>
+</div>

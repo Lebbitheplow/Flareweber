@@ -1,0 +1,25 @@
+<!--
+{
+  "name": "Invitation with a photo",
+  "tags": "call to action image",
+  "use": "eyebrow heading text primary secondary image",
+  "defaults": {
+    "eyebrow": "",
+    "heading": "Come and see for yourself",
+    "text": "Tell people what to expect when they visit.",
+    "primary": {
+      "label": "Plan a visit",
+      "href": "page:contact"
+    },
+    "secondary": {
+      "label": "",
+      "href": ""
+    },
+    "image": "photo:home-curved-sofa"
+  }
+}
+-->
+<div class="s-in"><div class="box" data-tone="dark">{{img image "s-pic"}}<div class="s-stack">
+      {{>copy}}
+      <div class="s-btns">{{btn primary}}{{btn secondary "s-btn -alt"}}</div>
+</div></div></div>

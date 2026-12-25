@@ -1,0 +1,31 @@
+<!--
+{
+  "name": "One big sentence",
+  "tags": "quote statement mission",
+  "use": "eyebrow",
+  "fields": {
+    "text": {
+      "type": "area",
+      "label": "Sentence"
+    },
+    "by": {
+      "type": "text",
+      "label": "Name below"
+    }
+  },
+  "style": {
+    "tone": "brand",
+    "space": "l"
+  },
+  "defaults": {
+    "eyebrow": "",
+    "text": "One sentence that sums up what you believe in.",
+    "by": ""
+  }
+}
+-->
+<div class="s-in"><figure class="s-stack -center">
+  {{#eyebrow}}<p class="s-eyebrow"{{e eyebrow}}>{{eyebrow}}</p>{{/eyebrow}}
+  <blockquote{{e text}}>{{br text}}</blockquote>
+  {{#by}}<figcaption class="s-text"{{e by}}>{{by}}</figcaption>{{/by}}
+</figure></div>

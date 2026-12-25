@@ -26,17 +26,28 @@ class MediaRepository
         'pdf', 'txt', 'csv', 'woff', 'woff2', 'ttf', 'otf', 'eot', 'zip',
     ];
 
+    public const IMAGE_EXTENSIONS = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'avif', 'svg', 'bmp'];
+
     private const FILE_ID_PREFIX = 'f_';
 
     private const MAX_SCAN = 2000;
 
+    /** Blank images Microweber generates for content without a photo. They publish, but nobody uploaded them. */
+    private const PLACEHOLDERS = 'pixum/';
+
     /**
+     * One entry per file, newest first, followed by images Microweber links to
+     * on other sites. Microweber itself keeps a row for every place a file is
+     * used, which would list a shared photo several times.
+     *
      * @return array<int, array<string, mixed>>
      */
     public function all(): array
     {
-        $items = [];
-        $seen = [];
+        $external = [];
+        $attached = [];
+        $titles = [];
+        $usage = new MediaUsage();
 
         foreach (Media::query()->orderByDesc('id')->get() as $row) {
             $filename = trim((string) $row->filename);
@@ -46,33 +57,42 @@ class MediaRepository
 
             $url = $this->absoluteUrl($filename);
             $path = $this->localPath($url);
+            $title = trim(strip_tags((string) ($row->title ?? '')));
+            $inUse = !in_array((string) $row->rel_id, ['', '0'], true);
+
             if ($path !== null) {
-                $seen[$path] = true;
+                $attached[$path] = ($attached[$path] ?? false) || $inUse;
+                $titles[$path] ??= $title !== '' ? $title : null;
+
+                continue;
             }
 
             $name = basename((string) (parse_url($url, PHP_URL_PATH) ?: $url));
-            $title = trim(strip_tags((string) ($row->title ?? '')));
-
-            $items[] = [
+            $external[$url] ??= [
                 'id' => (int) $row->id,
                 'filename' => $name,
                 'url' => $url,
                 'title' => $title !== '' ? $title : $name,
-                'size' => $path !== null && is_file($path) ? filesize($path) : null,
-                'updated_at' => $row->updated_at instanceof CarbonInterface
-                    ? $row->updated_at->toIso8601String()
-                    : null,
+                'size' => null,
+                'updated_at' => $row->updated_at instanceof CarbonInterface ? $row->updated_at->toIso8601String() : null,
+                'used' => $inUse || $usage->isUsed($name),
             ];
         }
 
+        $items = [];
         foreach ($this->scan() as $relative => $path) {
-            if (isset($seen[$path])) {
-                continue;
-            }
-            $items[] = $this->fileEntry($relative, $path);
+            $entry = $this->fileEntry($relative, $path);
+            $entry['title'] = $titles[$path] ?? $entry['title'];
+            $items[] = $entry + ['used' => ($attached[$path] ?? false) || $usage->isUsed(basename($relative))];
         }
+        usort($items, fn (array $a, array $b) => strcmp((string) $b['updated_at'], (string) $a['updated_at']));
 
-        return $items;
+        return [...$items, ...array_values($external)];
+    }
+
+    public function count(): int
+    {
+        return count($this->scan());
     }
 
     /**
@@ -108,15 +128,17 @@ class MediaRepository
             $name = $base . '-' . $counter++ . '.' . $extension;
         }
 
+        $originalSize = (int) $file->getSize();
         $file->move($dir, $name);
+        ImageOptimizer::optimize($dir . $name);
 
-        return $this->fileEntry('default/' . $name, $dir . $name);
+        return $this->fileEntry('default/' . $name, $dir . $name) + ['original_size' => $originalSize, 'used' => false];
     }
 
     /**
-     * Numeric ids delete the `media` row through Microweber's media manager
-     * (the file stays on disk, as in the Microweber admin). File ids remove
-     * the file from userfiles/media after a realpath containment check.
+     * File ids remove the file, after a realpath containment check, and every
+     * Microweber row that shows it. Numeric ids are images on other sites,
+     * where only the row is ours to delete.
      */
     public function delete(string $id): bool
     {
@@ -142,7 +164,14 @@ class MediaRepository
             return false;
         }
 
-        return unlink($path);
+        foreach (Media::query()->where('filename', 'like', '%' . basename($path))->get(['id', 'filename']) as $row) {
+            if ($this->localPath($this->absoluteUrl((string) $row->filename)) === $path) {
+                app()->media_manager->delete(['id' => (int) $row->id]);
+            }
+        }
+
+        // Microweber may have removed the file along with its last row.
+        return !is_file($path) || unlink($path);
     }
 
     /**
@@ -174,7 +203,7 @@ class MediaRepository
             }
 
             $relative = ltrim(str_replace(DIRECTORY_SEPARATOR, '/', substr($entry->getPathname(), strlen($base))), '/');
-            if (str_contains($relative, '/.')) {
+            if (str_contains($relative, '/.') || str_starts_with($relative, self::PLACEHOLDERS)) {
                 continue;
             }
 
@@ -219,7 +248,18 @@ class MediaRepository
         return $relative;
     }
 
-    private function absoluteUrl(string $filename): string
+    public function isLocal(string $url): bool
+    {
+        return $this->localPath($this->absoluteUrl($url)) !== null;
+    }
+
+    /** The form Microweber stores, which survives a change of site address. */
+    public function storedUrl(string $url): string
+    {
+        return str_replace(rtrim(\site_url(), '/') . '/', '{SITE_URL}', $this->absoluteUrl($url));
+    }
+
+    public function absoluteUrl(string $filename): string
     {
         $filename = str_replace(['{SITE_URL}', '{MEDIA_URL}'], [\site_url(), $this->baseUrl()], $filename);
 

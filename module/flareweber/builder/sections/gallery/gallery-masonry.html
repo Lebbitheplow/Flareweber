@@ -1,0 +1,45 @@
+<!--
+{
+  "name": "Photos in their own shape",
+  "tags": "images pinterest portrait portfolio",
+  "use": "eyebrow heading text center",
+  "fields": {
+    "items": "photos"
+  },
+  "defaults": {
+    "eyebrow": "",
+    "heading": "Recent work",
+    "text": "",
+    "items": [
+      {
+        "image": "photo:products-succulent-pot",
+        "caption": ""
+      },
+      {
+        "image": "photo:nature-misty-forest",
+        "caption": ""
+      },
+      {
+        "image": "photo:home-curved-sofa",
+        "caption": ""
+      },
+      {
+        "image": "photo:trades-carpenter-hands",
+        "caption": ""
+      },
+      {
+        "image": "photo:nature-daisy-meadow",
+        "caption": ""
+      },
+      {
+        "image": "photo:travel-lake-pier",
+        "caption": ""
+      }
+    ]
+  }
+}
+-->
+<div class="s-in -wide">
+  {{>head}}
+  <div class="masonry">{{#items}}<figure{{e}}>{{img image "s-pic"}}{{#caption}}<figcaption class="s-small"{{e caption}}>{{caption}}</figcaption>{{/caption}}</figure>{{/items}}</div>
+</div>

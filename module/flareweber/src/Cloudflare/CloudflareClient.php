@@ -140,21 +140,15 @@ class CloudflareClient
             ? Http::withToken($bearerToken)->acceptJson()->timeout(300)
             : $this->client(300);
 
-        foreach ($parts as $part) {
-            $request = $request->attach(
-                $part['name'],
-                $part['contents'],
-                $part['filename'] ?? null,
-                $part['headers'] ?? []
-            );
-        }
+        // Not attach(): it drops the contents of an empty file, and themes ship some.
+        $parts = array_map(fn (array $part) => array_filter($part, fn ($value) => $value !== null), array_values($parts));
 
         $url = $this->apiBase . $path;
         if ($query !== []) {
             $url .= (str_contains($url, '?') ? '&' : '?') . http_build_query($query);
         }
 
-        return $this->payload($request->{$method}($url), strtoupper($method), $path, $throwOnError);
+        return $this->payload($request->asMultipart()->{$method}($url, $parts), strtoupper($method), $path, $throwOnError);
     }
 
     /**

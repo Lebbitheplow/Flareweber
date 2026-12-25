@@ -1,0 +1,310 @@
+{
+ "name": "Club or nonprofit",
+ "description": "Show what you do, invite people to events and find helpers.",
+ "order": 13,
+ "design": {
+  "palette": "forest-walk",
+  "fonts": {
+   "heading": "source-serif-4",
+   "body": "source-serif-4",
+   "weight": "600"
+  },
+  "radius": "m",
+  "buttons": "solid",
+  "pill": false,
+  "size": "m",
+  "header": {
+   "layout": "left",
+   "sticky": true,
+   "tone": "base",
+   "search": false,
+   "account": false,
+   "button": {
+    "label": "Join in",
+    "href": "page:join"
+   }
+  },
+  "footer": {
+   "layout": "columns",
+   "tone": "dark",
+   "text": "Neighbours for a greener town.",
+   "copyright": "",
+   "social": [],
+   "contact": [
+    {
+     "icon": "mail",
+     "text": "hello@example.com",
+     "href": "mailto:hello@example.com"
+    },
+    {
+     "icon": "phone",
+     "text": "+1 555 0100",
+     "href": "tel:+15550100"
+    }
+   ]
+  }
+ },
+ "pages": [
+  {
+   "slug": "home",
+   "title": "Home",
+   "sections": [
+    {
+     "type": "hero-split",
+     "props": {
+      "eyebrow": "Neighbours for a greener town",
+      "heading": "We plant what the city forgot",
+      "text": "A group of neighbours who turn empty corners into gardens. Everyone can join, with or without green fingers.",
+      "primary": {
+       "label": "Join in",
+       "href": "page:join"
+      },
+      "secondary": {
+       "label": "What we do",
+       "href": "page:projects"
+      },
+      "image": "photo:trades-gardening-table",
+      "reverse": false
+     }
+    },
+    {
+     "type": "stats-row",
+     "props": {
+      "items": [
+       {
+        "title": "14",
+        "text": "gardens so far"
+       },
+       {
+        "title": "120",
+        "text": "members"
+       },
+       {
+        "title": "600",
+        "text": "trees and shrubs"
+       },
+       {
+        "title": "1",
+        "text": "very old wheelbarrow"
+       }
+      ],
+      "eyebrow": "",
+      "heading": "",
+      "text": "",
+      "center": false
+     },
+     "style": {
+      "tone": "soft",
+      "space": "s"
+     }
+    },
+    {
+     "type": "content-rows",
+     "props": {
+      "eyebrow": "What we do",
+      "heading": "Small projects, big shade",
+      "items": [
+       {
+        "image": "photo:trades-greenhouse",
+        "title": "Grow",
+        "text": "We raise seedlings in our greenhouse and give them away every spring.",
+        "link": {
+         "label": "Our projects",
+         "href": "page:projects"
+        }
+       },
+       {
+        "image": "photo:trades-terracotta-pots",
+        "title": "Teach",
+        "text": "Schools visit us to see where tomatoes come from.",
+        "link": {
+         "label": "Our projects",
+         "href": "page:projects"
+        }
+       }
+      ],
+      "text": "",
+      "center": false
+     }
+    },
+    {
+     "type": "events-list",
+     "props": {
+      "eyebrow": "Dates",
+      "heading": "Come along",
+      "items": [
+       {
+        "when": "First Saturday of the month",
+        "title": "Garden day",
+        "text": "From ten. Tools are there, cake is welcome.",
+        "link": "",
+        "image": null
+       },
+       {
+        "when": "Every Wednesday",
+        "title": "Open greenhouse",
+        "text": "From four to six.",
+        "link": "",
+        "image": null
+       },
+       {
+        "when": "15 October",
+        "title": "Harvest festival",
+        "text": "Soup, music and pumpkins.",
+        "link": "",
+        "image": null
+       }
+      ],
+      "text": ""
+     }
+    },
+    {
+     "type": "cta-photo",
+     "props": {
+      "heading": "No time to dig?",
+      "text": "A donation buys soil, plants and new handles for old spades.",
+      "primary": {
+       "label": "Support us",
+       "href": "page:join"
+      },
+      "image": "photo:home-snake-plant",
+      "eyebrow": "",
+      "secondary": {
+       "label": "",
+       "href": ""
+      }
+     },
+     "style": {
+      "tone": "brand"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "projects",
+   "title": "Projects",
+   "sections": [
+    {
+     "type": "features-photos",
+     "props": {
+      "eyebrow": "Projects",
+      "heading": "What we are working on",
+      "items": [
+       {
+        "image": "photo:trades-greenhouse",
+        "title": "The greenhouse",
+        "text": "Seedlings for the whole neighbourhood."
+       },
+       {
+        "image": "photo:education-book-stack",
+        "title": "School garden",
+        "text": "Two classes, eight beds, a lot of mud."
+       },
+       {
+        "image": "photo:nature-daisy-meadow",
+        "title": "The meadow",
+        "text": "Mown once a year so the bees are happy."
+       }
+      ],
+      "text": "",
+      "center": false
+     }
+    },
+    {
+     "type": "gallery-before",
+     "props": {
+      "heading": "What a year can do",
+      "text": "Replace these with two pictures of the same place.",
+      "image": "photo:textures-concrete-panels",
+      "image2": "photo:beauty-lavender-field",
+      "before": "Before",
+      "after": "After",
+      "eyebrow": "",
+      "center": false
+     }
+    }
+   ]
+  },
+  {
+   "slug": "about",
+   "title": "About us",
+   "sections": [
+    {
+     "type": "content-image",
+     "props": {
+      "eyebrow": "About us",
+      "heading": "It began with one tree",
+      "text": "{name} was founded by five neighbours who wanted shade at the bus stop. Say here how your group began and who runs it today.",
+      "image": "photo:trades-terracotta-pots",
+      "button": {
+       "label": "",
+       "href": ""
+      },
+      "reverse": false
+     }
+    },
+    {
+     "type": "content-facts",
+     "props": {
+      "heading": "How we work",
+      "items": [
+       {
+        "title": "Open to everyone",
+        "text": "You do not have to be a member to help."
+       },
+       {
+        "title": "Nobody is paid",
+        "text": "Every donation goes into the ground."
+       },
+       {
+        "title": "We publish our accounts",
+        "text": "Once a year, on one page."
+       }
+      ],
+      "eyebrow": "",
+      "text": ""
+     },
+     "style": {
+      "tone": "soft"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "join",
+   "title": "Join in",
+   "sections": [
+    {
+     "type": "contact-split",
+     "props": {
+      "eyebrow": "Join in",
+      "heading": "Become part of it",
+      "text": "Write to us if you want to help, become a member or donate.",
+      "items": [
+       {
+        "icon": "phone",
+        "title": "Phone",
+        "text": "+1 555 0100",
+        "link": "tel:+15550100"
+       },
+       {
+        "icon": "mail",
+        "title": "Email",
+        "text": "hello@example.com",
+        "link": "mailto:hello@example.com"
+       },
+       {
+        "icon": "map-pin",
+        "title": "Address",
+        "text": "12 Example Street, Your Town",
+        "link": ""
+       }
+      ],
+      "question": "How would you like to help?",
+      "phone": false
+     }
+    }
+   ]
+  }
+ ]
+}

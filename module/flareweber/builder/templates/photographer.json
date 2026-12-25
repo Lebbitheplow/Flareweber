@@ -1,0 +1,297 @@
+{
+ "name": "Photographer",
+ "description": "Dark, quiet and full of pictures. For photographers and videographers.",
+ "order": 6,
+ "design": {
+  "palette": "black-and-gold",
+  "fonts": {
+   "heading": "cormorant-garamond",
+   "body": "figtree",
+   "weight": "600"
+  },
+  "radius": "none",
+  "buttons": "outline",
+  "pill": false,
+  "size": "m",
+  "header": {
+   "layout": "left",
+   "sticky": true,
+   "tone": "base",
+   "search": false,
+   "account": false,
+   "button": {
+    "label": "Ask for a date",
+    "href": "page:contact"
+   }
+  },
+  "footer": {
+   "layout": "center",
+   "tone": "base",
+   "text": "",
+   "copyright": "",
+   "social": [],
+   "contact": [
+    {
+     "icon": "mail",
+     "text": "hello@example.com",
+     "href": "mailto:hello@example.com"
+    },
+    {
+     "icon": "phone",
+     "text": "+1 555 0100",
+     "href": "tel:+15550100"
+    }
+   ]
+  }
+ },
+ "pages": [
+  {
+   "slug": "home",
+   "title": "Home",
+   "sections": [
+    {
+     "type": "hero-cover",
+     "props": {
+      "eyebrow": "Photography",
+      "heading": "Pictures that still feel true in twenty years",
+      "text": "Weddings, portraits and quiet moments in between.",
+      "primary": {
+       "label": "See the work",
+       "href": "page:work"
+      },
+      "secondary": {
+       "label": "Ask for a date",
+       "href": "page:contact"
+      }
+     },
+     "style": {
+      "image": "photo:events-wedding-aisle"
+     }
+    },
+    {
+     "type": "gallery-mosaic",
+     "props": {
+      "heading": "Recent work",
+      "items": [
+       {
+        "image": "photo:events-bridal-bouquet"
+       },
+       {
+        "image": "photo:fashion-gold-watch-denim"
+       },
+       {
+        "image": "photo:health-mindful-view"
+       },
+       {
+        "image": "photo:events-concert-crowd"
+       },
+       {
+        "image": "photo:beauty-pink-peonies"
+       }
+      ],
+      "eyebrow": "",
+      "text": "",
+      "center": false
+     }
+    },
+    {
+     "type": "content-image",
+     "props": {
+      "eyebrow": "About",
+      "heading": "I stay in the background",
+      "text": "The best pictures happen when nobody is looking at the camera. I come early, stay late and move quietly.",
+      "button": {
+       "label": "How I work",
+       "href": "page:about"
+      },
+      "image": "photo:events-vintage-microphone",
+      "reverse": true
+     },
+     "style": {
+      "tone": "soft"
+     }
+    },
+    {
+     "type": "services-cards",
+     "props": {
+      "heading": "What I photograph",
+      "items": [
+       {
+        "image": "photo:events-wedding-aisle",
+        "title": "Weddings",
+        "price": "from $1,900",
+        "text": "A full day, from getting ready to the last dance.",
+        "link": {
+         "label": "Ask for a date",
+         "href": "page:contact"
+        }
+       },
+       {
+        "image": "photo:fashion-grey-blazer",
+        "title": "Portraits",
+        "price": "from $280",
+        "text": "An hour outside or in the studio.",
+        "link": {
+         "label": "Ask for a date",
+         "href": "page:contact"
+        }
+       },
+       {
+        "image": "photo:products-candle-dark",
+        "title": "Products",
+        "price": "from $450",
+        "text": "Clear pictures for shops and small brands.",
+        "link": {
+         "label": "Ask for a date",
+         "href": "page:contact"
+        }
+       }
+      ],
+      "eyebrow": "",
+      "text": "",
+      "center": false
+     },
+     "style": {
+      "tone": "base"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "work",
+   "title": "Work",
+   "sections": [
+    {
+     "type": "gallery-masonry",
+     "props": {
+      "heading": "Selected work",
+      "items": [
+       {
+        "image": "photo:events-bridal-bouquet"
+       },
+       {
+        "image": "photo:events-dj-hands"
+       },
+       {
+        "image": "photo:health-mindful-view"
+       },
+       {
+        "image": "photo:fashion-leather-shoes"
+       },
+       {
+        "image": "photo:events-fireworks"
+       },
+       {
+        "image": "photo:pets-dog-on-beach"
+       },
+       {
+        "image": "photo:food-cocktail-dark-bar"
+       },
+       {
+        "image": "photo:tech-drone-lake"
+       },
+       {
+        "image": "photo:beauty-white-flowers-light"
+       }
+      ],
+      "eyebrow": "",
+      "text": "",
+      "center": false
+     }
+    },
+    {
+     "type": "cta-banner",
+     "props": {
+      "heading": "Like what you see?",
+      "text": "Dates in summer go first.",
+      "primary": {
+       "label": "Ask for a date",
+       "href": "page:contact"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "about",
+   "title": "About",
+   "sections": [
+    {
+     "type": "hero-arch",
+     "props": {
+      "eyebrow": "About",
+      "heading": "The person behind the camera",
+      "text": "Write a few sentences about yourself here. People book a photographer they like, so let them get to know you.",
+      "image": "photo:events-vintage-microphone",
+      "primary": {
+       "label": "",
+       "href": ""
+      },
+      "secondary": {
+       "label": "",
+       "href": ""
+      },
+      "reverse": false
+     }
+    },
+    {
+     "type": "content-steps",
+     "props": {
+      "heading": "How it works",
+      "items": [
+       {
+        "title": "We talk",
+        "text": "Half an hour on the phone, so I know what matters to you."
+       },
+       {
+        "title": "I photograph",
+        "text": "You forget that I am there."
+       },
+       {
+        "title": "You choose",
+        "text": "A private gallery within three weeks, prints if you like."
+       }
+      ],
+      "eyebrow": "",
+      "text": "",
+      "center": false,
+      "button": {
+       "label": "",
+       "href": ""
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "contact",
+   "title": "Contact",
+   "sections": [
+    {
+     "type": "contact-split",
+     "props": {
+      "eyebrow": "Contact",
+      "heading": "Ask for a date",
+      "text": "Tell me what you are planning, when and where.",
+      "items": [
+       {
+        "icon": "mail",
+        "title": "Email",
+        "text": "hello@example.com",
+        "link": "mailto:hello@example.com"
+       },
+       {
+        "icon": "phone",
+        "title": "Phone",
+        "text": "+1 555 0100",
+        "link": "tel:+15550100"
+       }
+      ],
+      "question": "Date and place",
+      "phone": false
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+<!--
+{
+  "name": "How it works in steps",
+  "tags": "process numbers guide",
+  "use": "eyebrow heading text center button",
+  "fields": {
+    "items": {
+      "type": "list",
+      "label": "Steps",
+      "itemLabel": "Step",
+      "max": 8,
+      "fields": {
+        "title": "title",
+        "text": "text"
+      }
+    }
+  },
+  "style": {
+    "tone": "soft"
+  },
+  "defaults": {
+    "eyebrow": "How it works",
+    "heading": "Three simple steps",
+    "text": "",
+    "center": true,
+    "items": [
+      {
+        "title": "Get in touch",
+        "text": "Send a message or call. Tell us what you are looking for."
+      },
+      {
+        "title": "We make a plan",
+        "text": "You get a clear proposal with a price and a date."
+      },
+      {
+        "title": "We get to work",
+        "text": "Sit back while we take care of the rest."
+      }
+    ],
+    "button": {
+      "label": "",
+      "href": ""
+    }
+  }
+}
+-->
+<div class="s-in">
+  {{>head}}
+  <ol class="s-grid -c3">{{#items}}<li{{e}}><span class="num">{{@n}}</span><h3 class="s-h3"{{e title}}>{{title}}</h3>{{#text}}<p class="s-text"{{e text}}>{{br text}}</p>{{/text}}</li>{{/items}}</ol>
+  {{>more}}
+</div>

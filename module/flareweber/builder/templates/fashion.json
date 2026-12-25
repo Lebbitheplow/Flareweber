@@ -1,0 +1,280 @@
+{
+ "name": "Fashion store",
+ "description": "Large photos and quiet type for clothes and accessories.",
+ "order": 4,
+ "design": {
+  "palette": "paper-and-ink",
+  "fonts": {
+   "heading": "bodoni-moda",
+   "body": "hanken-grotesk",
+   "weight": "500"
+  },
+  "radius": "none",
+  "buttons": "solid",
+  "pill": false,
+  "size": "m",
+  "header": {
+   "layout": "center",
+   "sticky": true,
+   "tone": "base",
+   "search": true,
+   "account": true
+  },
+  "footer": {
+   "layout": "simple",
+   "tone": "base",
+   "text": "",
+   "copyright": "",
+   "social": [],
+   "contact": []
+  }
+ },
+ "pages": [
+  {
+   "slug": "home",
+   "title": "Home",
+   "sections": [
+    {
+     "type": "hero-banner",
+     "props": {
+      "eyebrow": "New collection",
+      "heading": "Less, but better",
+      "text": "Twelve pieces that go with everything you already own.",
+      "primary": {
+       "label": "Shop the collection",
+       "href": "page:shop"
+      },
+      "secondary": {
+       "label": "",
+       "href": ""
+      }
+     },
+     "style": {
+      "image": "photo:fashion-rail-monochrome"
+     }
+    },
+    {
+     "type": "shop-grid",
+     "props": {
+      "heading": "New arrivals",
+      "count": 4,
+      "columns": "4",
+      "button": {
+       "label": "View all",
+       "href": "page:shop"
+      },
+      "eyebrow": "",
+      "text": "",
+      "center": false,
+      "buttons": false
+     }
+    },
+    {
+     "type": "content-overlap",
+     "props": {
+      "eyebrow": "The idea",
+      "heading": "Clothes for more than one season",
+      "text": "We make few pieces and we make them well. Natural fabrics, clean cuts and seams you can trust.",
+      "button": {
+       "label": "Read more",
+       "href": "page:about"
+      },
+      "image": "photo:fashion-grey-blazer"
+     }
+    },
+    {
+     "type": "shop-categories",
+     "props": {
+      "heading": "Shop by category",
+      "eyebrow": "",
+      "text": "",
+      "center": false
+     },
+     "style": {
+      "space": "s"
+     }
+    },
+    {
+     "type": "gallery-scroller",
+     "props": {
+      "eyebrow": "Looks",
+      "heading": "Worn this week",
+      "items": [
+       {
+        "image": "photo:fashion-outfit-flatlay"
+       },
+       {
+        "image": "photo:fashion-blazer-sneakers"
+       },
+       {
+        "image": "photo:fashion-shirts-hanging"
+       },
+       {
+        "image": "photo:fashion-leather-shoes"
+       },
+       {
+        "image": "photo:fashion-gold-watch-denim"
+       }
+      ],
+      "text": ""
+     }
+    },
+    {
+     "type": "cta-photo",
+     "props": {
+      "heading": "Not sure about your size?",
+      "text": "Send us your measurements and we tell you what fits. Most of the time we are right.",
+      "primary": {
+       "label": "Ask us",
+       "href": "page:contact"
+      },
+      "image": "photo:fashion-wooden-hangers",
+      "eyebrow": "",
+      "secondary": {
+       "label": "",
+       "href": ""
+      }
+     },
+     "style": {
+      "tone": "soft"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "shop",
+   "title": "Shop",
+   "kind": "shop",
+   "sections": [
+    {
+     "type": "shop-listing",
+     "props": {
+      "heading": "All pieces",
+      "columns": "4",
+      "text": "",
+      "buttons": false
+     }
+    }
+   ]
+  },
+  {
+   "slug": "about",
+   "title": "About",
+   "sections": [
+    {
+     "type": "hero-minimal",
+     "props": {
+      "eyebrow": "About",
+      "heading": "We would rather make one good shirt than ten",
+      "text": "{name} is a small label. We draw, cut and photograph everything ourselves.",
+      "primary": {
+       "label": "",
+       "href": ""
+      }
+     }
+    },
+    {
+     "type": "content-wide",
+     "props": {
+      "image": "photo:fashion-clothes-rack-market",
+      "caption": ""
+     }
+    },
+    {
+     "type": "features-numbered",
+     "props": {
+      "heading": "How a piece comes to life",
+      "items": [
+       {
+        "title": "Drawn",
+        "text": "We start with one thing we miss in our own closet."
+       },
+       {
+        "title": "Tested",
+        "text": "We wear the first samples for a month."
+       },
+       {
+        "title": "Sewn",
+        "text": "Small runs in a workshop we visit often."
+       },
+       {
+        "title": "Repaired",
+        "text": "Bring it back when a seam gives up."
+       }
+      ],
+      "eyebrow": "",
+      "text": "",
+      "center": false
+     }
+    }
+   ]
+  },
+  {
+   "slug": "contact",
+   "title": "Contact",
+   "sections": [
+    {
+     "type": "contact-split",
+     "props": {
+      "eyebrow": "Contact",
+      "heading": "Write to us",
+      "text": "Send a message and we will answer as soon as we can.",
+      "items": [
+       {
+        "icon": "mail",
+        "title": "Email",
+        "text": "hello@example.com",
+        "link": "mailto:hello@example.com"
+       },
+       {
+        "icon": "map-pin",
+        "title": "Address",
+        "text": "12 Example Street, Your Town",
+        "link": ""
+       }
+      ],
+      "phone": false,
+      "question": ""
+     }
+    }
+   ]
+  },
+  {
+   "slug": "shipping",
+   "title": "Shipping and returns",
+   "menu": false,
+   "footer": true,
+   "sections": [
+    {
+     "type": "faq-split",
+     "props": {
+      "heading": "Shipping and returns",
+      "items": [
+       {
+        "title": "How fast do you ship?",
+        "text": "Within two working days."
+       },
+       {
+        "title": "Can I return a piece?",
+        "text": "Yes, within 30 days, unworn and with its label."
+       },
+       {
+        "title": "Do you ship to other countries?",
+        "text": "The checkout shows every country we ship to."
+       }
+      ],
+      "eyebrow": "",
+      "text": "",
+      "button": {
+       "label": "",
+       "href": ""
+      }
+     },
+     "style": {
+      "tone": "base"
+     }
+    }
+   ]
+  }
+ ]
+}

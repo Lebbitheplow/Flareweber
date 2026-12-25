@@ -1,0 +1,29 @@
+<!--
+{
+  "name": "Centered text with a photo below",
+  "tags": "image product screenshot app",
+  "use": "eyebrow heading text primary secondary image",
+  "style": {
+    "space": "l"
+  },
+  "defaults": {
+    "eyebrow": "",
+    "heading": "Show the thing you are proud of",
+    "text": "A short introduction, then a large picture of your product, place or work.",
+    "primary": {
+      "label": "Get started",
+      "href": "page:contact"
+    },
+    "secondary": {
+      "label": "",
+      "href": ""
+    },
+    "image": "photo:office-hands-laptop-plans"
+  }
+}
+-->
+<div class="s-in"><div class="s-stack -center">
+    {{>intro}}
+  </div>
+  {{img image "s-pic -wide"}}
+</div>

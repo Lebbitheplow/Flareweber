@@ -1,0 +1,27 @@
+<!--
+{
+  "name": "Video next to text",
+  "tags": "youtube vimeo film",
+  "use": "eyebrow heading text button reverse",
+  "fields": {
+    "video": "video"
+  },
+  "defaults": {
+    "eyebrow": "",
+    "heading": "A short film about us",
+    "text": "Say what people will see in this video.",
+    "button": {
+      "label": "",
+      "href": ""
+    },
+    "video": ""
+  }
+}
+-->
+<div class="s-in"><div class="s-split{{#reverse}} -reverse{{/reverse}}">
+  <div class="s-video">{{video video}}{{^video}}<span>Paste a video address</span>{{/video}}</div>
+  <div class="s-stack">
+      {{>copy}}
+      {{>more}}
+  </div>
+</div></div>

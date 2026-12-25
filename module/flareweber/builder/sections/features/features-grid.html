@@ -1,0 +1,37 @@
+<!--
+{
+  "name": "Icons in a row",
+  "tags": "benefits services columns",
+  "use": "eyebrow heading text center",
+  "fields": {
+    "items": "features"
+  },
+  "defaults": {
+    "eyebrow": "",
+    "heading": "Why people choose us",
+    "text": "",
+    "center": true,
+    "items": [
+      {
+        "icon": "heart",
+        "title": "Made with care",
+        "text": "A short line about quality or attention to detail."
+      },
+      {
+        "icon": "clock",
+        "title": "Always on time",
+        "text": "Say what people can rely on when they work with you."
+      },
+      {
+        "icon": "smile",
+        "title": "Friendly service",
+        "text": "Tell them what it is like to deal with you."
+      }
+    ]
+  }
+}
+-->
+<div class="s-in">
+  {{>head}}
+  <div class="s-grid -c3">{{#items}}<div class="item"{{e}}><span class="s-badge">{{icon icon}}</span><h3 class="s-h3"{{e title}}>{{title}}</h3>{{#text}}<p class="s-text"{{e text}}>{{br text}}</p>{{/text}}</div>{{/items}}</div>
+</div>

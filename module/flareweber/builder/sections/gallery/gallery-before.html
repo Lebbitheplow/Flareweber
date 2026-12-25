@@ -1,0 +1,39 @@
+<!--
+{
+  "name": "Before and after",
+  "tags": "compare images renovation result",
+  "use": "eyebrow heading text center",
+  "fields": {
+    "image": {
+      "type": "image",
+      "label": "Photo before"
+    },
+    "image2": {
+      "type": "image",
+      "label": "Photo after"
+    },
+    "before": {
+      "type": "text",
+      "label": "Label before"
+    },
+    "after": {
+      "type": "text",
+      "label": "Label after"
+    }
+  },
+  "defaults": {
+    "eyebrow": "",
+    "heading": "See the difference",
+    "text": "",
+    "center": true,
+    "image": "photo:trades-pottery-wheel",
+    "image2": "photo:home-curved-sofa",
+    "before": "Before",
+    "after": "After"
+  }
+}
+-->
+<div class="s-in">
+  {{>head}}
+  <div class="pair"><figure>{{img image "s-pic -square"}}{{#before}}<span class="tag"{{e before}}>{{before}}</span>{{/before}}</figure><figure>{{img image2 "s-pic -square"}}{{#after}}<span class="tag"{{e after}}>{{after}}</span>{{/after}}</figure></div>
+</div>

@@ -1,0 +1,37 @@
+<!--
+{
+  "name": "Numbers in a row",
+  "tags": "facts figures results",
+  "use": "eyebrow heading text center",
+  "fields": {
+    "items": "facts"
+  },
+  "defaults": {
+    "eyebrow": "",
+    "heading": "",
+    "text": "",
+    "items": [
+      {
+        "title": "15",
+        "text": "years in business"
+      },
+      {
+        "title": "6",
+        "text": "people on the team"
+      },
+      {
+        "title": "300",
+        "text": "finished projects"
+      },
+      {
+        "title": "1",
+        "text": "place to call"
+      }
+    ]
+  }
+}
+-->
+<div class="s-in">
+  {{>head}}
+  <ul class="facts">{{#items}}<li{{e}}><b{{e title}}>{{title}}</b><span class="s-text"{{e text}}>{{text}}</span></li>{{/items}}</ul>
+</div>

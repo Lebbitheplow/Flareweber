@@ -1,0 +1,58 @@
+<!--
+{
+  "name": "Text with a contact form",
+  "tags": "contact lead booking quote",
+  "use": "eyebrow heading text send phone question",
+  "fields": {
+    "items": {
+      "type": "list",
+      "label": "Reasons",
+      "itemLabel": "Reason",
+      "max": 5,
+      "fields": {
+        "text": "line"
+      }
+    },
+    "formtitle": {
+      "type": "text",
+      "label": "Form heading"
+    }
+  },
+  "form": true,
+  "style": {
+    "tone": "soft"
+  },
+  "defaults": {
+    "eyebrow": "Free quote",
+    "heading": "Tell us what you need",
+    "text": "Leave your details and we will get back to you, usually within a day.",
+    "items": [
+      {
+        "text": "No obligation"
+      },
+      {
+        "text": "Clear prices"
+      },
+      {
+        "text": "A real person answers"
+      }
+    ],
+    "formtitle": "Ask for a quote",
+    "send": "Send",
+    "phone": true,
+    "question": ""
+  }
+}
+-->
+<div class="s-in"><div class="s-split">
+  <div class="s-stack s-content-checks">
+    {{#eyebrow}}<p class="s-eyebrow"{{e eyebrow}}>{{eyebrow}}</p>{{/eyebrow}}
+    <{{@h}} class="s-h1"{{e heading}}>{{heading}}</{{@h}}>
+    {{#text}}<p class="s-lead"{{e text}}>{{br text}}</p>{{/text}}
+    <ul>{{#items}}<li{{e}}><span class="s-ico">{{icon =check}}</span><span{{e text}}>{{text}}</span></li>{{/items}}</ul>
+  </div>
+  <div class="box s-stack">
+      {{#formtitle}}<h2 class="s-h3"{{e formtitle}}>{{formtitle}}</h2>{{/formtitle}}
+      {{>form}}
+  </div>
+</div></div>

@@ -1,0 +1,31 @@
+<!--
+{
+  "name": "Map with address",
+  "tags": "location directions google",
+  "use": "eyebrow heading text",
+  "fields": {
+    "address": {
+      "type": "text",
+      "label": "Address to show on the map"
+    },
+    "button": "button"
+  },
+  "defaults": {
+    "eyebrow": "",
+    "heading": "How to find us",
+    "text": "Street 1, City\nParking is behind the building.",
+    "address": "",
+    "button": {
+      "label": "",
+      "href": ""
+    }
+  }
+}
+-->
+<div class="s-in"><div class="s-split -side">
+  <div class="s-stack">
+      {{>copy}}
+      {{>more}}
+  </div>
+  <div class="s-map">{{map address}}{{^address}}<div class="s-map-blank">Add your address to show the map</div>{{/address}}</div>
+</div></div>

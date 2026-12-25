@@ -1,0 +1,41 @@
+<!--
+{
+  "name": "Team as a list",
+  "tags": "people staff contact",
+  "use": "eyebrow heading text",
+  "fields": {
+    "items": "people"
+  },
+  "defaults": {
+    "eyebrow": "",
+    "heading": "Who you will meet",
+    "text": "A short introduction to the people behind the work.",
+    "items": [
+      {
+        "image": null,
+        "name": "First name",
+        "role": "What they do",
+        "text": ""
+      },
+      {
+        "image": null,
+        "name": "First name",
+        "role": "What they do",
+        "text": ""
+      },
+      {
+        "image": null,
+        "name": "First name",
+        "role": "What they do",
+        "text": ""
+      }
+    ]
+  }
+}
+-->
+<div class="s-in"><div class="s-split -top">
+  <div class="s-stack">
+      {{>copy}}
+  </div>
+  <ul>{{#items}}<li{{e}}>{{#image}}{{img image "s-pic"}}{{/image}}{{^image}}<span class="blank">{{icon =user-round}}</span>{{/image}}<div><h3 class="s-h3"{{e name}}>{{name}}</h3>{{#role}}<p class="s-text"{{e role}}>{{role}}</p>{{/role}}{{#text}}<p class="s-small"{{e text}}>{{br text}}</p>{{/text}}</div></li>{{/items}}</ul>
+</div></div>

@@ -1,0 +1,19 @@
+<!--
+{
+  "name": "Latest posts as a list",
+  "tags": "news articles",
+  "use": "eyebrow heading text count category",
+  "data": "posts",
+  "defaults": {
+    "eyebrow": "",
+    "heading": "News",
+    "text": "",
+    "count": 4,
+    "category": 0
+  }
+}
+-->
+<div class="s-in">
+  {{>head}}
+  <ul>{{#posts}}<li class="s-post"><div>{{#image}}{{img image "s-pic"}}{{/image}}{{^image}}<span class="s-pic s-empty"></span>{{/image}}</div><div class="s-stack" style="gap:8px">{{#date}}<p class="s-small">{{date}}</p>{{/date}}<h3 class="s-h3"><a class="name" href="{{url}}">{{title}}</a></h3>{{#summary}}<p class="s-text">{{summary}}</p>{{/summary}}</div></li>{{/posts}}</ul>
+</div>

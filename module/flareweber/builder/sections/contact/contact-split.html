@@ -1,0 +1,48 @@
+<!--
+{
+  "name": "Form with contact details",
+  "tags": "message address phone email",
+  "use": "eyebrow heading text send phone question",
+  "fields": {
+    "items": "details"
+  },
+  "form": true,
+  "defaults": {
+    "eyebrow": "Contact",
+    "heading": "Get in touch",
+    "text": "Send a message and we will reply as soon as we can.",
+    "items": [
+      {
+        "icon": "phone",
+        "title": "Phone",
+        "text": "000 000 0000",
+        "link": ""
+      },
+      {
+        "icon": "mail",
+        "title": "Email",
+        "text": "hello@example.com",
+        "link": ""
+      },
+      {
+        "icon": "map-pin",
+        "title": "Address",
+        "text": "Street 1, City",
+        "link": ""
+      }
+    ],
+    "phone": false,
+    "question": "",
+    "send": "Send message"
+  }
+}
+-->
+<div class="s-in"><div class="s-split -top">
+  <div class="s-stack">
+      {{>copy}}
+      <ul class="s-info">{{#items}}<li{{e}}><span class="s-badge">{{icon icon}}</span><div><b{{e title}}>{{title}}</b>{{#link}}<a href="{{href link}}">{{text}}</a>{{/link}}{{^link}}<span class="s-text"{{e text}}>{{br text}}</span>{{/link}}</div></li>{{/items}}</ul>
+  </div>
+  <div>
+      {{>form}}
+  </div>
+</div></div>

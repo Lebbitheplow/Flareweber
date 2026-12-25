@@ -1,0 +1,27 @@
+<!--
+{
+  "name": "One product in the spotlight",
+  "tags": "store highlight buy",
+  "use": "eyebrow text category reverse",
+  "data": "products",
+  "style": {
+    "tone": "soft"
+  },
+  "defaults": {
+    "eyebrow": "This week",
+    "text": "Say why you love this one. It shows the newest product, or the newest from the category you pick.",
+    "category": 0
+  },
+  "limit": 1
+}
+-->
+<div class="s-in">{{#products}}<div class="s-split{{#reverse}} -reverse{{/reverse}}">
+  <div>{{#image}}{{img image "s-pic -land"}}{{/image}}{{^image}}<span class="s-pic -land s-empty"></span>{{/image}}</div>
+  <div class="s-stack">
+    {{#eyebrow}}<p class="s-eyebrow"{{e eyebrow}}>{{eyebrow}}</p>{{/eyebrow}}
+    <h2 class="s-h2">{{title}}</h2>
+    <p class="s-h3 s-text">{{price}}</p>
+    {{#text}}<p class="s-lead"{{e text}}>{{br text}}</p>{{/text}}
+    <div class="s-btns"><a class="s-btn" href="{{url}}">View product</a></div>
+  </div>
+</div>{{/products}}</div>

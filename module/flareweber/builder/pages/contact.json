@@ -1,0 +1,51 @@
+{
+ "name": "Contact",
+ "description": "A form, your details and a map.",
+ "title": "Contact",
+ "order": 4,
+ "sections": [
+  {
+   "type": "contact-split",
+   "props": {
+    "eyebrow": "Contact",
+    "heading": "Get in touch",
+    "text": "Send a message and we will answer as soon as we can.",
+    "items": [
+     {
+      "icon": "phone",
+      "title": "Phone",
+      "text": "+1 555 0100",
+      "link": "tel:+15550100"
+     },
+     {
+      "icon": "mail",
+      "title": "Email",
+      "text": "hello@example.com",
+      "link": "mailto:hello@example.com"
+     },
+     {
+      "icon": "map-pin",
+      "title": "Address",
+      "text": "12 Example Street, Your Town",
+      "link": ""
+     }
+    ],
+    "phone": true,
+    "question": ""
+   }
+  },
+  {
+   "type": "contact-map",
+   "props": {
+    "heading": "How to find us",
+    "address": "12 Example Street, Your Town",
+    "eyebrow": "",
+    "text": "",
+    "button": {
+     "label": "",
+     "href": ""
+    }
+   }
+  }
+ ]
+}

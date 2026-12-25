@@ -1,0 +1,66 @@
+<!--
+{
+  "name": "Services with photo and price",
+  "tags": "images booking treatments courses",
+  "use": "eyebrow heading text center",
+  "fields": {
+    "items": {
+      "type": "list",
+      "label": "Services",
+      "itemLabel": "Service",
+      "max": 12,
+      "fields": {
+        "image": "image",
+        "title": "title",
+        "price": "price",
+        "text": "text",
+        "link": "link"
+      }
+    }
+  },
+  "style": {
+    "tone": "soft"
+  },
+  "defaults": {
+    "eyebrow": "",
+    "heading": "Choose what suits you",
+    "text": "",
+    "items": [
+      {
+        "image": "photo:trades-carpenter-hands",
+        "title": "First service",
+        "price": "From $50",
+        "text": "A short description of what you do.",
+        "link": {
+          "label": "Book this",
+          "href": "page:contact"
+        }
+      },
+      {
+        "image": "photo:home-plants-by-window",
+        "title": "Second service",
+        "price": "From $75",
+        "text": "A short description of what you do.",
+        "link": {
+          "label": "Book this",
+          "href": "page:contact"
+        }
+      },
+      {
+        "image": "photo:trades-pottery-wheel",
+        "title": "Third service",
+        "price": "From $90",
+        "text": "A short description of what you do.",
+        "link": {
+          "label": "Book this",
+          "href": "page:contact"
+        }
+      }
+    ]
+  }
+}
+-->
+<div class="s-in">
+  {{>head}}
+  <div class="s-grid -c3">{{#items}}<div class="s-card pcard"{{e}}>{{img image "s-pic"}}<div class="body"><h3 class="s-h3"{{e title}}>{{title}}</h3>{{#price}}<p class="s-eyebrow"{{e price}}>{{price}}</p>{{/price}}{{#text}}<p class="s-text"{{e text}}>{{br text}}</p>{{/text}}{{btn link "s-link"}}</div></div>{{/items}}</div>
+</div>

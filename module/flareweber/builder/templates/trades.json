@@ -1,0 +1,395 @@
+{
+ "name": "Trades and services",
+ "description": "For painters, builders, gardeners and repairs. Made to get calls.",
+ "order": 15,
+ "design": {
+  "palette": "orange-crush",
+  "fonts": {
+   "heading": "bitter",
+   "body": "hanken-grotesk",
+   "weight": "700"
+  },
+  "radius": "s",
+  "buttons": "solid",
+  "pill": false,
+  "size": "m",
+  "header": {
+   "layout": "left",
+   "sticky": true,
+   "tone": "base",
+   "search": false,
+   "account": false,
+   "button": {
+    "label": "+1 555 0100",
+    "href": "tel:+15550100"
+   }
+  },
+  "footer": {
+   "layout": "columns",
+   "tone": "dark",
+   "text": "Painting, repairs and building work.",
+   "copyright": "",
+   "social": [],
+   "contact": [
+    {
+     "icon": "mail",
+     "text": "hello@example.com",
+     "href": "mailto:hello@example.com"
+    },
+    {
+     "icon": "phone",
+     "text": "+1 555 0100",
+     "href": "tel:+15550100"
+    }
+   ]
+  }
+ },
+ "pages": [
+  {
+   "slug": "home",
+   "title": "Home",
+   "sections": [
+    {
+     "type": "hero-form",
+     "props": {
+      "eyebrow": "Painting, repairs and building work",
+      "heading": "Done properly, and on the day we said",
+      "text": "Tell us what needs doing. You get a clear price before we start.",
+      "items": [
+       {
+        "text": "Free visit and estimate"
+       },
+       {
+        "text": "Fixed prices in writing"
+       },
+       {
+        "text": "We leave the place clean"
+       }
+      ],
+      "formtitle": "Ask for a quote",
+      "send": "Ask for a quote",
+      "phone": true,
+      "question": "What needs doing?"
+     }
+    },
+    {
+     "type": "features-cards",
+     "props": {
+      "eyebrow": "What we do",
+      "heading": "One call for the whole job",
+      "items": [
+       {
+        "icon": "paint-roller",
+        "title": "Painting",
+        "text": "Inside and outside, walls and wood."
+       },
+       {
+        "icon": "hammer",
+        "title": "Carpentry",
+        "text": "Shelves, doors, floors and terraces."
+       },
+       {
+        "icon": "wrench",
+        "title": "Repairs",
+        "text": "Small jobs are welcome too."
+       },
+       {
+        "icon": "house",
+        "title": "Renovation",
+        "text": "From one room to the whole house."
+       },
+       {
+        "icon": "droplets",
+        "title": "Bathrooms",
+        "text": "Planned, tiled and connected."
+       },
+       {
+        "icon": "trees",
+        "title": "Outdoors",
+        "text": "Fences, paths and garden walls."
+       }
+      ],
+      "text": "",
+      "center": false
+     },
+     "style": {
+      "tone": "base"
+     }
+    },
+    {
+     "type": "content-checks",
+     "props": {
+      "eyebrow": "Why us",
+      "heading": "What you can count on",
+      "text": "",
+      "image": "photo:trades-carpenter-hands",
+      "items": [
+       {
+        "text": "We call back the same day"
+       },
+       {
+        "text": "We arrive when we said we would"
+       },
+       {
+        "text": "One person is responsible, start to finish"
+       },
+       {
+        "text": "Two years of guarantee on our work"
+       }
+      ],
+      "button": {
+       "label": "",
+       "href": ""
+      },
+      "reverse": false
+     },
+     "style": {
+      "tone": "soft"
+     }
+    },
+    {
+     "type": "gallery-before",
+     "props": {
+      "heading": "See the difference",
+      "text": "Show two pictures of the same job here.",
+      "image": "photo:trades-painter-wall",
+      "image2": "photo:home-curved-sofa",
+      "before": "Before",
+      "after": "After",
+      "eyebrow": "",
+      "center": false
+     }
+    },
+    {
+     "type": "testimonials-cards",
+     "props": {
+      "heading": "What customers say",
+      "items": [
+       {
+        "quote": "Ask a happy customer for one or two sentences and put them here. Real words work better than polished ones.",
+        "name": "Customer name",
+        "role": "What we did for them"
+       },
+       {
+        "quote": "Ask a happy customer for one or two sentences and put them here. Real words work better than polished ones.",
+        "name": "Customer name",
+        "role": "What we did for them"
+       },
+       {
+        "quote": "Ask a happy customer for one or two sentences and put them here. Real words work better than polished ones.",
+        "name": "Customer name",
+        "role": "What we did for them"
+       }
+      ],
+      "eyebrow": "",
+      "text": "",
+      "center": false
+     },
+     "style": {
+      "tone": "base"
+     }
+    },
+    {
+     "type": "cta-banner",
+     "props": {
+      "heading": "Need it soon?",
+      "text": "Call us. We tell you honestly when we have time.",
+      "primary": {
+       "label": "+1 555 0100",
+       "href": "tel:+15550100"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "services",
+   "title": "Services",
+   "sections": [
+    {
+     "type": "services-cards",
+     "props": {
+      "eyebrow": "Services",
+      "heading": "What we do, and what it roughly costs",
+      "items": [
+       {
+        "image": "photo:trades-painter-wall",
+        "title": "Painting a room",
+        "price": "from $380",
+        "text": "Walls and ceiling, two coats, furniture covered.",
+        "link": {
+         "label": "Ask for a quote",
+         "href": "page:contact"
+        }
+       },
+       {
+        "image": "photo:trades-carpenter-hands",
+        "title": "Built-in shelves",
+        "price": "from $650",
+        "text": "Measured, built and fitted.",
+        "link": {
+         "label": "Ask for a quote",
+         "href": "page:contact"
+        }
+       },
+       {
+        "image": "photo:trades-wrench-wall",
+        "title": "Repairs",
+        "price": "$65 an hour",
+        "text": "Half an hour is the smallest unit.",
+        "link": {
+         "label": "Ask for a quote",
+         "href": "page:contact"
+        }
+       }
+      ],
+      "text": "",
+      "center": false
+     },
+     "style": {
+      "tone": "base"
+     }
+    },
+    {
+     "type": "content-steps",
+     "props": {
+      "heading": "How it goes",
+      "items": [
+       {
+        "title": "You call or write",
+        "text": "A photo helps."
+       },
+       {
+        "title": "We visit",
+        "text": "And measure what needs measuring."
+       },
+       {
+        "title": "You get a price",
+        "text": "In writing, valid for a month."
+       },
+       {
+        "title": "We do the work",
+        "text": "And clean up after ourselves."
+       }
+      ],
+      "eyebrow": "",
+      "text": "",
+      "center": false,
+      "button": {
+       "label": "",
+       "href": ""
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "about",
+   "title": "About us",
+   "sections": [
+    {
+     "type": "content-image",
+     "props": {
+      "eyebrow": "About us",
+      "heading": "A small team with full toolboxes",
+      "text": "{name} has been in this town for years. Say here who runs the company, how many you are and what you learned your trade as.",
+      "image": "photo:trades-old-tools-wood",
+      "button": {
+       "label": "",
+       "href": ""
+      },
+      "reverse": false
+     }
+    },
+    {
+     "type": "team-list",
+     "props": {
+      "heading": "Who comes to your house",
+      "items": [
+       {
+        "image": null,
+        "name": "First name",
+        "role": "Owner",
+        "text": "Plans the jobs and gives you the price."
+       },
+       {
+        "image": null,
+        "name": "First name",
+        "role": "Painter",
+        "text": "Knows more shades of white than you would think."
+       }
+      ],
+      "eyebrow": "",
+      "text": ""
+     },
+     "style": {
+      "tone": "soft"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "contact",
+   "title": "Contact",
+   "sections": [
+    {
+     "type": "contact-split",
+     "props": {
+      "eyebrow": "Contact",
+      "heading": "Tell us what needs doing",
+      "text": "We answer the same day, Monday to Friday.",
+      "items": [
+       {
+        "icon": "phone",
+        "title": "Phone",
+        "text": "+1 555 0100",
+        "link": "tel:+15550100"
+       },
+       {
+        "icon": "mail",
+        "title": "Email",
+        "text": "hello@example.com",
+        "link": "mailto:hello@example.com"
+       },
+       {
+        "icon": "map-pin",
+        "title": "Address",
+        "text": "12 Example Street, Your Town",
+        "link": ""
+       }
+      ],
+      "phone": true,
+      "question": "What needs doing?"
+     }
+    },
+    {
+     "type": "services-hours",
+     "props": {
+      "heading": "When you reach us",
+      "text": "",
+      "image": "photo:trades-wrench-wall",
+      "items": [
+       {
+        "title": "Monday to Friday",
+        "text": "7:00 to 17:00"
+       },
+       {
+        "title": "Saturday",
+        "text": "By appointment"
+       },
+       {
+        "title": "Emergencies",
+        "text": "Call any time"
+       }
+      ],
+      "eyebrow": "",
+      "reverse": false
+     },
+     "style": {
+      "tone": "soft"
+     }
+    }
+   ]
+  }
+ ]
+}

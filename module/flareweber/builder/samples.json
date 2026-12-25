@@ -1,0 +1,22 @@
+{
+  "products": [
+    { "id": 0, "title": "Clay mug", "url": "#", "price": "$24.00", "was": "", "soldOut": false, "options": false, "categories": [], "image": "photo:products-clay-mug" },
+    { "id": 0, "title": "Reed diffuser", "url": "#", "price": "$32.00", "was": "", "soldOut": false, "options": false, "categories": [], "image": "photo:products-reed-diffuser" },
+    { "id": 0, "title": "Ring vase", "url": "#", "price": "$48.00", "was": "$60.00", "soldOut": false, "options": false, "categories": [], "image": "photo:products-ring-vase" },
+    { "id": 0, "title": "Wicker chair", "url": "#", "price": "$180.00", "was": "", "soldOut": false, "options": true, "categories": [], "image": "photo:products-wicker-chair" },
+    { "id": 0, "title": "White plant pot", "url": "#", "price": "$18.00", "was": "", "soldOut": false, "options": false, "categories": [], "image": "photo:products-white-plant-pot" },
+    { "id": 0, "title": "Dark candle", "url": "#", "price": "$21.00", "was": "", "soldOut": false, "options": false, "categories": [], "image": "photo:products-candle-dark" },
+    { "id": 0, "title": "Yellow plant pot", "url": "#", "price": "$20.00", "was": "", "soldOut": false, "options": false, "categories": [], "image": "photo:products-yellow-plant-pot" },
+    { "id": 0, "title": "Terracotta set", "url": "#", "price": "$39.00", "was": "", "soldOut": false, "options": false, "categories": [], "image": "photo:trades-terracotta-pots" }
+  ],
+  "posts": [
+    { "id": 0, "title": "Your first post", "url": "#", "date": "Today", "summary": "Posts you write appear here by themselves, with the newest first.", "categories": [], "image": "photo:office-notebook-dark-desk" },
+    { "id": 0, "title": "A look behind the scenes", "url": "#", "date": "Last week", "summary": "Show how you work, or who does it.", "categories": [], "image": "photo:office-wireframe-sketch" },
+    { "id": 0, "title": "Answers to a common question", "url": "#", "date": "Last month", "summary": "Good for your visitors, and for search engines.", "categories": [], "image": "photo:cafe-latte-wood-table" }
+  ],
+  "categories": [
+    { "id": 0, "title": "Living", "url": "#", "image": "photo:home-curved-sofa" },
+    { "id": 0, "title": "Kitchen", "url": "#", "image": "photo:home-kitchen-pots" },
+    { "id": 0, "title": "Plants", "url": "#", "image": "photo:home-plants-by-window" }
+  ]
+}

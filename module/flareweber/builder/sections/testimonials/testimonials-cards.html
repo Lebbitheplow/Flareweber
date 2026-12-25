@@ -1,0 +1,43 @@
+<!--
+{
+  "name": "Customer quotes in cards",
+  "tags": "reviews ratings customers",
+  "use": "eyebrow heading text center",
+  "fields": {
+    "items": "quotes"
+  },
+  "style": {
+    "tone": "soft"
+  },
+  "defaults": {
+    "eyebrow": "",
+    "heading": "What our customers say",
+    "text": "",
+    "center": true,
+    "items": [
+      {
+        "quote": "Add a quote from a happy customer here.",
+        "name": "Customer name",
+        "role": "Where they are from",
+        "image": null
+      },
+      {
+        "quote": "Short quotes work best. Ask a customer for one or two sentences.",
+        "name": "Customer name",
+        "role": "Where they are from",
+        "image": null
+      },
+      {
+        "quote": "Only use words that people really said, and ask if you may share them.",
+        "name": "Customer name",
+        "role": "Where they are from",
+        "image": null
+      }
+    ]
+  }
+}
+-->
+<div class="s-in">
+  {{>head}}
+  <div class="s-grid -c3">{{#items}}<figure class="s-card s-quote"{{e}}><span class="s-ico">{{icon =quote}}</span><blockquote{{e quote}}>{{br quote}}</blockquote><figcaption class="s-person">{{#image}}{{img image "s-pic"}}{{/image}}<span><b{{e name}}>{{name}}</b>{{#role}}<span class="s-small"{{e role}}>{{role}}</span>{{/role}}</span></figcaption></figure>{{/items}}</div>
+</div>

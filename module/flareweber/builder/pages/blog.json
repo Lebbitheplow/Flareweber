@@ -1,0 +1,26 @@
+{
+ "name": "Blog",
+ "description": "All your posts, page by page.",
+ "title": "Blog",
+ "order": 14,
+ "kind": "blog",
+ "sections": [
+  {
+   "type": "blog-listing",
+   "props": {
+    "heading": "Blog",
+    "text": ""
+   }
+  },
+  {
+   "type": "contact-newsletter",
+   "props": {
+    "heading": "New posts by email",
+    "text": "We write when there is something to read.",
+    "send": "Sign up",
+    "eyebrow": "",
+    "note": ""
+   }
+  }
+ ]
+}

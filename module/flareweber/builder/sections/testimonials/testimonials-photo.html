@@ -1,0 +1,35 @@
+<!--
+{
+  "name": "Quote next to a photo",
+  "tags": "review customer case image",
+  "use": "eyebrow",
+  "fields": {
+    "quote": "quote",
+    "name": "name",
+    "role": "role",
+    "image": "image",
+    "button": "button",
+    "reverse": "reverse"
+  },
+  "defaults": {
+    "eyebrow": "A customer story",
+    "quote": "Add a quote from a customer here, next to a photo of the work you did for them.",
+    "name": "Customer name",
+    "role": "What you made for them",
+    "button": {
+      "label": "",
+      "href": ""
+    },
+    "image": "photo:home-curved-sofa"
+  }
+}
+-->
+<div class="s-in"><div class="s-split{{#reverse}} -reverse{{/reverse}}">
+  <div>{{img image "s-pic -land"}}</div>
+  <figure class="s-stack">
+    {{#eyebrow}}<p class="s-eyebrow"{{e eyebrow}}>{{eyebrow}}</p>{{/eyebrow}}
+    <blockquote{{e quote}}>{{br quote}}</blockquote>
+    <figcaption class="s-person"><span><b{{e name}}>{{name}}</b>{{#role}}<span class="s-small"{{e role}}>{{role}}</span>{{/role}}</span></figcaption>
+    {{>more}}
+  </figure>
+</div></div>

@@ -1,0 +1,21 @@
+<!--
+{
+  "name": "Video",
+  "tags": "youtube vimeo film",
+  "use": "eyebrow heading text center",
+  "fields": {
+    "video": "video"
+  },
+  "defaults": {
+    "eyebrow": "",
+    "heading": "Watch how it works",
+    "text": "",
+    "center": true,
+    "video": ""
+  }
+}
+-->
+<div class="s-in">
+  {{>head}}
+  <div class="s-video">{{video video}}{{^video}}<span>Paste a YouTube or Vimeo address to show your video</span>{{/video}}</div>
+</div>

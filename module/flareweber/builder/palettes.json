@@ -1,0 +1,483 @@
+[
+ {
+  "id": "clear-sky",
+  "name": "Clear sky",
+  "mood": "clean",
+  "colors": {
+   "bg": "#ffffff",
+   "soft": "#f1f6fc",
+   "text": "#0f1b2d",
+   "muted": "#55647a",
+   "line": "#dbe5f0",
+   "brand": "#1f6feb",
+   "brandText": "#ffffff",
+   "accent": "#ffb020",
+   "dark": "#0d1f3c",
+   "darkText": "#f1f6fc"
+  }
+ },
+ {
+  "id": "fresh-mint",
+  "name": "Fresh mint",
+  "mood": "clean",
+  "colors": {
+   "bg": "#ffffff",
+   "soft": "#eaf8f2",
+   "text": "#10241d",
+   "muted": "#4f655c",
+   "line": "#d0e8dd",
+   "brand": "#0b7f5f",
+   "brandText": "#ffffff",
+   "accent": "#ff8a5b",
+   "dark": "#0c3329",
+   "darkText": "#eaf8f2"
+  }
+ },
+ {
+  "id": "paper-and-ink",
+  "name": "Paper and ink",
+  "mood": "clean",
+  "colors": {
+   "bg": "#ffffff",
+   "soft": "#f5f5f4",
+   "text": "#141414",
+   "muted": "#5f5f5c",
+   "line": "#e2e2df",
+   "brand": "#141414",
+   "brandText": "#ffffff",
+   "accent": "#e5482d",
+   "dark": "#141414",
+   "darkText": "#f5f5f4"
+  }
+ },
+ {
+  "id": "soft-lilac",
+  "name": "Soft lilac",
+  "mood": "clean",
+  "colors": {
+   "bg": "#ffffff",
+   "soft": "#f5f1fd",
+   "text": "#211a33",
+   "muted": "#625a76",
+   "line": "#e4dcf4",
+   "brand": "#6a4bd1",
+   "brandText": "#ffffff",
+   "accent": "#f2a65a",
+   "dark": "#2a1f4a",
+   "darkText": "#f5f1fd"
+  }
+ },
+ {
+  "id": "terracotta",
+  "name": "Terracotta",
+  "mood": "warm",
+  "colors": {
+   "bg": "#fffaf5",
+   "soft": "#f8ece1",
+   "text": "#33201a",
+   "muted": "#765a4e",
+   "line": "#ecd9ca",
+   "brand": "#b4492a",
+   "brandText": "#ffffff",
+   "accent": "#2f6f6a",
+   "dark": "#3b1f17",
+   "darkText": "#f8ece1"
+  }
+ },
+ {
+  "id": "honey",
+  "name": "Honey",
+  "mood": "warm",
+  "colors": {
+   "bg": "#fffdf5",
+   "soft": "#fdf1cf",
+   "text": "#2e2410",
+   "muted": "#6b5c3c",
+   "line": "#eddfb4",
+   "brand": "#a35f00",
+   "brandText": "#ffffff",
+   "accent": "#f4b92e",
+   "dark": "#3a2a0a",
+   "darkText": "#fdf1cf"
+  }
+ },
+ {
+  "id": "coffee-house",
+  "name": "Coffee house",
+  "mood": "warm",
+  "colors": {
+   "bg": "#fbf7f2",
+   "soft": "#f0e5d9",
+   "text": "#2b1d14",
+   "muted": "#6a5545",
+   "line": "#dfcebc",
+   "brand": "#6f4428",
+   "brandText": "#ffffff",
+   "accent": "#d08a3e",
+   "dark": "#2a1a11",
+   "darkText": "#f0e5d9"
+  }
+ },
+ {
+  "id": "peach-sunrise",
+  "name": "Peach sunrise",
+  "mood": "warm",
+  "colors": {
+   "bg": "#fffaf7",
+   "soft": "#ffece2",
+   "text": "#3a1f24",
+   "muted": "#7a5759",
+   "line": "#f6d8ca",
+   "brand": "#c93f47",
+   "brandText": "#ffffff",
+   "accent": "#f3a13c",
+   "dark": "#4a1f2b",
+   "darkText": "#ffece2"
+  }
+ },
+ {
+  "id": "cherry-pop",
+  "name": "Cherry pop",
+  "mood": "bold",
+  "colors": {
+   "bg": "#ffffff",
+   "soft": "#fff0f1",
+   "text": "#1d1214",
+   "muted": "#665558",
+   "line": "#f5d9dc",
+   "brand": "#d81f3a",
+   "brandText": "#ffffff",
+   "accent": "#1746d1",
+   "dark": "#1f0d11",
+   "darkText": "#fff0f1"
+  }
+ },
+ {
+  "id": "electric-blue",
+  "name": "Electric blue",
+  "mood": "bold",
+  "colors": {
+   "bg": "#ffffff",
+   "soft": "#eef1ff",
+   "text": "#0b1030",
+   "muted": "#545b7c",
+   "line": "#d8def9",
+   "brand": "#2b3bf0",
+   "brandText": "#ffffff",
+   "accent": "#c8f031",
+   "dark": "#0b1030",
+   "darkText": "#eef1ff"
+  }
+ },
+ {
+  "id": "orange-crush",
+  "name": "Orange crush",
+  "mood": "bold",
+  "colors": {
+   "bg": "#ffffff",
+   "soft": "#fff1e6",
+   "text": "#20140c",
+   "muted": "#6a594d",
+   "line": "#f4dcca",
+   "brand": "#cf4800",
+   "brandText": "#ffffff",
+   "accent": "#1c7c8c",
+   "dark": "#20140c",
+   "darkText": "#fff1e6"
+  }
+ },
+ {
+  "id": "sunshine-yellow",
+  "name": "Sunshine yellow",
+  "mood": "bold",
+  "colors": {
+   "bg": "#ffd91a",
+   "soft": "#ffe666",
+   "text": "#161405",
+   "muted": "#574a00",
+   "line": "#e0bb00",
+   "brand": "#161405",
+   "brandText": "#ffd91a",
+   "accent": "#ffffff",
+   "dark": "#161405",
+   "darkText": "#ffd91a"
+  }
+ },
+ {
+  "id": "forest-walk",
+  "name": "Forest walk",
+  "mood": "natural",
+  "colors": {
+   "bg": "#fbfcf8",
+   "soft": "#ebf2e4",
+   "text": "#1a2618",
+   "muted": "#53624d",
+   "line": "#d4dfc9",
+   "brand": "#2f6b3a",
+   "brandText": "#ffffff",
+   "accent": "#c98a2b",
+   "dark": "#1b2f1d",
+   "darkText": "#ebf2e4"
+  }
+ },
+ {
+  "id": "sage-garden",
+  "name": "Sage garden",
+  "mood": "natural",
+  "colors": {
+   "bg": "#f7f8f4",
+   "soft": "#e4e9dd",
+   "text": "#262e27",
+   "muted": "#566156",
+   "line": "#d0d8c9",
+   "brand": "#50694f",
+   "brandText": "#ffffff",
+   "accent": "#c77f5e",
+   "dark": "#2c3a30",
+   "darkText": "#e4e9dd"
+  }
+ },
+ {
+  "id": "olive-grove",
+  "name": "Olive grove",
+  "mood": "natural",
+  "colors": {
+   "bg": "#fcfbf2",
+   "soft": "#f1eed8",
+   "text": "#28280f",
+   "muted": "#5f5d40",
+   "line": "#dfdbbd",
+   "brand": "#66681a",
+   "brandText": "#ffffff",
+   "accent": "#b5562c",
+   "dark": "#2c2d14",
+   "darkText": "#f1eed8"
+  }
+ },
+ {
+  "id": "desert-and-sea",
+  "name": "Desert and sea",
+  "mood": "natural",
+  "colors": {
+   "bg": "#fbf4e6",
+   "soft": "#f3e4c6",
+   "text": "#2e2719",
+   "muted": "#685a40",
+   "line": "#e2cfa8",
+   "brand": "#1f6b66",
+   "brandText": "#ffffff",
+   "accent": "#c8622f",
+   "dark": "#173f3d",
+   "darkText": "#f3e4c6"
+  }
+ },
+ {
+  "id": "champagne",
+  "name": "Champagne",
+  "mood": "elegant",
+  "colors": {
+   "bg": "#fdfbf7",
+   "soft": "#f4ede1",
+   "text": "#2a2621",
+   "muted": "#6a6256",
+   "line": "#e4d9c7",
+   "brand": "#876833",
+   "brandText": "#ffffff",
+   "accent": "#2a2621",
+   "dark": "#2a2621",
+   "darkText": "#f4ede1"
+  }
+ },
+ {
+  "id": "navy-and-gold",
+  "name": "Navy and gold",
+  "mood": "elegant",
+  "colors": {
+   "bg": "#ffffff",
+   "soft": "#f3f4f8",
+   "text": "#101a33",
+   "muted": "#586079",
+   "line": "#dcdfe9",
+   "brand": "#14244d",
+   "brandText": "#ffffff",
+   "accent": "#c19a4b",
+   "dark": "#0d1833",
+   "darkText": "#f1ead9"
+  }
+ },
+ {
+  "id": "burgundy-wine",
+  "name": "Burgundy wine",
+  "mood": "elegant",
+  "colors": {
+   "bg": "#fdfaf8",
+   "soft": "#f5ebe7",
+   "text": "#2b1418",
+   "muted": "#6c5355",
+   "line": "#e6d5d0",
+   "brand": "#6e1a2f",
+   "brandText": "#ffffff",
+   "accent": "#bf9461",
+   "dark": "#34101b",
+   "darkText": "#f5ebe7"
+  }
+ },
+ {
+  "id": "blush-and-charcoal",
+  "name": "Blush and charcoal",
+  "mood": "elegant",
+  "colors": {
+   "bg": "#fdf5f3",
+   "soft": "#f8e4df",
+   "text": "#2b2a2d",
+   "muted": "#6a5e60",
+   "line": "#ebd0ca",
+   "brand": "#2f2e33",
+   "brandText": "#ffffff",
+   "accent": "#d48a83",
+   "dark": "#2b2a2d",
+   "darkText": "#f8e4df"
+  }
+ },
+ {
+  "id": "bubblegum",
+  "name": "Bubblegum",
+  "mood": "playful",
+  "colors": {
+   "bg": "#fff7fb",
+   "soft": "#ffe4f0",
+   "text": "#2f1a4a",
+   "muted": "#6b5a80",
+   "line": "#f7cbe0",
+   "brand": "#d6246e",
+   "brandText": "#ffffff",
+   "accent": "#37c5c0",
+   "dark": "#3a1d63",
+   "darkText": "#ffe4f0"
+  }
+ },
+ {
+  "id": "pool-party",
+  "name": "Pool party",
+  "mood": "playful",
+  "colors": {
+   "bg": "#f3fcff",
+   "soft": "#d6f4fb",
+   "text": "#0b2b45",
+   "muted": "#41616f",
+   "line": "#b7e4f0",
+   "brand": "#00749b",
+   "brandText": "#ffffff",
+   "accent": "#ff6f61",
+   "dark": "#073b57",
+   "darkText": "#d6f4fb"
+  }
+ },
+ {
+  "id": "jelly-bean",
+  "name": "Jelly bean",
+  "mood": "playful",
+  "colors": {
+   "bg": "#fffdf5",
+   "soft": "#fff1c9",
+   "text": "#232150",
+   "muted": "#5c5a7a",
+   "line": "#ecdfb4",
+   "brand": "#5443cf",
+   "brandText": "#ffffff",
+   "accent": "#ff7a45",
+   "dark": "#2b2870",
+   "darkText": "#fff1c9"
+  }
+ },
+ {
+  "id": "midnight-blue",
+  "name": "Midnight blue",
+  "mood": "dark",
+  "dark": true,
+  "colors": {
+   "bg": "#0f172a",
+   "soft": "#19233b",
+   "text": "#eef2fb",
+   "muted": "#a3afc7",
+   "line": "#2b3752",
+   "brand": "#6ea8fe",
+   "brandText": "#0b1428",
+   "accent": "#ffc76b",
+   "dark": "#080d1a",
+   "darkText": "#eef2fb"
+  }
+ },
+ {
+  "id": "black-and-gold",
+  "name": "Black and gold",
+  "mood": "dark",
+  "dark": true,
+  "colors": {
+   "bg": "#100f0d",
+   "soft": "#1c1a16",
+   "text": "#f6f1e6",
+   "muted": "#b3a995",
+   "line": "#332f27",
+   "brand": "#d8b25a",
+   "brandText": "#1a1408",
+   "accent": "#f6f1e6",
+   "dark": "#070605",
+   "darkText": "#f6f1e6"
+  }
+ },
+ {
+  "id": "neon-night",
+  "name": "Neon night",
+  "mood": "dark",
+  "dark": true,
+  "colors": {
+   "bg": "#120c22",
+   "soft": "#1f1737",
+   "text": "#f3eeff",
+   "muted": "#b0a4cc",
+   "line": "#372b58",
+   "brand": "#ff5fae",
+   "brandText": "#1f0517",
+   "accent": "#5ff0d0",
+   "dark": "#09060f",
+   "darkText": "#f3eeff"
+  }
+ },
+ {
+  "id": "deep-forest",
+  "name": "Deep forest",
+  "mood": "dark",
+  "dark": true,
+  "colors": {
+   "bg": "#0e1a15",
+   "soft": "#182a22",
+   "text": "#ecf5ee",
+   "muted": "#a0b5a7",
+   "line": "#2a4035",
+   "brand": "#7fd69b",
+   "brandText": "#082012",
+   "accent": "#f0b66a",
+   "dark": "#08110d",
+   "darkText": "#ecf5ee"
+  }
+ },
+ {
+  "id": "charcoal-and-coral",
+  "name": "Charcoal and coral",
+  "mood": "dark",
+  "dark": true,
+  "colors": {
+   "bg": "#1d1d20",
+   "soft": "#2a2a2e",
+   "text": "#f5f3f1",
+   "muted": "#b8b5b2",
+   "line": "#3e3e43",
+   "brand": "#ff7f66",
+   "brandText": "#2a0b05",
+   "accent": "#8bd3e6",
+   "dark": "#111113",
+   "darkText": "#f5f3f1"
+  }
+ }
+]

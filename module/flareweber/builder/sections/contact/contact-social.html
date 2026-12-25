@@ -1,0 +1,50 @@
+<!--
+{
+  "name": "Social media links",
+  "tags": "instagram facebook follow",
+  "use": "heading",
+  "fields": {
+    "items": {
+      "type": "list",
+      "label": "Links",
+      "itemLabel": "Link",
+      "max": 12,
+      "fields": {
+        "icon": "icon",
+        "title": "name",
+        "link": {
+          "type": "link",
+          "label": "Address"
+        }
+      }
+    }
+  },
+  "style": {
+    "space": "s"
+  },
+  "defaults": {
+    "heading": "Follow along",
+    "items": [
+      {
+        "icon": "instagram",
+        "title": "Instagram",
+        "link": ""
+      },
+      {
+        "icon": "facebook",
+        "title": "Facebook",
+        "link": ""
+      },
+      {
+        "icon": "youtube",
+        "title": "YouTube",
+        "link": ""
+      }
+    ]
+  }
+}
+-->
+<div class="s-in"><div class="s-stack -center">
+  {{#heading}}<h2 class="s-h3"{{e heading}}>{{heading}}</h2>{{/heading}}
+  <ul class="s-social">{{#items}}<li{{e}}><a href="{{href link}}" aria-label="{{title}}">{{icon icon}}</a></li>{{/items}}</ul>
+</div></div>

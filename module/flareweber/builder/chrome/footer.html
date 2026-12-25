@@ -1,0 +1,8 @@
+<footer class="s-footer -{{layout}}" data-tone="{{tone}}">
+  <div class="in">
+    <div class="about"><a class="s-brand" href="{{home}}">{{#logo}}{{img logo}}{{/logo}}{{^logo}}{{name}}{{/logo}}</a>{{#text}}<p>{{br text}}</p>{{/text}}{{#social}}<ul class="s-social">{{#list}}<li><a href="{{href href}}" aria-label="{{title}}" target="_blank" rel="noopener">{{icon icon}}</a></li>{{/list}}</ul>{{/social}}</div>
+    <nav class="s-nav" aria-label="Footer">{{>menu}}</nav>
+    {{#contact}}<ul class="s-info">{{#list}}<li>{{icon icon}}{{#href}}<a href="{{href href}}">{{text}}</a>{{/href}}{{^href}}<span>{{br text}}</span>{{/href}}</li>{{/list}}</ul>{{/contact}}
+    <div class="end"><span>{{copyright}}</span></div>
+  </div>
+</footer>

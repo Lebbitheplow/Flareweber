@@ -1,0 +1,721 @@
+{
+ "families": {
+  "inter": {
+   "name": "Inter",
+   "category": "sans",
+   "stack": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+   "files": [
+    {
+     "file": "inter-latin.woff2",
+     "weight": "100 900",
+     "style": "normal",
+     "range": "U+0,U+20-7E,U+A0-AC,U+AE-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308-309,U+323,U+2002,U+2009,U+200B,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+FEFF"
+    },
+    {
+     "file": "inter-latin-ext.woff2",
+     "weight": "100 900",
+     "style": "normal",
+     "range": "U+0,U+20,U+A0,U+100-130,U+132-148,U+14A-151,U+154-1C3,U+1C5-254,U+256-27B,U+27E-284,U+286-290,U+292-2A4,U+2A6-2BA,U+2BC-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-301,U+303-304,U+308-309,U+323,U+1D00,U+1D0D,U+1D1B,U+1D43,U+1D47-1D49,U+1D4D,U+1D4F-1D50,U+1D52,U+1D56-1D58,U+1D5B,U+1D62-1D65,U+1D9C,U+1DA0,U+1DBB,U+1DBF,U+1E00-1E9B,U+1E9D-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20AF,U+20B1-20B5,U+20B8-20BA,U+20BC-20BF,U+2113,U+2C7C,U+2C7F,U+A7FF"
+    }
+   ]
+  },
+  "instrument-sans": {
+   "name": "Instrument Sans",
+   "category": "sans",
+   "stack": "\"Instrument Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+   "files": [
+    {
+     "file": "instrument-sans-latin.woff2",
+     "weight": "400 700",
+     "style": "normal",
+     "range": "U+20-7E,U+A0-A3,U+A5,U+A7-AB,U+AE-B0,U+B4,U+B6-B8,U+BA-BB,U+BF-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+20AC,U+2122,U+2191,U+2193,U+2212"
+    },
+    {
+     "file": "instrument-sans-latin-ext.woff2",
+     "weight": "400 700",
+     "style": "normal",
+     "range": "U+20,U+A0,U+100-107,U+10A-113,U+116-11B,U+11E-123,U+126-127,U+12A-12B,U+12E-130,U+132-133,U+136-137,U+139-13E,U+141-148,U+14A-14D,U+150-151,U+154-15B,U+15E-161,U+164-165,U+16A-17E,U+1CD-1CE,U+218-21B,U+237,U+2C7,U+2DD,U+300-301,U+303-304,U+308,U+1E80-1E85,U+1E9E,U+1EF2-1EF3"
+    }
+   ]
+  },
+  "hanken-grotesk": {
+   "name": "Hanken Grotesk",
+   "category": "sans",
+   "stack": "\"Hanken Grotesk\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+   "files": [
+    {
+     "file": "hanken-grotesk-latin.woff2",
+     "weight": "100 900",
+     "style": "normal",
+     "range": "U+20-7E,U+A0-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308-309,U+323,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+2215"
+    },
+    {
+     "file": "hanken-grotesk-latin-ext.woff2",
+     "weight": "100 900",
+     "style": "normal",
+     "range": "U+20,U+A0,U+100-130,U+132-151,U+154-17E,U+18F,U+192,U+19D,U+1A0-1A1,U+1AF-1B0,U+1CD-1D4,U+1E6-1E7,U+1EA-1EB,U+1FA-1FF,U+218-21B,U+232-233,U+237,U+259,U+272,U+2C7,U+2DD,U+2F5-2F6,U+300-301,U+303-304,U+308-309,U+323,U+1E20-1E21,U+1E44-1E45,U+1E80-1E85,U+1E9E,U+1EF2-1EF9,U+2020,U+20AB,U+20B1,U+20B3-20B4,U+20B8,U+20BD"
+    }
+   ]
+  },
+  "figtree": {
+   "name": "Figtree",
+   "category": "sans",
+   "stack": "\"Figtree\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+   "files": [
+    {
+     "file": "figtree-latin.woff2",
+     "weight": "300 900",
+     "style": "normal",
+     "range": "U+D,U+20-7E,U+A0-AC,U+AE-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215"
+    },
+    {
+     "file": "figtree-latin-ext.woff2",
+     "weight": "300 900",
+     "style": "normal",
+     "range": "U+D,U+20,U+A0,U+100-113,U+116-127,U+12A-12B,U+12E-130,U+132-137,U+139-13E,U+141-148,U+14A-14D,U+150-151,U+154-161,U+164-165,U+16A-17E,U+1CD-1CE,U+218-21B,U+237,U+2C7,U+2DD,U+300-301,U+303-304,U+308,U+1E80-1E85,U+1E9E,U+1EF2-1EF3,U+2020,U+20B9"
+    }
+   ]
+  },
+  "source-sans-3": {
+   "name": "Source Sans 3",
+   "category": "sans",
+   "stack": "\"Source Sans 3\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+   "files": [
+    {
+     "file": "source-sans-3-latin.woff2",
+     "weight": "200 900",
+     "style": "normal",
+     "range": "U+20-7E,U+A0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308-309,U+323,U+329,U+2009,U+200B,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF"
+    },
+    {
+     "file": "source-sans-3-latin-ext.woff2",
+     "weight": "200 900",
+     "style": "normal",
+     "range": "U+20,U+A0,U+100-130,U+132-151,U+154-181,U+186,U+18A,U+18D-190,U+192-194,U+196-197,U+19A-19B,U+19E,U+1A0-1A1,U+1AF-1B1,U+1B7,U+1BF-1C3,U+1CD-1DD,U+1E2-1E7,U+1EA-1EB,U+1EE-1F0,U+1F4-1F5,U+1F7-201,U+204-205,U+208-209,U+20C-20D,U+218-220,U+222-223,U+226-227,U+237,U+23A-23E,U+241-245,U+248-249,U+250-27B,U+27D-285,U+287-292,U+294-295,U+298-299,U+29B-29F,U+2A1-2A8,U+2B0-2B4,U+2B7-2B9,U+2BC-2C1,U+2C7-2CC,U+2D0-2D7,U+2DD-2DE,U+2E0-2E4,U+2ED,U+300-301,U+303-304,U+308-309,U+323,U+329,U+1D25,U+1D2C,U+1D2E,U+1D30-1D31,U+1D33-1D3A,U+1D3C,U+1D3E-1D43,U+1D47-1D4B,U+1D4D,U+1D4F-1D52,U+1D56-1D58,U+1D5B,U+1D6F-1D70,U+1D79,U+1D7B,U+1D7F,U+1D9C,U+1DA0,U+1DAC,U+1DAE,U+1DB0,U+1DBB,U+1DBF,U+1E02-1E03,U+1E06-1E07,U+1E0A-1E11,U+1E16-1E17,U+1E1E-1E2B,U+1E32-1E3B,U+1E3E-1E49,U+1E52-1E53,U+1E56-1E63,U+1E66-1E67,U+1E6A-1E6F,U+1E72-1E73,U+1E7E-1E85,U+1E8E-1E97,U+1E9E-1E9F,U+1EF2-1EF9,U+2020,U+20A1,U+20A3-20A4,U+20A6-20A7,U+20A9,U+20AB,U+20AE,U+20B1-20B2,U+20B4-20B5,U+20B8-20BA,U+20BD,U+2113,U+2C60-2C62,U+2C65-2C66,U+2C71,U+2C7D,U+A722-A725,U+A74E-A74F,U+A75A-A75B,U+A764-A765,U+A779-A787,U+A789,U+A7AD-A7AE,U+A7B3,U+A7B5,U+A7F2-A7F4"
+    }
+   ]
+  },
+  "dm-sans": {
+   "name": "DM Sans",
+   "category": "sans",
+   "stack": "\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+   "files": [
+    {
+     "file": "dm-sans-latin.woff2",
+     "weight": "100 1000",
+     "style": "normal",
+     "range": "U+D,U+20-7E,U+A0-AC,U+AE-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215"
+    },
+    {
+     "file": "dm-sans-latin-ext.woff2",
+     "weight": "100 1000",
+     "style": "normal",
+     "range": "U+D,U+20,U+A0,U+100-107,U+10A-11B,U+11E-123,U+126-130,U+132-133,U+136-137,U+139-148,U+14A-151,U+154-15B,U+15E-165,U+168-17E,U+18F,U+192,U+1FC-1FD,U+218-21B,U+237,U+259,U+2C7,U+2DD,U+300-301,U+303-304,U+308,U+1E80-1E85,U+1E9E,U+1EF2-1EF3,U+1EF8-1EF9,U+2020,U+20A8,U+20B9-20BA,U+20BD,U+2113"
+    }
+   ]
+  },
+  "outfit": {
+   "name": "Outfit",
+   "category": "sans",
+   "stack": "\"Outfit\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+   "files": [
+    {
+     "file": "outfit-latin.woff2",
+     "weight": "100 900",
+     "style": "normal",
+     "range": "U+D,U+20-7E,U+A0-AC,U+AE-FF,U+131,U+152-153,U+2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215"
+    },
+    {
+     "file": "outfit-latin-ext.woff2",
+     "weight": "100 900",
+     "style": "normal",
+     "range": "U+D,U+20,U+A0,U+100-107,U+10A-113,U+116-11B,U+11E-123,U+126-127,U+12A-12B,U+12E-130,U+132-133,U+136-137,U+139-13E,U+141-148,U+14A-14D,U+150-151,U+154-15B,U+15E-161,U+164-165,U+16A-17E,U+1CD-1CE,U+218-21B,U+237,U+2BC,U+2C7,U+2DD,U+300-301,U+303-304,U+308,U+1E80-1E85,U+1E9E,U+1EF2-1EF3"
+    }
+   ]
+  },
+  "plus-jakarta-sans": {
+   "name": "Plus Jakarta Sans",
+   "category": "sans",
+   "stack": "\"Plus Jakarta Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+   "files": [
+    {
+     "file": "plus-jakarta-sans-latin.woff2",
+     "weight": "200 800",
+     "style": "normal",
+     "range": "U+D,U+20-7E,U+A0-AC,U+AE-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308-309,U+323,U+2002,U+2009,U+200B,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215"
+    },
+    {
+     "file": "plus-jakarta-sans-latin-ext.woff2",
+     "weight": "200 800",
+     "style": "normal",
+     "range": "U+D,U+20,U+A0,U+100-130,U+132-148,U+14A-151,U+154-17E,U+18F,U+192,U+1A0-1A1,U+1AF-1B0,U+1C4-1CC,U+1E6-1E7,U+1EA-1EB,U+1FA-21B,U+22A-22D,U+230-233,U+237,U+259,U+2C7,U+2DD,U+300-301,U+303-304,U+308-309,U+323,U+1E08-1E09,U+1E0C-1E0F,U+1E14-1E17,U+1E1C-1E1D,U+1E20-1E21,U+1E24-1E25,U+1E2A-1E2B,U+1E2E-1E2F,U+1E36-1E37,U+1E3A-1E3B,U+1E42-1E49,U+1E4C-1E53,U+1E5A-1E5B,U+1E5E-1E69,U+1E6C-1E6F,U+1E78-1E7B,U+1E80-1E85,U+1E8E-1E8F,U+1E92-1E93,U+1E97,U+1E9E,U+1EF2-1EF9,U+2020,U+20A1,U+20A3-20A4,U+20A6-20AB,U+20AD-20AE,U+20B1-20B5,U+20B8-20BA,U+20BC-20BF,U+2113"
+    }
+   ]
+  },
+  "nunito": {
+   "name": "Nunito",
+   "category": "sans",
+   "stack": "\"Nunito\", ui-rounded, \"Trebuchet MS\", system-ui, sans-serif",
+   "files": [
+    {
+     "file": "nunito-latin.woff2",
+     "weight": "200 1000",
+     "style": "normal",
+     "range": "U+0,U+D,U+20-7E,U+A0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308-309,U+323,U+2009,U+200B,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+2215"
+    },
+    {
+     "file": "nunito-latin-ext.woff2",
+     "weight": "200 1000",
+     "style": "normal",
+     "range": "U+0,U+D,U+20,U+A0,U+100-130,U+132,U+134-151,U+154-17E,U+181,U+18A,U+18F,U+192,U+1A0-1A1,U+1AF-1B0,U+1B3-1B4,U+1C4-1CE,U+1D4,U+1E5-1E7,U+1E9-1EB,U+1EF,U+1FA-21B,U+21F,U+226-228,U+22A-22D,U+230-233,U+237,U+253,U+257,U+259,U+292,U+2B9-2BA,U+2BC,U+2BE-2BF,U+2C7-2CC,U+2DD,U+300-301,U+303-304,U+308-309,U+323,U+1E08-1E09,U+1E0C-1E0F,U+1E14-1E17,U+1E1C-1E1D,U+1E20-1E21,U+1E24-1E25,U+1E2A-1E2B,U+1E2E-1E2F,U+1E36-1E37,U+1E3A-1E3B,U+1E42-1E49,U+1E4C-1E53,U+1E5A-1E5B,U+1E5E-1E69,U+1E6C-1E6F,U+1E78-1E7B,U+1E80-1E85,U+1E8E-1E8F,U+1E92-1E93,U+1E97,U+1E9E,U+1EF2-1EF9,U+2020,U+20A1,U+20A3-20A4,U+20A6-20A7,U+20A9,U+20AB,U+20AD-20AE,U+20B1-20B2,U+20B4-20B5,U+20B8-20BA,U+20BC-20BD,U+2113"
+    }
+   ]
+  },
+  "bricolage-grotesque": {
+   "name": "Bricolage Grotesque",
+   "category": "display",
+   "stack": "\"Bricolage Grotesque\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+   "files": [
+    {
+     "file": "bricolage-grotesque-latin.woff2",
+     "weight": "200 800",
+     "style": "normal",
+     "range": "U+20-7E,U+A0-A3,U+A5-AC,U+AE-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308-309,U+323,U+2002,U+2009,U+200B,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212"
+    },
+    {
+     "file": "bricolage-grotesque-latin-ext.woff2",
+     "weight": "200 800",
+     "style": "normal",
+     "range": "U+20,U+A0,U+100-107,U+10A-113,U+116-11B,U+11E-123,U+126-12B,U+12E-130,U+132-133,U+136-137,U+139-13E,U+141-148,U+14A-14D,U+150-151,U+154-15B,U+15E-161,U+164-165,U+168-17E,U+1A0-1A1,U+1AF-1B0,U+1CD-1CE,U+218-21B,U+237,U+2C7,U+2DD,U+300-301,U+303-304,U+308-309,U+323,U+1E80-1E85,U+1E9E,U+1EF2-1EF9,U+2020,U+20A1,U+20A4,U+20A6,U+20A8-20A9,U+20AB,U+20AD-20AE,U+20B1-20B2,U+20B4-20B5,U+20B8-20BA,U+20BC-20BF,U+2113"
+    }
+   ]
+  },
+  "space-grotesk": {
+   "name": "Space Grotesk",
+   "category": "display",
+   "stack": "\"Space Grotesk\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+   "files": [
+    {
+     "file": "space-grotesk-latin.woff2",
+     "weight": "300 700",
+     "style": "normal",
+     "range": "U+D,U+20-7E,U+A0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308-309,U+323,U+2009,U+200B,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215"
+    },
+    {
+     "file": "space-grotesk-latin-ext.woff2",
+     "weight": "300 700",
+     "style": "normal",
+     "range": "U+D,U+20,U+A0,U+100-130,U+132-151,U+154-180,U+18F,U+192,U+1A0-1A1,U+1AF-1B0,U+1C4-1DC,U+1E6-1E7,U+1EA-1EB,U+1FA-21B,U+22A-22D,U+230-233,U+237,U+243,U+251,U+259,U+2B9-2BA,U+2BC,U+2BE-2BF,U+2C7-2CC,U+2DD,U+300-301,U+303-304,U+308-309,U+323,U+1E08-1E09,U+1E0C-1E0F,U+1E14-1E17,U+1E1C-1E1D,U+1E20-1E21,U+1E24-1E25,U+1E2A-1E2B,U+1E2E-1E2F,U+1E36-1E3B,U+1E42-1E49,U+1E4C-1E53,U+1E5A-1E69,U+1E6C-1E6F,U+1E78-1E7B,U+1E80-1E85,U+1E8E-1E8F,U+1E92-1E93,U+1E97,U+1E9E,U+1EF2-1EF9,U+2020,U+20A1,U+20A3-20A4,U+20A6-20A7,U+20A9,U+20AB,U+20AD,U+20B1-20B2,U+20B5,U+20B9-20BA,U+20BC-20BD,U+20BF,U+2113"
+    }
+   ]
+  },
+  "syne": {
+   "name": "Syne",
+   "category": "display",
+   "stack": "\"Syne\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+   "files": [
+    {
+     "file": "syne-latin.woff2",
+     "weight": "400 800",
+     "style": "normal",
+     "range": "U+D,U+20-7E,U+A0-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215"
+    },
+    {
+     "file": "syne-latin-ext.woff2",
+     "weight": "400 800",
+     "style": "normal",
+     "range": "U+D,U+20,U+A0,U+100-107,U+10A-113,U+116-11B,U+11E-123,U+126-127,U+12A-12B,U+12E-130,U+132-133,U+136-137,U+139-148,U+14A-14D,U+150-151,U+154-15B,U+15E-167,U+16A-16B,U+16E-17E,U+192,U+218-21B,U+22E,U+2C7,U+2DD,U+300-301,U+303-304,U+308,U+1E80-1E85,U+1EF2-1EF3,U+2020"
+    }
+   ]
+  },
+  "fredoka": {
+   "name": "Fredoka",
+   "category": "display",
+   "stack": "\"Fredoka\", ui-rounded, \"Trebuchet MS\", system-ui, sans-serif",
+   "files": [
+    {
+     "file": "fredoka-latin.woff2",
+     "weight": "300 700",
+     "style": "normal",
+     "range": "U+20-7E,U+A0-AC,U+AE-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2212"
+    },
+    {
+     "file": "fredoka-latin-ext.woff2",
+     "weight": "300 700",
+     "style": "normal",
+     "range": "U+20,U+A0,U+141-142,U+160-161,U+178,U+17D-17E,U+192,U+2C7,U+2DD,U+300-301,U+303-304,U+308,U+2020,U+20AA"
+    }
+   ]
+  },
+  "oswald": {
+   "name": "Oswald",
+   "category": "display",
+   "stack": "\"Oswald\", \"Arial Narrow\", \"Helvetica Neue\", Arial, sans-serif",
+   "files": [
+    {
+     "file": "oswald-latin.woff2",
+     "weight": "200 700",
+     "style": "normal",
+     "range": "U+D,U+20-7E,U+A0-AC,U+AE-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308-309,U+323,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+2215"
+    },
+    {
+     "file": "oswald-latin-ext.woff2",
+     "weight": "200 700",
+     "style": "normal",
+     "range": "U+D,U+20,U+A0,U+100-130,U+132-151,U+154-17F,U+18F,U+192,U+1A0-1A1,U+1AF-1B0,U+1B7,U+1C4-1CE,U+1D3-1D4,U+1E4-1EB,U+1EE-1EF,U+1F1-1F5,U+1FA-21B,U+21E-21F,U+22A-22D,U+230-233,U+237,U+259,U+292,U+2BC,U+2C7,U+2C9,U+2DD,U+300-301,U+303-304,U+308-309,U+323,U+1E02-1E03,U+1E0A-1E0B,U+1E1E-1E1F,U+1E40-1E41,U+1E56-1E57,U+1E60-1E61,U+1E6A-1E6B,U+1E80-1E85,U+1E9E,U+1EF2-1EF9,U+2020,U+20A1,U+20A3-20A4,U+20A6-20A7,U+20A9,U+20AB,U+20AD-20AE,U+20B1-20B2,U+20B4-20B5,U+20B8-20BA,U+20BC-20BD,U+2113"
+    }
+   ]
+  },
+  "big-shoulders-display": {
+   "name": "Big Shoulders Display",
+   "category": "display",
+   "stack": "\"Big Shoulders Display\", \"Arial Narrow\", \"Helvetica Neue\", Arial, sans-serif",
+   "files": [
+    {
+     "file": "big-shoulders-display-latin.woff2",
+     "weight": "100 900",
+     "style": "normal",
+     "range": "U+20-7E,U+A0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308-309,U+323,U+2009,U+200B,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215"
+    },
+    {
+     "file": "big-shoulders-display-latin-ext.woff2",
+     "weight": "100 900",
+     "style": "normal",
+     "range": "U+20,U+A0,U+100-130,U+134-148,U+14A-151,U+154-17E,U+18F,U+192,U+1A0-1A1,U+1AF-1B0,U+1C4-1DD,U+1E6-1E7,U+1EA-1EB,U+1FA-21B,U+22A-22D,U+230-233,U+237,U+259,U+2B9-2BA,U+2BC,U+2BE-2BF,U+2C7-2CC,U+2DD,U+300-301,U+303-304,U+308-309,U+323,U+1E08-1E09,U+1E0C-1E0F,U+1E14-1E17,U+1E1C-1E1D,U+1E20-1E21,U+1E24-1E25,U+1E2A-1E2B,U+1E2E-1E2F,U+1E36-1E37,U+1E3A-1E3B,U+1E42-1E49,U+1E4C-1E53,U+1E5A-1E5B,U+1E5E-1E69,U+1E6C-1E6F,U+1E78-1E7B,U+1E80-1E85,U+1E8E-1E8F,U+1E92-1E93,U+1E97,U+1E9E,U+1EF2-1EF9,U+2020,U+20A1,U+20A3-20A4,U+20A6-20A7,U+20A9,U+20AB,U+20AD,U+20B1-20B2,U+20B5,U+20B9-20BA,U+20BC-20BD,U+2113"
+    }
+   ]
+  },
+  "newsreader": {
+   "name": "Newsreader",
+   "category": "serif",
+   "stack": "\"Newsreader\", Georgia, Cambria, \"Times New Roman\", serif",
+   "files": [
+    {
+     "file": "newsreader-latin.woff2",
+     "weight": "200 800",
+     "style": "normal",
+     "range": "U+20-7E,U+A0-FF,U+131,U+152-153,U+2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308-309,U+323,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+2215"
+    },
+    {
+     "file": "newsreader-latin-ext.woff2",
+     "weight": "200 800",
+     "style": "normal",
+     "range": "U+20,U+A0,U+100-130,U+134-148,U+14A-151,U+154-17E,U+18F,U+192,U+1A0-1A1,U+1AF-1B0,U+1C4-1CC,U+1E6-1E7,U+1EA-1EB,U+1FA-21B,U+22A-22D,U+230-233,U+237,U+259,U+2B9-2BA,U+2BC,U+2C7,U+2DD,U+300-301,U+303-304,U+308-309,U+323,U+1E80-1E85,U+1E9E,U+1EF2-1EF9,U+2020,U+20A1,U+20A3-20A4,U+20A6-20A7,U+20A9,U+20AB,U+20AD,U+20B1-20B2,U+20B5,U+20B9-20BA,U+20BC-20BD"
+    },
+    {
+     "file": "newsreader-latin-italic.woff2",
+     "weight": "200 800",
+     "style": "italic",
+     "range": "U+20-7E,U+A0-FF,U+131,U+152-153,U+2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308-309,U+323,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+2215"
+    },
+    {
+     "file": "newsreader-latin-ext-italic.woff2",
+     "weight": "200 800",
+     "style": "italic",
+     "range": "U+20,U+A0,U+100-130,U+134-148,U+14A-151,U+154-17E,U+18F,U+192,U+1A0-1A1,U+1AF-1B0,U+1C4-1CC,U+1E6-1E7,U+1EA-1EB,U+1FA-21B,U+22A-22D,U+230-233,U+237,U+259,U+2B9-2BA,U+2BC,U+2C7,U+2DD,U+300-301,U+303-304,U+308-309,U+323,U+1E80-1E85,U+1E9E,U+1EF2-1EF9,U+2020,U+20A1,U+20A3-20A4,U+20A6-20A7,U+20A9,U+20AB,U+20AD,U+20B1-20B2,U+20B5,U+20B9-20BA,U+20BC-20BD"
+    }
+   ]
+  },
+  "lora": {
+   "name": "Lora",
+   "category": "serif",
+   "stack": "\"Lora\", Georgia, Cambria, \"Times New Roman\", serif",
+   "files": [
+    {
+     "file": "lora-latin.woff2",
+     "weight": "400 700",
+     "style": "normal",
+     "range": "U+D,U+20-7E,U+A0-AC,U+AE-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308-309,U+323,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+2215"
+    },
+    {
+     "file": "lora-latin-ext.woff2",
+     "weight": "400 700",
+     "style": "normal",
+     "range": "U+D,U+20,U+A0,U+100-130,U+132-137,U+139-151,U+154-17F,U+18F,U+192,U+1A0-1A1,U+1AF-1B0,U+1B7,U+1CD-1CE,U+1D3-1D4,U+1E4-1E9,U+1EE-1EF,U+1FE-1FF,U+218-21B,U+21E-21F,U+237,U+259,U+292,U+2BC,U+2C7,U+2C9,U+2DD,U+300-301,U+303-304,U+308-309,U+323,U+1E80-1E85,U+1E9E,U+1EF2-1EF9,U+2020,U+20AE,U+20B4,U+20B8,U+20BA,U+20BD,U+2113"
+    },
+    {
+     "file": "lora-latin-italic.woff2",
+     "weight": "400 700",
+     "style": "italic",
+     "range": "U+D,U+20-7E,U+A0-AC,U+AE-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308-309,U+323,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+2215"
+    },
+    {
+     "file": "lora-latin-ext-italic.woff2",
+     "weight": "400 700",
+     "style": "italic",
+     "range": "U+D,U+20,U+A0,U+100-130,U+132-137,U+139-151,U+154-17F,U+18F,U+192,U+1A0-1A1,U+1AF-1B0,U+1B7,U+1CD-1CE,U+1D3-1D4,U+1E4-1E9,U+1EE-1EF,U+1FE-1FF,U+218-21B,U+21E-21F,U+237,U+259,U+292,U+2BC,U+2C7,U+2C9,U+2DD,U+300-301,U+303-304,U+308-309,U+323,U+1E80-1E85,U+1E9E,U+1EF2-1EF9,U+2020,U+20AE,U+20B4,U+20B8,U+20BA,U+20BD,U+2113"
+    }
+   ]
+  },
+  "source-serif-4": {
+   "name": "Source Serif 4",
+   "category": "serif",
+   "stack": "\"Source Serif 4\", Georgia, Cambria, \"Times New Roman\", serif",
+   "files": [
+    {
+     "file": "source-serif-4-latin.woff2",
+     "weight": "200 900",
+     "style": "normal",
+     "range": "U+20-7E,U+A0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308-309,U+323,U+329,U+2002,U+2009,U+200B,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215"
+    },
+    {
+     "file": "source-serif-4-latin-ext.woff2",
+     "weight": "200 900",
+     "style": "normal",
+     "range": "U+20,U+A0,U+100-12B,U+12E-130,U+134-151,U+154-165,U+168-17F,U+18F,U+192,U+1A0-1A1,U+1AF-1B0,U+1CD-1DC,U+1E6-1E7,U+1F8-1F9,U+218-21B,U+237,U+251,U+259,U+261,U+2B0,U+2B2-2B3,U+2B7-2B8,U+2BC,U+2BE-2BF,U+2C7-2CC,U+2DD,U+2E1-2E3,U+300-301,U+303-304,U+308-309,U+323,U+329,U+1D43,U+1D47-1D49,U+1D4D,U+1D4F-1D50,U+1D52,U+1D56-1D58,U+1D5B,U+1D9C,U+1DA0,U+1DBB,U+1E0C-1E0F,U+1E20-1E21,U+1E24-1E25,U+1E2A-1E2B,U+1E36-1E3B,U+1E3E-1E3F,U+1E42-1E49,U+1E5A-1E63,U+1E6C-1E6F,U+1E80-1E85,U+1E8E-1E8F,U+1E92-1E93,U+1E97,U+1E9E,U+1EF2-1EF9,U+2020,U+20A1,U+20A4,U+20A6-20A7,U+20A9,U+20AB,U+20AE,U+20B1-20B2,U+20B4-20B5,U+20B8-20BA,U+20BD,U+20BF,U+2113"
+    },
+    {
+     "file": "source-serif-4-latin-italic.woff2",
+     "weight": "200 900",
+     "style": "italic",
+     "range": "U+20-7E,U+A0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308-309,U+323,U+329,U+2002,U+2009,U+200B,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215"
+    },
+    {
+     "file": "source-serif-4-latin-ext-italic.woff2",
+     "weight": "200 900",
+     "style": "italic",
+     "range": "U+20,U+A0,U+100-12B,U+12E-130,U+134-151,U+154-165,U+168-17F,U+18F,U+192,U+1A0-1A1,U+1AF-1B0,U+1CD-1DC,U+1E6-1E7,U+1F8-1F9,U+218-21B,U+237,U+251,U+259,U+261,U+2B0,U+2B2-2B3,U+2B7-2B8,U+2BC,U+2BE-2BF,U+2C7-2CC,U+2DD,U+2E1-2E3,U+300-301,U+303-304,U+308-309,U+323,U+329,U+1D43,U+1D47-1D49,U+1D4D,U+1D4F-1D50,U+1D52,U+1D56-1D58,U+1D5B,U+1D9C,U+1DA0,U+1DBB,U+1E0C-1E0F,U+1E20-1E21,U+1E24-1E25,U+1E2A-1E2B,U+1E36-1E3B,U+1E3E-1E3F,U+1E42-1E49,U+1E5A-1E63,U+1E6C-1E6F,U+1E80-1E85,U+1E8E-1E8F,U+1E92-1E93,U+1E97,U+1E9E,U+1EF2-1EF9,U+2020,U+20A1,U+20A4,U+20A6-20A7,U+20A9,U+20AB,U+20AE,U+20B1-20B2,U+20B4-20B5,U+20B8-20BA,U+20BD,U+20BF,U+2113"
+    }
+   ]
+  },
+  "bitter": {
+   "name": "Bitter",
+   "category": "serif",
+   "stack": "\"Bitter\", Rockwell, \"Roboto Slab\", Georgia, serif",
+   "files": [
+    {
+     "file": "bitter-latin.woff2",
+     "weight": "100 900",
+     "style": "normal",
+     "range": "U+0,U+D,U+20-7E,U+A0-AC,U+AE-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308-309,U+323,U+2009,U+200B,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215"
+    },
+    {
+     "file": "bitter-latin-ext.woff2",
+     "weight": "100 900",
+     "style": "normal",
+     "range": "U+0,U+D,U+20,U+A0,U+100-130,U+132-151,U+154-17F,U+18F,U+192,U+1A0-1A1,U+1AF-1B0,U+1C4-1DC,U+1E6-1E7,U+1EA-1EB,U+1F1-1F3,U+1FA-21B,U+22A-22D,U+230-233,U+237,U+259,U+2BC,U+2BE-2BF,U+2C7-2CC,U+2DD,U+300-301,U+303-304,U+308-309,U+323,U+1E08-1E09,U+1E0C-1E0F,U+1E14-1E17,U+1E1C-1E1D,U+1E20-1E21,U+1E24-1E25,U+1E2A-1E2B,U+1E2E-1E2F,U+1E36-1E37,U+1E3A-1E3B,U+1E42-1E49,U+1E4C-1E53,U+1E5A-1E5B,U+1E5E-1E69,U+1E6C-1E6F,U+1E78-1E7B,U+1E80-1E85,U+1E8E-1E8F,U+1E92-1E93,U+1E97,U+1E9E,U+1EF2-1EF9,U+2020,U+20A1,U+20A3-20A4,U+20A6-20A7,U+20A9,U+20AB,U+20AD-20AE,U+20B1-20B2,U+20B4-20B5,U+20B8-20BA,U+20BC-20BD,U+2113"
+    }
+   ]
+  },
+  "fraunces": {
+   "name": "Fraunces",
+   "category": "serif",
+   "stack": "\"Fraunces\", Georgia, Cambria, \"Times New Roman\", serif",
+   "files": [
+    {
+     "file": "fraunces-latin.woff2",
+     "weight": "100 900",
+     "style": "normal",
+     "range": "U+20-7E,U+A0-FF,U+131,U+152-153,U+2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+2215"
+    },
+    {
+     "file": "fraunces-latin-ext.woff2",
+     "weight": "100 900",
+     "style": "normal",
+     "range": "U+20,U+A0,U+100-130,U+132-148,U+14A-151,U+154-17E,U+18F,U+192,U+1A0-1A1,U+1AF-1B0,U+1C4-1CC,U+1D9-1DA,U+1E6-1E7,U+1EA-1EB,U+1FA-21B,U+22A-22D,U+230-233,U+237,U+259,U+2B9-2BA,U+2BC,U+2C7,U+2DD,U+300-301,U+303-304,U+308,U+1E08-1E09,U+1E0C-1E0F,U+1E14-1E17,U+1E1C-1E1D,U+1E20-1E21,U+1E24-1E25,U+1E2A-1E2B,U+1E2E-1E2F,U+1E36-1E37,U+1E3A-1E3B,U+1E42-1E43,U+1E46-1E49,U+1E4C-1E53,U+1E5A-1E5B,U+1E5E-1E5F,U+1E62-1E65,U+1E6C-1E6F,U+1E78-1E7B,U+1E80-1E85,U+1E92-1E93,U+1E97,U+1E9E,U+1EF2-1EF9,U+2020,U+20A1,U+20A3-20A4,U+20A6-20A7,U+20A9,U+20AB,U+20AD,U+20B1-20B2,U+20B5,U+20B9-20BA,U+20BC-20BD"
+    }
+   ]
+  },
+  "playfair-display": {
+   "name": "Playfair Display",
+   "category": "serif",
+   "stack": "\"Playfair Display\", Georgia, Cambria, \"Times New Roman\", serif",
+   "files": [
+    {
+     "file": "playfair-display-latin.woff2",
+     "weight": "400 900",
+     "style": "normal",
+     "range": "U+0,U+D,U+20-7E,U+A0-B4,U+B6-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308-309,U+323,U+2009,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212"
+    },
+    {
+     "file": "playfair-display-latin-ext.woff2",
+     "weight": "400 900",
+     "style": "normal",
+     "range": "U+0,U+D,U+20,U+A0,U+100-130,U+132-151,U+154-17F,U+18F,U+192,U+1A0-1A1,U+1AF-1B0,U+1B7,U+1CD-1CE,U+1D3-1D4,U+1E4-1E9,U+1EE-1EF,U+1F4-1F5,U+1FE-1FF,U+218-21B,U+21E-21F,U+237,U+259,U+292,U+2BC,U+2C7,U+2DD,U+300-301,U+303-304,U+308-309,U+323,U+1E80-1E85,U+1E9E,U+1EF2-1EF9,U+2020,U+20B9"
+    },
+    {
+     "file": "playfair-display-latin-italic.woff2",
+     "weight": "400 900",
+     "style": "italic",
+     "range": "U+0,U+D,U+20-7E,U+A0-B4,U+B6-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308-309,U+323,U+2009,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212"
+    },
+    {
+     "file": "playfair-display-latin-ext-italic.woff2",
+     "weight": "400 900",
+     "style": "italic",
+     "range": "U+0,U+D,U+20,U+A0,U+100-130,U+132-151,U+154-17F,U+18F,U+192,U+1A0-1A1,U+1AF-1B0,U+1B7,U+1CD-1CE,U+1D3-1D4,U+1E4-1E9,U+1EE-1EF,U+1F4-1F5,U+1FE-1FF,U+218-21B,U+21E-21F,U+237,U+259,U+292,U+2BC,U+2C7,U+2DD,U+300-301,U+303-304,U+308-309,U+323,U+1E80-1E85,U+1E9E,U+1EF2-1EF9,U+2020,U+20B9"
+    }
+   ]
+  },
+  "bodoni-moda": {
+   "name": "Bodoni Moda",
+   "category": "serif",
+   "stack": "\"Bodoni Moda\", \"Bodoni MT\", Didot, Georgia, serif",
+   "files": [
+    {
+     "file": "bodoni-moda-latin.woff2",
+     "weight": "400 900",
+     "style": "normal",
+     "range": "U+D,U+20-7E,U+A0-AC,U+AE-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308,U+323,U+2002,U+2009,U+200B,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+2215"
+    },
+    {
+     "file": "bodoni-moda-latin-ext.woff2",
+     "weight": "400 900",
+     "style": "normal",
+     "range": "U+D,U+20,U+A0,U+100-130,U+132-151,U+154-17F,U+192,U+212-213,U+218-21B,U+237,U+2C7,U+2DD,U+300-301,U+303-304,U+308,U+323,U+1E80-1E89,U+1E9E,U+1EF2-1EF3,U+2020"
+    }
+   ]
+  },
+  "cormorant-garamond": {
+   "name": "Cormorant Garamond",
+   "category": "serif",
+   "stack": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+   "files": [
+    {
+     "file": "cormorant-garamond-latin.woff2",
+     "weight": "300 700",
+     "style": "normal",
+     "range": "U+20-7E,U+A0-B4,U+B6-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308-309,U+323,U+2002,U+2009,U+200B,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+FEFF"
+    },
+    {
+     "file": "cormorant-garamond-latin-ext.woff2",
+     "weight": "300 700",
+     "style": "normal",
+     "range": "U+20,U+A0,U+100-130,U+132-151,U+154-17F,U+18F,U+192,U+197,U+1A0-1A1,U+1AF-1B0,U+1CD-1DC,U+1E2-1E3,U+1E6-1EB,U+1F8-21B,U+232-233,U+237,U+244,U+251,U+259,U+261,U+268,U+289,U+2BC,U+2BE-2BF,U+2C7-2C8,U+2CA-2CC,U+2DD,U+300-301,U+303-304,U+308-309,U+323,U+1DB0,U+1E0C-1E0F,U+1E20-1E21,U+1E24-1E25,U+1E2A-1E2B,U+1E30-1E31,U+1E36-1E3B,U+1E3E-1E4B,U+1E5A-1E63,U+1E6C-1E6F,U+1E80-1E85,U+1E8E-1E8F,U+1E92-1E93,U+1E97,U+1E9E,U+1EF2-1EF9,U+2020,U+20A1,U+20A4,U+20A6-20A7,U+20AA-20AB,U+20AE,U+20B1-20B2,U+20B4-20B5,U+20B8-20BA,U+20BD,U+2113,U+A729,U+A78B-A78C"
+    }
+   ]
+  },
+  "instrument-serif": {
+   "name": "Instrument Serif",
+   "category": "serif",
+   "stack": "\"Instrument Serif\", Georgia, Cambria, \"Times New Roman\", serif",
+   "files": [
+    {
+     "file": "instrument-serif-latin.woff2",
+     "weight": "400",
+     "style": "normal",
+     "range": "U+20-7E,U+A0-A3,U+A5,U+A7-AB,U+AE-B0,U+B4,U+B6-B8,U+BA-BB,U+BF-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+20AC,U+2122,U+2212"
+    },
+    {
+     "file": "instrument-serif-latin-ext.woff2",
+     "weight": "400",
+     "style": "normal",
+     "range": "U+20,U+A0,U+100-107,U+10A-113,U+116-11B,U+11E-123,U+126-127,U+12A-12B,U+12E-130,U+132-133,U+136-137,U+139-13E,U+141-148,U+14A-14D,U+150-151,U+154-15B,U+15E-161,U+164-165,U+16A-17E,U+1CD-1CE,U+218-21B,U+237,U+2C7,U+2DD,U+300-301,U+303-304,U+308,U+1E80-1E85,U+1E9E,U+1EF2-1EF3"
+    }
+   ]
+  },
+  "caveat": {
+   "name": "Caveat",
+   "category": "script",
+   "stack": "\"Caveat\", \"Segoe Script\", \"Brush Script MT\", cursive",
+   "files": [
+    {
+     "file": "caveat-latin.woff2",
+     "weight": "400 700",
+     "style": "normal",
+     "range": "U+0,U+D,U+20-7E,U+A0-FF,U+131,U+152-153,U+2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308,U+323,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+2215"
+    },
+    {
+     "file": "caveat-latin-ext.woff2",
+     "weight": "400 700",
+     "style": "normal",
+     "range": "U+0,U+D,U+20,U+A0,U+100-130,U+132-151,U+154-17E,U+18F,U+192,U+1C4-1CC,U+1D4,U+1E5,U+1E7,U+1E9-1EB,U+1EF,U+1F1-1F5,U+1FA-21B,U+21F,U+237,U+259,U+292,U+2BC,U+2C7,U+2C9,U+2DD,U+300-301,U+303-304,U+308,U+323,U+1E0C-1E0D,U+1E24-1E25,U+1E44-1E45,U+1E5A-1E5B,U+1E62-1E63,U+1E6C-1E6D,U+1E80-1E85,U+1E92-1E93,U+1EF2-1EF3,U+1EF8-1EF9,U+2020,U+20A1,U+20A3-20A4,U+20A6,U+20A9,U+20AE,U+20B4,U+20B8-20BA,U+20BD"
+    }
+   ]
+  },
+  "parisienne": {
+   "name": "Parisienne",
+   "category": "script",
+   "stack": "\"Parisienne\", \"Segoe Script\", \"Brush Script MT\", cursive",
+   "files": [
+    {
+     "file": "parisienne-latin.woff2",
+     "weight": "400",
+     "style": "normal",
+     "range": "U+20-7E,U+A0-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+2215"
+    },
+    {
+     "file": "parisienne-latin-ext.woff2",
+     "weight": "400",
+     "style": "normal",
+     "range": "U+20,U+A0,U+100-130,U+132-151,U+154-17E,U+192,U+1FC-1FF,U+237,U+2C7,U+2DD,U+1E80-1E85,U+1EF2-1EF3,U+2020"
+    }
+   ]
+  },
+  "jetbrains-mono": {
+   "name": "JetBrains Mono",
+   "category": "mono",
+   "stack": "\"JetBrains Mono\", ui-monospace, Menlo, Consolas, monospace",
+   "files": [
+    {
+     "file": "jetbrains-mono-latin.woff2",
+     "weight": "100 800",
+     "style": "normal",
+     "range": "U+D,U+20-7E,U+A0-FF,U+131,U+152-153,U+2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308-309,U+323,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF"
+    },
+    {
+     "file": "jetbrains-mono-latin-ext.woff2",
+     "weight": "100 800",
+     "style": "normal",
+     "range": "U+D,U+20,U+A0,U+100-130,U+134-151,U+154-17F,U+18F,U+192,U+1A0-1A1,U+1AF-1B0,U+1CD-1CE,U+1E6-1E7,U+1EA-1EB,U+1F4-1F5,U+1FC-1FF,U+218-21B,U+232-233,U+237,U+259,U+2B9-2BA,U+2BC,U+2C7,U+2C9,U+2DD,U+2F3,U+2F7,U+300-301,U+303-304,U+308-309,U+323,U+1E80-1E85,U+1E9E,U+1EF2-1EF9,U+2020,U+20AB,U+20AE,U+20BD,U+20BF,U+2113"
+    }
+   ]
+  }
+ },
+ "pairs": [
+  {
+   "id": "modern-clean",
+   "name": "Modern and clean",
+   "heading": "figtree",
+   "body": "figtree",
+   "headingWeight": "700"
+  },
+  {
+   "id": "simple-neutral",
+   "name": "Simple and neutral",
+   "heading": "inter",
+   "body": "inter",
+   "headingWeight": "650"
+  },
+  {
+   "id": "elegant",
+   "name": "Elegant",
+   "heading": "playfair-display",
+   "body": "source-sans-3",
+   "headingWeight": "600"
+  },
+  {
+   "id": "warm-friendly",
+   "name": "Warm and friendly",
+   "heading": "nunito",
+   "body": "nunito",
+   "headingWeight": "800"
+  },
+  {
+   "id": "bold-statement",
+   "name": "Bold statement",
+   "heading": "bricolage-grotesque",
+   "body": "instrument-sans",
+   "headingWeight": "800"
+  },
+  {
+   "id": "editorial",
+   "name": "Editorial",
+   "heading": "newsreader",
+   "body": "instrument-sans",
+   "headingWeight": "500"
+  },
+  {
+   "id": "fashion",
+   "name": "Fashion magazine",
+   "heading": "bodoni-moda",
+   "body": "hanken-grotesk",
+   "headingWeight": "500"
+  },
+  {
+   "id": "boutique",
+   "name": "Quiet boutique",
+   "heading": "cormorant-garamond",
+   "body": "figtree",
+   "headingWeight": "600"
+  },
+  {
+   "id": "cozy-cafe",
+   "name": "Cozy cafe",
+   "heading": "fraunces",
+   "body": "figtree",
+   "headingWeight": "600"
+  },
+  {
+   "id": "bookshop",
+   "name": "Bookshop",
+   "heading": "source-serif-4",
+   "body": "source-serif-4",
+   "headingWeight": "600"
+  },
+  {
+   "id": "modern-classic",
+   "name": "Modern classic",
+   "heading": "instrument-serif",
+   "body": "instrument-sans",
+   "headingWeight": "400"
+  },
+  {
+   "id": "fresh-round",
+   "name": "Fresh and round",
+   "heading": "outfit",
+   "body": "dm-sans",
+   "headingWeight": "600"
+  },
+  {
+   "id": "trusted-pro",
+   "name": "Trusted professional",
+   "heading": "plus-jakarta-sans",
+   "body": "source-sans-3",
+   "headingWeight": "700"
+  },
+  {
+   "id": "startup",
+   "name": "Startup",
+   "heading": "space-grotesk",
+   "body": "inter",
+   "headingWeight": "600"
+  },
+  {
+   "id": "creative-studio",
+   "name": "Creative studio",
+   "heading": "syne",
+   "body": "hanken-grotesk",
+   "headingWeight": "700"
+  },
+  {
+   "id": "playful",
+   "name": "Playful",
+   "heading": "fredoka",
+   "body": "nunito",
+   "headingWeight": "600"
+  },
+  {
+   "id": "strong-tall",
+   "name": "Strong and tall",
+   "heading": "oswald",
+   "body": "source-sans-3",
+   "headingWeight": "600"
+  },
+  {
+   "id": "poster",
+   "name": "Poster",
+   "heading": "big-shoulders-display",
+   "body": "dm-sans",
+   "headingWeight": "800"
+  },
+  {
+   "id": "workshop",
+   "name": "Workshop",
+   "heading": "bitter",
+   "body": "hanken-grotesk",
+   "headingWeight": "700"
+  },
+  {
+   "id": "handwritten",
+   "name": "Handwritten note",
+   "heading": "caveat",
+   "body": "nunito",
+   "headingWeight": "700"
+  },
+  {
+   "id": "romantic",
+   "name": "Romantic",
+   "heading": "parisienne",
+   "body": "lora",
+   "headingWeight": "400"
+  },
+  {
+   "id": "code-and-tech",
+   "name": "Code and tech",
+   "heading": "jetbrains-mono",
+   "body": "inter",
+   "headingWeight": "700"
+  }
+ ]
+}

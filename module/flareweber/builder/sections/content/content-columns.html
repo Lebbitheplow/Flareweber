@@ -1,0 +1,16 @@
+<!--
+{
+  "name": "Text in two columns",
+  "tags": "article long paragraph",
+  "use": "eyebrow heading body",
+  "defaults": {
+    "eyebrow": "",
+    "heading": "More to tell",
+    "body": "<p>Longer texts read well in two columns on a large screen. On a phone they turn into one column by themselves.</p><p>Use this for background information, a letter to your visitors or a description of your approach.</p><p>Keep each paragraph to a few sentences so it stays easy to scan.</p>"
+  }
+}
+-->
+<div class="s-in">
+  {{>head}}
+  <div class="s-rich cols"{{e body}}>{{&body}}</div>
+</div>

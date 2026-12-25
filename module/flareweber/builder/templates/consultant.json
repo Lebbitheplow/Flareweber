@@ -1,0 +1,328 @@
+{
+ "name": "Consultant or coach",
+ "description": "Build trust, explain how you work and let people book a first talk.",
+ "order": 9,
+ "design": {
+  "palette": "navy-and-gold",
+  "fonts": {
+   "heading": "plus-jakarta-sans",
+   "body": "source-sans-3",
+   "weight": "700"
+  },
+  "radius": "s",
+  "buttons": "solid",
+  "pill": false,
+  "size": "m",
+  "header": {
+   "layout": "left",
+   "sticky": true,
+   "tone": "base",
+   "search": false,
+   "account": false,
+   "button": {
+    "label": "Book a first talk",
+    "href": "page:contact"
+   }
+  },
+  "footer": {
+   "layout": "columns",
+   "tone": "dark",
+   "text": "",
+   "copyright": "",
+   "social": [],
+   "contact": [
+    {
+     "icon": "mail",
+     "text": "hello@example.com",
+     "href": "mailto:hello@example.com"
+    },
+    {
+     "icon": "phone",
+     "text": "+1 555 0100",
+     "href": "tel:+15550100"
+    }
+   ]
+  }
+ },
+ "pages": [
+  {
+   "slug": "home",
+   "title": "Home",
+   "sections": [
+    {
+     "type": "hero-facts",
+     "props": {
+      "eyebrow": "Advice for small companies",
+      "heading": "Clear decisions for growing companies",
+      "text": "I help owners sort out numbers, people and priorities, with a plan that fits on two pages.",
+      "primary": {
+       "label": "Book a first talk",
+       "href": "page:contact"
+      },
+      "secondary": {
+       "label": "How I work",
+       "href": "page:services"
+      },
+      "image": "photo:office-hands-laptop-plans",
+      "items": [
+       {
+        "title": "30 min",
+        "text": "first talk, free of charge"
+       },
+       {
+        "title": "1:1",
+        "text": "you always work with me"
+       },
+       {
+        "title": "2 pages",
+        "text": "your plan, in plain words"
+       }
+      ],
+      "reverse": false
+     }
+    },
+    {
+     "type": "features-numbered",
+     "props": {
+      "eyebrow": "When to call me",
+      "heading": "You may know one of these",
+      "items": [
+       {
+        "title": "The company grew faster than its habits",
+        "text": "Everything still runs through you."
+       },
+       {
+        "title": "The numbers come too late",
+        "text": "You find out in spring how autumn went."
+       },
+       {
+        "title": "The team is busy and nothing finishes",
+        "text": "Everybody works hard at different things."
+       },
+       {
+        "title": "A big decision is waiting",
+        "text": "And you would like to think out loud with someone."
+       }
+      ],
+      "text": "",
+      "center": false
+     },
+     "style": {
+      "tone": "soft"
+     }
+    },
+    {
+     "type": "content-image",
+     "props": {
+      "eyebrow": "About",
+      "heading": "Twenty years on the other side of the table",
+      "text": "Say here where your experience comes from. One concrete example is worth more than a list of titles.",
+      "button": {
+       "label": "More about me",
+       "href": "page:about"
+      },
+      "image": "photo:office-notebook-dark-desk",
+      "reverse": true
+     }
+    },
+    {
+     "type": "testimonials-cards",
+     "props": {
+      "heading": "What clients say",
+      "items": [
+       {
+        "quote": "Ask a happy customer for one or two sentences and put them here. Real words work better than polished ones.",
+        "name": "Customer name",
+        "role": "Company"
+       },
+       {
+        "quote": "Ask a happy customer for one or two sentences and put them here. Real words work better than polished ones.",
+        "name": "Customer name",
+        "role": "Company"
+       },
+       {
+        "quote": "Ask a happy customer for one or two sentences and put them here. Real words work better than polished ones.",
+        "name": "Customer name",
+        "role": "Company"
+       }
+      ],
+      "eyebrow": "",
+      "text": "",
+      "center": false
+     },
+     "style": {
+      "tone": "base"
+     }
+    },
+    {
+     "type": "cta-center",
+     "props": {
+      "heading": "Half an hour, no obligation",
+      "text": "You tell me what is going on, I tell you whether I can help.",
+      "primary": {
+       "label": "Book a first talk",
+       "href": "page:contact"
+      },
+      "eyebrow": "",
+      "secondary": {
+       "label": "",
+       "href": ""
+      }
+     },
+     "style": {
+      "tone": "dark"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "services",
+   "title": "Services",
+   "sections": [
+    {
+     "type": "content-rows",
+     "props": {
+      "eyebrow": "Services",
+      "heading": "Three ways to work together",
+      "items": [
+       {
+        "image": "photo:office-meeting-room",
+        "title": "One day",
+        "text": "We look at one question from all sides. In the evening you have a decision and a list.",
+        "link": {
+         "label": "Ask for a date",
+         "href": "page:contact"
+        }
+       },
+       {
+        "image": "photo:office-white-desk",
+        "title": "Three months",
+        "text": "We meet every other week, set goals and keep them.",
+        "link": {
+         "label": "Ask for a date",
+         "href": "page:contact"
+        }
+       },
+       {
+        "image": "photo:education-study-desk",
+        "title": "On call",
+        "text": "A fixed number of hours each month for whatever comes up.",
+        "link": {
+         "label": "Ask for a date",
+         "href": "page:contact"
+        }
+       }
+      ],
+      "text": "",
+      "center": false
+     }
+    },
+    {
+     "type": "pricing-single",
+     "props": {
+      "eyebrow": "To start with",
+      "heading": "The one-day workshop",
+      "text": "For owners and leadership teams of up to six people.",
+      "price": "$1,200",
+      "per": "a day",
+      "items": [
+       {
+        "text": "A talk beforehand"
+       },
+       {
+        "text": "A full day at your place or online"
+       },
+       {
+        "text": "Notes and next steps within a week"
+       }
+      ],
+      "button": {
+       "label": "Ask for a date",
+       "href": "page:contact"
+      },
+      "note": "Travel costs are billed as they are."
+     }
+    }
+   ]
+  },
+  {
+   "slug": "about",
+   "title": "About",
+   "sections": [
+    {
+     "type": "content-image",
+     "props": {
+      "eyebrow": "About",
+      "heading": "I like simple answers to difficult questions",
+      "text": "Write a short, honest introduction. What did you do before? What do clients call you for? What do you do when you are not working?",
+      "image": "photo:office-lounge",
+      "button": {
+       "label": "",
+       "href": ""
+      },
+      "reverse": false
+     }
+    },
+    {
+     "type": "content-timeline",
+     "props": {
+      "heading": "Along the way",
+      "items": [
+       {
+        "when": "Today",
+        "title": "Independent",
+        "text": "Working with owners of small and mid-size companies."
+       },
+       {
+        "when": "Before",
+        "title": "Leading a team",
+        "text": "Say what you were responsible for."
+       },
+       {
+        "when": "At the start",
+        "title": "Learning the trade",
+        "text": "Say where you began."
+       }
+      ],
+      "eyebrow": "",
+      "text": "",
+      "center": false
+     },
+     "style": {
+      "tone": "soft"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "contact",
+   "title": "Contact",
+   "sections": [
+    {
+     "type": "contact-split",
+     "props": {
+      "eyebrow": "Contact",
+      "heading": "Book a first talk",
+      "text": "Pick two or three times that suit you. I confirm one of them by email.",
+      "items": [
+       {
+        "icon": "phone",
+        "title": "Phone",
+        "text": "+1 555 0100",
+        "link": "tel:+15550100"
+       },
+       {
+        "icon": "mail",
+        "title": "Email",
+        "text": "hello@example.com",
+        "link": "mailto:hello@example.com"
+       }
+      ],
+      "question": "When would suit you?",
+      "phone": true
+     }
+    }
+   ]
+  }
+ ]
+}

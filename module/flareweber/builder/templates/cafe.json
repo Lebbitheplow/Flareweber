@@ -1,0 +1,408 @@
+{
+ "name": "Café or bakery",
+ "description": "Coffee, cakes and opening hours with a warm, friendly look.",
+ "order": 2,
+ "design": {
+  "palette": "coffee-house",
+  "fonts": {
+   "heading": "fraunces",
+   "body": "figtree",
+   "weight": "600"
+  },
+  "radius": "l",
+  "buttons": "solid",
+  "pill": true,
+  "size": "m",
+  "header": {
+   "layout": "left",
+   "sticky": true,
+   "tone": "base",
+   "search": false,
+   "account": false
+  },
+  "footer": {
+   "layout": "columns",
+   "tone": "soft",
+   "text": "Coffee, bread and cake, every day from seven.",
+   "copyright": "",
+   "social": [],
+   "contact": [
+    {
+     "icon": "mail",
+     "text": "hello@example.com",
+     "href": "mailto:hello@example.com"
+    },
+    {
+     "icon": "phone",
+     "text": "+1 555 0100",
+     "href": "tel:+15550100"
+    }
+   ]
+  }
+ },
+ "pages": [
+  {
+   "slug": "home",
+   "title": "Home",
+   "sections": [
+    {
+     "type": "hero-collage",
+     "props": {
+      "eyebrow": "Coffee and bakery",
+      "heading": "Fresh bread at seven, coffee all day",
+      "text": "Everything on the counter was baked here this morning. Take it with you or find a seat by the window.",
+      "primary": {
+       "label": "See what we bake",
+       "href": "page:menu"
+      },
+      "secondary": {
+       "label": "Find us",
+       "href": "page:visit"
+      },
+      "image": "photo:cafe-latte-wood-table",
+      "image2": "photo:cafe-croissants",
+      "image3": "photo:cafe-flat-white-glass",
+      "reverse": false
+     }
+    },
+    {
+     "type": "features-grid",
+     "props": {
+      "items": [
+       {
+        "icon": "croissant",
+        "title": "Baked here",
+        "text": "Our ovens start at four so you do not have to wait at seven."
+       },
+       {
+        "icon": "coffee",
+        "title": "Coffee we like",
+        "text": "Roasted in small batches by people we know by name."
+       },
+       {
+        "icon": "leaf",
+        "title": "Something for everyone",
+        "text": "Oat milk, vegan cakes and bread without wheat, every day."
+       }
+      ],
+      "eyebrow": "",
+      "heading": "",
+      "text": "",
+      "center": false
+     },
+     "style": {
+      "tone": "soft"
+     }
+    },
+    {
+     "type": "services-cards",
+     "props": {
+      "eyebrow": "On the counter",
+      "heading": "What people come back for",
+      "items": [
+       {
+        "image": "photo:cafe-croissants",
+        "title": "Butter croissant",
+        "price": "$4",
+        "text": "Three days of work, gone in three minutes."
+       },
+       {
+        "image": "photo:cafe-latte-art",
+        "title": "Flat white",
+        "price": "$4.50",
+        "text": "Two shots and silky milk."
+       },
+       {
+        "image": "photo:cafe-donut-box",
+        "title": "Box of six",
+        "price": "$18",
+        "text": "Pick any six and we pack them."
+       }
+      ],
+      "text": "",
+      "center": false
+     }
+    },
+    {
+     "type": "content-overlap",
+     "props": {
+      "eyebrow": "Our story",
+      "heading": "A corner shop that smells of bread",
+      "text": "{name} started with one oven and a coffee machine we bought second-hand. The oven is bigger now. The rest stayed the same.",
+      "button": {
+       "label": "More about us",
+       "href": "page:about"
+      },
+      "image": "photo:cafe-coffee-and-pastry"
+     }
+    },
+    {
+     "type": "services-hours",
+     "props": {
+      "heading": "Come by",
+      "text": "On Saturdays the croissants are usually gone by eleven.",
+      "image": "photo:cafe-black-coffee-green-table",
+      "items": [
+       {
+        "title": "Monday to Friday",
+        "text": "7:00 to 18:00"
+       },
+       {
+        "title": "Saturday",
+        "text": "8:00 to 17:00"
+       },
+       {
+        "title": "Sunday",
+        "text": "8:00 to 14:00"
+       }
+      ],
+      "eyebrow": "",
+      "reverse": false
+     },
+     "style": {
+      "tone": "soft"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "menu",
+   "title": "Menu",
+   "sections": [
+    {
+     "type": "hero-minimal",
+     "props": {
+      "heading": "Menu",
+      "text": "The counter changes during the day. This is what you can count on.",
+      "eyebrow": "",
+      "primary": {
+       "label": "",
+       "href": ""
+      }
+     },
+     "style": {
+      "space": "m"
+     }
+    },
+    {
+     "type": "services-menu",
+     "props": {
+      "items": [
+       {
+        "title": "Coffee and tea",
+        "text": "",
+        "items": [
+         {
+          "title": "Espresso",
+          "price": "$3",
+          "text": ""
+         },
+         {
+          "title": "Flat white",
+          "price": "$4.50",
+          "text": ""
+         },
+         {
+          "title": "Filter coffee",
+          "price": "$4",
+          "text": "Refill for $1"
+         },
+         {
+          "title": "Pot of tea",
+          "price": "$4.50",
+          "text": "Black, green, mint or ginger"
+         }
+        ]
+       },
+       {
+        "title": "From the oven",
+        "text": "",
+        "items": [
+         {
+          "title": "Butter croissant",
+          "price": "$4",
+          "text": ""
+         },
+         {
+          "title": "Cinnamon bun",
+          "price": "$4.50",
+          "text": "With cardamom"
+         },
+         {
+          "title": "Cake of the day",
+          "price": "$5.50",
+          "text": "Ask what is on the counter"
+         },
+         {
+          "title": "Sourdough loaf",
+          "price": "$8",
+          "text": "Order the day before to be safe"
+         }
+        ]
+       },
+       {
+        "title": "Breakfast",
+        "text": "Until 12:00",
+        "items": [
+         {
+          "title": "Granola bowl",
+          "price": "$9",
+          "text": "Yoghurt and fruit"
+         },
+         {
+          "title": "Eggs on toast",
+          "price": "$11",
+          "text": "Herbs and chilli butter"
+         }
+        ]
+       },
+       {
+        "title": "Cold",
+        "text": "",
+        "items": [
+         {
+          "title": "Iced latte",
+          "price": "$5",
+          "text": ""
+         },
+         {
+          "title": "Lemonade",
+          "price": "$4.50",
+          "text": "Made here"
+         }
+        ]
+       }
+      ],
+      "note": "Oat milk costs nothing extra.",
+      "eyebrow": "",
+      "heading": "",
+      "text": "",
+      "center": false
+     }
+    },
+    {
+     "type": "cta-banner",
+     "props": {
+      "heading": "Cakes to order",
+      "text": "Birthdays, weddings or a Tuesday that needs cake. Order three days ahead.",
+      "primary": {
+       "label": "Order a cake",
+       "href": "page:visit"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "about",
+   "title": "About",
+   "sections": [
+    {
+     "type": "content-image",
+     "props": {
+      "eyebrow": "About",
+      "heading": "We bake because we like to eat",
+      "text": "{name} is a small team that starts early. We mill part of our flour, we know our coffee farmer’s first name and we hand out broken biscuits to children.",
+      "image": "photo:cafe-coffee-beans-dark",
+      "button": {
+       "label": "",
+       "href": ""
+      },
+      "reverse": false
+     }
+    },
+    {
+     "type": "content-quote",
+     "props": {
+      "text": "Good bread needs flour, water, salt and time. We only add butter.",
+      "by": "The night shift",
+      "eyebrow": ""
+     },
+     "style": {
+      "tone": "soft"
+     }
+    },
+    {
+     "type": "gallery-grid",
+     "props": {
+      "columns": "3",
+      "items": [
+       {
+        "image": "photo:cafe-latte-art"
+       },
+       {
+        "image": "photo:cafe-donut-box"
+       },
+       {
+        "image": "photo:cafe-latte-wood-table"
+       },
+       {
+        "image": "photo:cafe-croissants"
+       },
+       {
+        "image": "photo:cafe-coffee-beans-dark"
+       },
+       {
+        "image": "photo:cafe-black-coffee-green-table"
+       }
+      ],
+      "eyebrow": "",
+      "heading": "",
+      "text": "",
+      "center": false
+     }
+    }
+   ]
+  },
+  {
+   "slug": "visit",
+   "title": "Visit",
+   "sections": [
+    {
+     "type": "contact-map",
+     "props": {
+      "heading": "How to find us",
+      "address": "12 Example Street, Your Town",
+      "eyebrow": "Visit",
+      "text": "Two steps from the market square. Bikes and dogs are welcome.",
+      "button": {
+       "label": "",
+       "href": ""
+      }
+     }
+    },
+    {
+     "type": "contact-split",
+     "props": {
+      "eyebrow": "Contact",
+      "heading": "Order or ask",
+      "text": "Cakes, catering or a lost scarf: write to us.",
+      "items": [
+       {
+        "icon": "phone",
+        "title": "Phone",
+        "text": "+1 555 0100",
+        "link": "tel:+15550100"
+       },
+       {
+        "icon": "mail",
+        "title": "Email",
+        "text": "hello@example.com",
+        "link": "mailto:hello@example.com"
+       },
+       {
+        "icon": "map-pin",
+        "title": "Address",
+        "text": "12 Example Street, Your Town",
+        "link": ""
+       }
+      ],
+      "question": "",
+      "send": "Send",
+      "phone": false
+     }
+    }
+   ]
+  }
+ ]
+}

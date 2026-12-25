@@ -1,0 +1,45 @@
+{
+ "name": "Questions and answers",
+ "description": "Answer what people ask most.",
+ "title": "Questions and answers",
+ "order": 7,
+ "sections": [
+  {
+   "type": "faq-split",
+   "props": {
+    "eyebrow": "Help",
+    "heading": "Questions and answers",
+    "text": "Is something missing? Write to us and we will add it.",
+    "button": {
+     "label": "Ask us",
+     "href": "page:contact"
+    },
+    "items": [
+     {
+      "title": "What do people ask you most?",
+      "text": "Write the answer here, as you would say it on the phone."
+     },
+     {
+      "title": "What do they ask next?",
+      "text": "Keep it short."
+     },
+     {
+      "title": "How long does it take?",
+      "text": "Write the answer here."
+     },
+     {
+      "title": "What does it cost?",
+      "text": "Write the answer here."
+     },
+     {
+      "title": "What if something goes wrong?",
+      "text": "Write the answer here."
+     }
+    ]
+   },
+   "style": {
+    "tone": "base"
+   }
+  }
+ ]
+}

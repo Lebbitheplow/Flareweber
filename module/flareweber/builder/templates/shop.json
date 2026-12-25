@@ -1,0 +1,335 @@
+{
+ "name": "Online shop",
+ "description": "A calm shop for things for the home, with products front and center.",
+ "order": 3,
+ "design": {
+  "palette": "sage-garden",
+  "fonts": {
+   "heading": "outfit",
+   "body": "dm-sans",
+   "weight": "600"
+  },
+  "radius": "m",
+  "buttons": "solid",
+  "pill": false,
+  "size": "m",
+  "header": {
+   "layout": "left",
+   "sticky": true,
+   "tone": "base",
+   "search": true,
+   "account": true
+  },
+  "footer": {
+   "layout": "columns",
+   "tone": "soft",
+   "text": "Good things for the home, from small makers.",
+   "copyright": "",
+   "social": [],
+   "contact": [
+    {
+     "icon": "mail",
+     "text": "hello@example.com",
+     "href": "mailto:hello@example.com"
+    },
+    {
+     "icon": "phone",
+     "text": "+1 555 0100",
+     "href": "tel:+15550100"
+    }
+   ]
+  }
+ },
+ "pages": [
+  {
+   "slug": "home",
+   "title": "Home",
+   "sections": [
+    {
+     "type": "notice",
+     "props": {
+      "text": "Free shipping on orders over $80",
+      "link": {
+       "label": "",
+       "href": ""
+      }
+     }
+    },
+    {
+     "type": "hero-half",
+     "props": {
+      "eyebrow": "New this season",
+      "heading": "Things that make a home feel like yours",
+      "text": "Ceramics, candles and furniture from small makers. Picked by us, packed by hand.",
+      "primary": {
+       "label": "Shop now",
+       "href": "page:shop"
+      },
+      "secondary": {
+       "label": "Our story",
+       "href": "page:about"
+      },
+      "image": "photo:home-plants-by-window",
+      "reverse": false
+     }
+    },
+    {
+     "type": "shop-categories",
+     "props": {
+      "heading": "Shop by room",
+      "center": true,
+      "eyebrow": "",
+      "text": ""
+     }
+    },
+    {
+     "type": "shop-grid",
+     "props": {
+      "eyebrow": "Just in",
+      "heading": "New in the shop",
+      "button": {
+       "label": "See everything",
+       "href": "page:shop"
+      },
+      "count": 6,
+      "columns": "3",
+      "text": "",
+      "center": false,
+      "buttons": false
+     }
+    },
+    {
+     "type": "features-photos",
+     "props": {
+      "heading": "How we choose",
+      "center": true,
+      "items": [
+       {
+        "image": "photo:trades-pottery-wheel",
+        "title": "Made by people",
+        "text": "We visit every workshop before we sell a single cup."
+       },
+       {
+        "image": "photo:products-clay-mug",
+        "title": "Made to be used",
+        "text": "Everything here can go in a dishwasher, a garden or a moving van."
+       },
+       {
+        "image": "photo:home-yellow-armchair",
+        "title": "Made to last",
+        "text": "If something breaks, we help you repair it."
+       }
+      ],
+      "eyebrow": "",
+      "text": ""
+     },
+     "style": {
+      "tone": "soft"
+     }
+    },
+    {
+     "type": "shop-scroller",
+     "props": {
+      "heading": "More to discover",
+      "eyebrow": "",
+      "text": "",
+      "buttons": false,
+      "button": {
+       "label": "",
+       "href": ""
+      }
+     },
+     "style": {
+      "tone": "base"
+     }
+    },
+    {
+     "type": "contact-newsletter",
+     "props": {
+      "heading": "New things, once a month",
+      "text": "One email a month with what just arrived. No more than that.",
+      "send": "Sign up",
+      "eyebrow": "",
+      "note": ""
+     }
+    }
+   ]
+  },
+  {
+   "slug": "shop",
+   "title": "Shop",
+   "kind": "shop",
+   "sections": [
+    {
+     "type": "shop-listing",
+     "props": {
+      "heading": "Everything in the shop",
+      "columns": "3",
+      "buttons": true,
+      "text": ""
+     }
+    },
+    {
+     "type": "features-grid",
+     "props": {
+      "items": [
+       {
+        "icon": "truck",
+        "title": "Shipped in two days",
+        "text": "Packed with paper, never plastic."
+       },
+       {
+        "icon": "undo-2",
+        "title": "Thirty days to think",
+        "text": "Send it back if it does not fit."
+       },
+       {
+        "icon": "credit-card",
+        "title": "Safe payment",
+        "text": "Card, wallet or whatever you prefer."
+       }
+      ],
+      "eyebrow": "",
+      "heading": "",
+      "text": "",
+      "center": false
+     },
+     "style": {
+      "tone": "soft",
+      "space": "s"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "about",
+   "title": "About",
+   "sections": [
+    {
+     "type": "content-overlap",
+     "props": {
+      "eyebrow": "About",
+      "heading": "A shop that began on a kitchen table",
+      "text": "{name} started with six mugs and a market stall. Today we work with small workshops that make things slowly and well.",
+      "image": "photo:home-kitchen-pots",
+      "button": {
+       "label": "",
+       "href": ""
+      }
+     }
+    },
+    {
+     "type": "content-checks",
+     "props": {
+      "heading": "What you can expect from us",
+      "text": "",
+      "image": "photo:products-reed-diffuser",
+      "items": [
+       {
+        "text": "We say where every product is made"
+       },
+       {
+        "text": "We answer within one working day"
+       },
+       {
+        "text": "We repair before we replace"
+       },
+       {
+        "text": "We ship without plastic"
+       }
+      ],
+      "eyebrow": "",
+      "button": {
+       "label": "",
+       "href": ""
+      },
+      "reverse": false
+     }
+    }
+   ]
+  },
+  {
+   "slug": "help",
+   "title": "Shipping and returns",
+   "label": "Help",
+   "sections": [
+    {
+     "type": "faq-list",
+     "props": {
+      "eyebrow": "Help",
+      "heading": "Good to know before you order",
+      "items": [
+       {
+        "title": "How long does shipping take?",
+        "text": "We pack orders within two working days. Delivery then takes two to four days."
+       },
+       {
+        "title": "What does shipping cost?",
+        "text": "You see the exact price in the checkout, before you pay."
+       },
+       {
+        "title": "Can I send something back?",
+        "text": "Yes, within 30 days. Write to us first and we send you the address."
+       },
+       {
+        "title": "Something arrived broken. What now?",
+        "text": "That happens rarely, and it is on us. Send a photo and we replace it."
+       }
+      ],
+      "center": true,
+      "text": ""
+     }
+    },
+    {
+     "type": "cta-center",
+     "props": {
+      "heading": "Still have a question?",
+      "text": "A real person reads every message.",
+      "primary": {
+       "label": "Write to us",
+       "href": "page:contact"
+      },
+      "eyebrow": "",
+      "secondary": {
+       "label": "",
+       "href": ""
+      }
+     },
+     "style": {
+      "tone": "soft"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "contact",
+   "title": "Contact",
+   "sections": [
+    {
+     "type": "contact-split",
+     "props": {
+      "eyebrow": "Contact",
+      "heading": "Get in touch",
+      "text": "Send a message and we will answer as soon as we can.",
+      "items": [
+       {
+        "icon": "mail",
+        "title": "Email",
+        "text": "hello@example.com",
+        "link": "mailto:hello@example.com"
+       },
+       {
+        "icon": "phone",
+        "title": "Phone",
+        "text": "+1 555 0100",
+        "link": "tel:+15550100"
+       }
+      ],
+      "phone": false,
+      "question": ""
+     }
+    }
+   ]
+  }
+ ]
+}

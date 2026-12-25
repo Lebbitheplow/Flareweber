@@ -1,0 +1,28 @@
+<!--
+{
+  "name": "Products you swipe through",
+  "tags": "store carousel slider buy",
+  "use": "eyebrow heading text count category buttons button",
+  "data": "products",
+  "style": {
+    "tone": "soft"
+  },
+  "defaults": {
+    "eyebrow": "",
+    "heading": "Popular right now",
+    "text": "",
+    "count": 8,
+    "category": 0,
+    "buttons": false,
+    "button": {
+      "label": "",
+      "href": ""
+    }
+  }
+}
+-->
+<div class="s-in -wide">
+  {{>head}}
+  <div class="s-scroller" tabindex="0" role="group" aria-label="Products">{{#products}}{{>product}}{{/products}}</div>
+  {{>more}}
+</div>

@@ -1,0 +1,217 @@
+{
+ "name": "Wedding or party",
+ "description": "One invitation with everything guests need to know, and a form to reply.",
+ "order": 12,
+ "design": {
+  "palette": "champagne",
+  "fonts": {
+   "heading": "parisienne",
+   "body": "lora",
+   "weight": "400"
+  },
+  "radius": "s",
+  "buttons": "outline",
+  "pill": false,
+  "size": "l",
+  "header": {
+   "layout": "center",
+   "sticky": true,
+   "tone": "base",
+   "search": false,
+   "account": false
+  },
+  "footer": {
+   "layout": "center",
+   "tone": "soft",
+   "text": "",
+   "copyright": "",
+   "social": [],
+   "contact": []
+  }
+ },
+ "pages": [
+  {
+   "slug": "home",
+   "title": "Home",
+   "sections": [
+    {
+     "type": "hero-banner",
+     "props": {
+      "eyebrow": "Saturday, 12 June",
+      "heading": "We are getting married",
+      "text": "And we would love to celebrate with you.",
+      "primary": {
+       "label": "Tell us you are coming",
+       "href": "page:reply"
+      },
+      "secondary": {
+       "label": "",
+       "href": ""
+      }
+     },
+     "style": {
+      "image": "photo:events-wedding-aisle"
+     }
+    },
+    {
+     "type": "content-text",
+     "props": {
+      "center": true,
+      "eyebrow": "Dear friends",
+      "heading": "Come early, wear good shoes",
+      "body": "<p>Ten years, two cities and one very patient dog later, it is time for a party. Here is everything you need to know. If something is missing, just call us.</p>"
+     }
+    },
+    {
+     "type": "content-timeline",
+     "props": {
+      "eyebrow": "The day",
+      "heading": "What happens when",
+      "items": [
+       {
+        "when": "14:00",
+        "title": "Ceremony",
+        "text": "In the garden. If it rains, in the barn."
+       },
+       {
+        "when": "15:30",
+        "title": "Coffee and cake",
+        "text": "The cakes are made by the family."
+       },
+       {
+        "when": "18:00",
+        "title": "Dinner",
+        "text": "Long tables, good food, short speeches."
+       },
+       {
+        "when": "21:00",
+        "title": "Dancing",
+        "text": "Until the last one goes home."
+       }
+      ],
+      "text": "",
+      "center": false
+     },
+     "style": {
+      "tone": "soft"
+     }
+    },
+    {
+     "type": "gallery-mosaic",
+     "props": {
+      "items": [
+       {
+        "image": "photo:events-bridal-bouquet"
+       },
+       {
+        "image": "photo:beauty-pink-peonies"
+       },
+       {
+        "image": "photo:events-buffet-table"
+       },
+       {
+        "image": "photo:events-balloons-sky"
+       },
+       {
+        "image": "photo:events-wrapped-gifts"
+       }
+      ],
+      "eyebrow": "",
+      "heading": "",
+      "text": "",
+      "center": false
+     }
+    },
+    {
+     "type": "cta-center",
+     "props": {
+      "heading": "Are you in?",
+      "text": "Please answer by the first of May.",
+      "primary": {
+       "label": "Reply now",
+       "href": "page:reply"
+      },
+      "eyebrow": "",
+      "secondary": {
+       "label": "",
+       "href": ""
+      }
+     },
+     "style": {
+      "tone": "base"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "details",
+   "title": "Good to know",
+   "sections": [
+    {
+     "type": "contact-map",
+     "props": {
+      "eyebrow": "The place",
+      "heading": "The old mill",
+      "text": "There is parking behind the barn. The last train leaves at 23:40.",
+      "address": "12 Example Street, Your Town",
+      "button": {
+       "label": "",
+       "href": ""
+      }
+     }
+    },
+    {
+     "type": "faq-pairs",
+     "props": {
+      "heading": "Questions we were asked",
+      "items": [
+       {
+        "title": "Can I bring my children?",
+        "text": "Of course. There is a playroom and someone to look after them."
+       },
+       {
+        "title": "What should I wear?",
+        "text": "Something you can dance in. The garden does not like thin heels."
+       },
+       {
+        "title": "Where can we sleep?",
+        "text": "List two or three places nearby and their phone numbers."
+       },
+       {
+        "title": "What would you like?",
+        "text": "You. And if you insist, something for our honeymoon."
+       }
+      ],
+      "eyebrow": "",
+      "text": "",
+      "center": false
+     },
+     "style": {
+      "tone": "soft"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "reply",
+   "title": "Reply",
+   "sections": [
+    {
+     "type": "contact-form",
+     "props": {
+      "center": true,
+      "eyebrow": "Reply",
+      "heading": "Tell us you are coming",
+      "text": "One form per family is enough.",
+      "question": "Who is coming, and is there anything you do not eat?",
+      "send": "Send",
+      "phone": false
+     },
+     "style": {
+      "tone": "base"
+     }
+    }
+   ]
+  }
+ ]
+}

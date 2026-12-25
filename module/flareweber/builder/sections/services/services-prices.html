@@ -1,0 +1,39 @@
+<!--
+{
+  "name": "Price list",
+  "tags": "menu rates treatments",
+  "use": "eyebrow heading text center",
+  "fields": {
+    "items": "prices",
+    "note": "note"
+  },
+  "defaults": {
+    "eyebrow": "Prices",
+    "heading": "Clear prices, no surprises",
+    "text": "",
+    "items": [
+      {
+        "title": "First service",
+        "price": "$45",
+        "text": "What is included."
+      },
+      {
+        "title": "Second service",
+        "price": "$60",
+        "text": "What is included."
+      },
+      {
+        "title": "Third service",
+        "price": "$85",
+        "text": "What is included."
+      }
+    ],
+    "note": "All prices include tax."
+  }
+}
+-->
+<div class="s-in -narrow">
+  {{>head}}
+  <ul class="prices">{{#items}}<li{{e}}><h3 class="s-h4"{{e title}}>{{title}}</h3><span class="price"{{e price}}>{{price}}</span>{{#text}}<p class="s-text"{{e text}}>{{br text}}</p>{{/text}}</li>{{/items}}</ul>
+  {{#note}}<p class="s-small" style="margin-top:20px"{{e note}}>{{note}}</p>{{/note}}
+</div>

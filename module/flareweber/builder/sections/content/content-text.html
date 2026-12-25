@@ -1,0 +1,17 @@
+<!--
+{
+  "name": "Text",
+  "tags": "paragraph article simple",
+  "use": "eyebrow heading body center",
+  "defaults": {
+    "eyebrow": "",
+    "heading": "A heading for your text",
+    "body": "<p>Write as much as you like here. You can make words <b>bold</b>, add links and make lists.</p><p>Short paragraphs are easier to read on a phone.</p>",
+    "center": false
+  }
+}
+-->
+<div class="s-in -narrow">
+  {{>head}}
+  <div class="s-rich"{{e body}}>{{&body}}</div>
+</div>

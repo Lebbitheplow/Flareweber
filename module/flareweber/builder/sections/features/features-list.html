@@ -1,0 +1,43 @@
+<!--
+{
+  "name": "Heading with a list of points",
+  "tags": "benefits side split",
+  "use": "eyebrow heading text button",
+  "fields": {
+    "items": "features"
+  },
+  "defaults": {
+    "eyebrow": "",
+    "heading": "Small things that make a difference",
+    "text": "Use this for points that need a little more explanation.",
+    "button": {
+      "label": "",
+      "href": ""
+    },
+    "items": [
+      {
+        "icon": "leaf",
+        "title": "Better for the planet",
+        "text": "How you keep waste and travel low."
+      },
+      {
+        "icon": "map-pin",
+        "title": "Close to you",
+        "text": "Where you work and how far you go."
+      },
+      {
+        "icon": "messages-square",
+        "title": "Easy to reach",
+        "text": "The best way to ask a question."
+      }
+    ]
+  }
+}
+-->
+<div class="s-in"><div class="s-split -top">
+  <div class="s-stack">
+      {{>copy}}
+      {{>more}}
+  </div>
+  <ul>{{#items}}<li{{e}}><span class="s-badge">{{icon icon}}</span><div><h3 class="s-h3"{{e title}}>{{title}}</h3>{{#text}}<p class="s-text"{{e text}}>{{br text}}</p>{{/text}}</div></li>{{/items}}</ul>
+</div></div>

@@ -1,0 +1,54 @@
+.s-content-checks li{display:flex;gap:14px;align-items:flex-start}
+.s-content-checks ul,.s-features-list ul{display:grid;gap:16px;width:100%}
+.s-content-checks .s-ico{font-size:1.35rem;margin-top:.12em}
+.s-content-overlap .s-pic{aspect-ratio:16/10}
+.s-content-overlap .panel{margin:-56px 16px 0;position:relative;padding:28px;border-radius:var(--s-radius-l);background:var(--bg);border:1px solid var(--ln)}
+.s-content-quote blockquote{font-family:var(--s-font-head);font-size:clamp(1.5rem,1.1rem + 2.4cqi,2.7rem);line-height:1.28;text-wrap:balance}
+.s-content-timeline ol{display:grid;gap:36px;border-left:2px solid var(--ln);padding-left:28px}
+.s-content-timeline li{position:relative;display:grid;gap:8px}
+.s-content-timeline li::before{content:"";position:absolute;left:-36px;top:.45em;width:14px;height:14px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 5px var(--bg)}
+.s-content-timeline .when{font-weight:650;color:var(--hi)}
+.s-content-steps li,.s-features-numbered li{display:grid;gap:12px;align-content:start}
+.s-content-steps .num{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--acc);color:var(--accfg);font-weight:700;font-size:1.1rem}
+.s-content-rows .rows{display:grid;gap:64px}
+.s-content-wide figure{display:grid;gap:14px}
+.s-content-columns .cols{columns:1;column-gap:56px}
+.s-content-facts dl{display:grid;gap:0;border-top:1px solid var(--ln)}
+.s-content-facts dl>div{display:grid;gap:4px;padding:18px 0;border-bottom:1px solid var(--ln)}
+.s-content-facts dt{font-weight:650}
+.s-divider hr{border:0;border-top:1px solid var(--ln);margin:0}
+.s-divider .s-in{padding-block:0}
+.s-notice .s-in{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:center;text-align:center;padding-block:14px}
+.s-notice .s-link{color:inherit;min-height:32px}
+.s-features .s-card{height:100%}
+.s-features .item{display:grid;gap:12px;align-content:start}
+.s-features-list li{display:flex;gap:18px;align-items:flex-start}
+.s-features-list li div{display:grid;gap:4px}
+.s-features-numbered .num{font-family:var(--s-font-head);font-size:2.6rem;line-height:1;color:var(--hi);opacity:.85}
+.s-features-numbered li{border-top:2px solid var(--fg);padding-top:20px}
+.s-features-bento .s-card{justify-content:flex-end;min-height:220px;position:relative;overflow:hidden}
+.s-features-bento .s-card:has(img){color:#fff;--mut:#fffd;--hi:#fff;--bg:#0007;border:0;min-height:300px}
+.s-features-bento .s-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;border-radius:0}
+.s-features-bento .s-card:has(img)::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 20%,#000c)}
+.s-features-bento .s-card>:not(img){position:relative;z-index:1}
+.s-services .prices{display:grid;gap:0}
+.s-services .prices li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;padding:18px 0;border-bottom:1px dashed var(--ln)}
+.s-services .prices li p{grid-column:1}
+.s-services .prices .price{font-weight:700;white-space:nowrap;color:var(--hi)}
+.s-services .group{display:grid;gap:6px;align-content:start}
+.s-services .group>.s-h3{padding-bottom:8px;border-bottom:2px solid var(--fg)}
+.s-services .pcard{padding:0;overflow:hidden;gap:0}
+.s-services .pcard .s-pic{border-radius:0;aspect-ratio:4/3}
+.s-services .pcard .body{padding:24px;display:grid;gap:10px;align-content:start}
+.s-services table{width:100%;border-collapse:collapse}
+.s-services :is(th,td){padding:14px 4px;border-bottom:1px solid var(--ln);text-align:left}
+.s-services td{text-align:right;color:var(--mut)}
+@container (min-width:600px){.s-content-columns .cols{columns:2}.s-features-bento .bento{grid-template-columns:repeat(6,minmax(0,1fr))}.s-features-bento .bento>*{grid-column:span 3}}
+@container (min-width:900px){
+  .s-content-rows .rows{gap:104px}
+  .s-content-rows .rows>:nth-child(even)>:first-child{order:2}
+  .s-content-overlap .panel{margin:-130px 0 0 auto;max-width:600px;padding:44px}
+  .s-content-facts dl>div{grid-template-columns:240px minmax(0,1fr)}
+  .s-features-bento .bento>*{grid-column:span 2}
+  .s-features-bento .bento>:nth-child(5n+1),.s-features-bento .bento>:nth-child(5n+2){grid-column:span 3}
+}

@@ -1,0 +1,30 @@
+<!--
+{
+  "name": "Text with an arched photo",
+  "tags": "image soft elegant beauty wedding",
+  "use": "eyebrow heading text primary secondary image reverse",
+  "style": {
+    "tone": "soft"
+  },
+  "defaults": {
+    "eyebrow": "Welcome",
+    "heading": "Take a moment for yourself",
+    "text": "A calm introduction to what you offer and how it feels to visit you.",
+    "primary": {
+      "label": "Book a visit",
+      "href": "page:contact"
+    },
+    "secondary": {
+      "label": "Our treatments",
+      "href": "page:services"
+    },
+    "image": "photo:home-plants-by-window"
+  }
+}
+-->
+<div class="s-in"><div class="s-split{{#reverse}} -reverse{{/reverse}}">
+  <div class="s-stack">
+    {{>intro}}
+  </div>
+  <div>{{img image "s-pic"}}</div>
+</div></div>

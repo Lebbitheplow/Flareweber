@@ -1,0 +1,59 @@
+<!--
+{
+  "name": "Photos with a title below",
+  "tags": "services images columns",
+  "use": "eyebrow heading text center",
+  "fields": {
+    "items": {
+      "type": "list",
+      "label": "Items",
+      "itemLabel": "Item",
+      "max": 12,
+      "fields": {
+        "image": "image",
+        "title": "title",
+        "text": "text",
+        "link": "link"
+      }
+    }
+  },
+  "defaults": {
+    "eyebrow": "",
+    "heading": "What we offer",
+    "text": "",
+    "items": [
+      {
+        "image": "photo:food-fruit-flatlay",
+        "title": "First offer",
+        "text": "A short description.",
+        "link": {
+          "label": "",
+          "href": ""
+        }
+      },
+      {
+        "image": "photo:trades-pottery-wheel",
+        "title": "Second offer",
+        "text": "A short description.",
+        "link": {
+          "label": "",
+          "href": ""
+        }
+      },
+      {
+        "image": "photo:home-plants-by-window",
+        "title": "Third offer",
+        "text": "A short description.",
+        "link": {
+          "label": "",
+          "href": ""
+        }
+      }
+    ]
+  }
+}
+-->
+<div class="s-in">
+  {{>head}}
+  <div class="s-grid -c3">{{#items}}<div class="item"{{e}}>{{img image "s-pic -land"}}<h3 class="s-h3"{{e title}}>{{title}}</h3>{{#text}}<p class="s-text"{{e text}}>{{br text}}</p>{{/text}}{{btn link "s-link"}}</div>{{/items}}</div>
+</div>

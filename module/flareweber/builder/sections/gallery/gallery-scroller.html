@@ -1,0 +1,41 @@
+<!--
+{
+  "name": "Photos you swipe through",
+  "tags": "images carousel slider",
+  "use": "eyebrow heading text",
+  "fields": {
+    "items": "photos"
+  },
+  "defaults": {
+    "eyebrow": "",
+    "heading": "Swipe through",
+    "text": "",
+    "items": [
+      {
+        "image": "photo:home-curved-sofa",
+        "caption": "A caption, if you like"
+      },
+      {
+        "image": "photo:trades-pottery-wheel",
+        "caption": ""
+      },
+      {
+        "image": "photo:food-fruit-flatlay",
+        "caption": ""
+      },
+      {
+        "image": "photo:home-plants-by-window",
+        "caption": ""
+      },
+      {
+        "image": "photo:travel-lake-pier",
+        "caption": ""
+      }
+    ]
+  }
+}
+-->
+<div class="s-in -wide">
+  {{>head}}
+  <div class="s-scroller" tabindex="0" role="group" aria-label="Photos">{{#items}}<figure{{e}}>{{img image "s-pic -tall"}}{{#caption}}<figcaption class="s-small"{{e caption}}>{{caption}}</figcaption>{{/caption}}</figure>{{/items}}</div>
+</div>

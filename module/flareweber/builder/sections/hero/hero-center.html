@@ -1,0 +1,29 @@
+<!--
+{
+  "name": "Centered text, no photo",
+  "tags": "simple text clean",
+  "use": "eyebrow heading text primary secondary note",
+  "style": {
+    "space": "l",
+    "pattern": "glow"
+  },
+  "defaults": {
+    "eyebrow": "New",
+    "heading": "The simple way to get it done",
+    "text": "Explain the result people get, not only how it works. Two short sentences are enough.",
+    "primary": {
+      "label": "Get started",
+      "href": "page:contact"
+    },
+    "secondary": {
+      "label": "How it works",
+      "href": "page:about"
+    },
+    "note": "No commitment. Cancel any time."
+  }
+}
+-->
+<div class="s-in"><div class="s-stack -center">
+    {{>intro}}
+    {{#note}}<p class="s-small"{{e note}}>{{note}}</p>{{/note}}
+</div></div>

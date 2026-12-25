@@ -1,0 +1,26 @@
+<!--
+{
+  "name": "Products",
+  "tags": "store items buy",
+  "use": "eyebrow heading text center count category columns buttons button",
+  "data": "products",
+  "defaults": {
+    "eyebrow": "",
+    "heading": "New in the shop",
+    "text": "",
+    "count": 4,
+    "columns": "4",
+    "category": 0,
+    "buttons": false,
+    "button": {
+      "label": "See all products",
+      "href": "page:shop"
+    }
+  }
+}
+-->
+<div class="s-in">
+  {{>head}}
+  <div class="s-grid -c{{columns}}">{{#products}}{{>product}}{{/products}}</div>
+  <div class="s-stack -center" style="margin-top:36px">{{>more}}</div>
+</div>

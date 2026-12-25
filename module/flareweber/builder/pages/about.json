@@ -1,0 +1,86 @@
+{
+ "name": "About us",
+ "description": "Who you are, how it began and who is on the team.",
+ "title": "About us",
+ "order": 2,
+ "sections": [
+  {
+   "type": "content-overlap",
+   "props": {
+    "eyebrow": "About us",
+    "heading": "The people behind {name}",
+    "text": "Tell your story in a few sentences. Why did you start? What do you do differently? Two honest sentences are better than ten polished ones.",
+    "image": "photo:education-study-desk",
+    "button": {
+     "label": "",
+     "href": ""
+    }
+   }
+  },
+  {
+   "type": "content-facts",
+   "props": {
+    "heading": "What matters to us",
+    "items": [
+     {
+      "title": "Say one thing",
+      "text": "And explain it in a sentence."
+     },
+     {
+      "title": "Say a second thing",
+      "text": "Keep it concrete."
+     },
+     {
+      "title": "And a third",
+      "text": "Then stop."
+     }
+    ],
+    "eyebrow": "",
+    "text": ""
+   },
+   "style": {
+    "tone": "soft"
+   }
+  },
+  {
+   "type": "team-grid",
+   "props": {
+    "heading": "The team",
+    "center": true,
+    "items": [
+     {
+      "image": null,
+      "name": "First name",
+      "role": "Role",
+      "text": ""
+     },
+     {
+      "image": null,
+      "name": "First name",
+      "role": "Role",
+      "text": ""
+     },
+     {
+      "image": null,
+      "name": "First name",
+      "role": "Role",
+      "text": ""
+     }
+    ],
+    "eyebrow": "",
+    "text": ""
+   }
+  },
+  {
+   "type": "cta-banner",
+   "props": {
+    "heading": "Want to know more?",
+    "text": "We are happy to tell you.",
+    "primary": {
+     "label": "Get in touch",
+     "href": "page:contact"
+    }
+   }
+  }
+ ]
+}

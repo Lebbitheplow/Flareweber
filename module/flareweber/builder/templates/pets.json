@@ -1,0 +1,329 @@
+{
+ "name": "Pets and animals",
+ "description": "Cheerful and round, for dog walkers, groomers, vets and shelters.",
+ "order": 16,
+ "design": {
+  "palette": "pool-party",
+  "fonts": {
+   "heading": "fredoka",
+   "body": "nunito",
+   "weight": "600"
+  },
+  "radius": "l",
+  "buttons": "solid",
+  "pill": true,
+  "size": "m",
+  "header": {
+   "layout": "left",
+   "sticky": true,
+   "tone": "base",
+   "search": false,
+   "account": false,
+   "button": {
+    "label": "Meet us",
+    "href": "page:contact"
+   }
+  },
+  "footer": {
+   "layout": "columns",
+   "tone": "brand",
+   "text": "Walks, care and company.",
+   "copyright": "",
+   "social": [],
+   "contact": [
+    {
+     "icon": "mail",
+     "text": "hello@example.com",
+     "href": "mailto:hello@example.com"
+    },
+    {
+     "icon": "phone",
+     "text": "+1 555 0100",
+     "href": "tel:+15550100"
+    }
+   ]
+  }
+ },
+ "pages": [
+  {
+   "slug": "home",
+   "title": "Home",
+   "sections": [
+    {
+     "type": "hero-split",
+     "props": {
+      "eyebrow": "Walks, care and company",
+      "heading": "Your dog has plans today",
+      "text": "While you work, we run, dig and nap in the sun. You get a photo every day.",
+      "primary": {
+       "label": "Meet us",
+       "href": "page:contact"
+      },
+      "secondary": {
+       "label": "What we offer",
+       "href": "page:services"
+      },
+      "image": "photo:pets-happy-dog",
+      "reverse": false
+     }
+    },
+    {
+     "type": "features-grid",
+     "props": {
+      "center": true,
+      "items": [
+       {
+        "icon": "paw-print",
+        "title": "Small groups",
+        "text": "Six dogs at most, matched by temper and size."
+       },
+       {
+        "icon": "camera",
+        "title": "A photo a day",
+        "text": "So you know they are fine. They are."
+       },
+       {
+        "icon": "heart",
+        "title": "Patient hands",
+        "text": "For shy, old and very loud dogs too."
+       }
+      ],
+      "eyebrow": "",
+      "heading": "",
+      "text": ""
+     },
+     "style": {
+      "tone": "soft"
+     }
+    },
+    {
+     "type": "services-cards",
+     "props": {
+      "eyebrow": "What we offer",
+      "heading": "A good day for every animal",
+      "center": true,
+      "items": [
+       {
+        "image": "photo:pets-dog-meadow",
+        "title": "Group walks",
+        "price": "$22",
+        "text": "Two hours out in the fields.",
+        "link": {
+         "label": "More",
+         "href": "page:services"
+        }
+       },
+       {
+        "image": "photo:pets-dog-in-window",
+        "title": "Day care",
+        "price": "$38",
+        "text": "A garden, a sofa and friends.",
+        "link": {
+         "label": "More",
+         "href": "page:services"
+        }
+       },
+       {
+        "image": "photo:pets-tabby-cat",
+        "title": "Cat visits",
+        "price": "$18",
+        "text": "Food, play and clean litter.",
+        "link": {
+         "label": "More",
+         "href": "page:services"
+        }
+       }
+      ],
+      "text": ""
+     },
+     "style": {
+      "tone": "base"
+     }
+    },
+    {
+     "type": "gallery-grid",
+     "props": {
+      "heading": "Our regulars",
+      "center": true,
+      "columns": "3",
+      "items": [
+       {
+        "image": "photo:pets-golden-retriever"
+       },
+       {
+        "image": "photo:pets-shiba-on-log"
+       },
+       {
+        "image": "photo:pets-sleeping-kitten"
+       },
+       {
+        "image": "photo:pets-puppy-looking-up"
+       },
+       {
+        "image": "photo:pets-dog-on-beach"
+       },
+       {
+        "image": "photo:pets-tabby-cat"
+       }
+      ],
+      "eyebrow": "",
+      "text": ""
+     }
+    },
+    {
+     "type": "cta-center",
+     "props": {
+      "heading": "Shall we have a sniff?",
+      "text": "The first meeting is free and takes half an hour.",
+      "primary": {
+       "label": "Meet us",
+       "href": "page:contact"
+      },
+      "eyebrow": "",
+      "secondary": {
+       "label": "",
+       "href": ""
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "services",
+   "title": "Services and prices",
+   "label": "Services",
+   "sections": [
+    {
+     "type": "services-prices",
+     "props": {
+      "eyebrow": "Prices",
+      "heading": "What it costs",
+      "center": true,
+      "items": [
+       {
+        "title": "Group walk",
+        "price": "$22",
+        "text": "Two hours, pick-up included"
+       },
+       {
+        "title": "Solo walk",
+        "price": "$28",
+        "text": "One hour, just the two of us"
+       },
+       {
+        "title": "Day care",
+        "price": "$38",
+        "text": "8:00 to 18:00"
+       },
+       {
+        "title": "Night at our place",
+        "price": "$55",
+        "text": "On the sofa if they insist"
+       },
+       {
+        "title": "Cat visit",
+        "price": "$18",
+        "text": "Half an hour"
+       }
+      ],
+      "note": "The second dog from the same home pays half.",
+      "text": ""
+     }
+    },
+    {
+     "type": "faq-list",
+     "props": {
+      "heading": "Before the first day",
+      "center": true,
+      "items": [
+       {
+        "title": "What do I need to bring?",
+        "text": "A lead, the vaccination card and one favourite toy."
+       },
+       {
+        "title": "My dog is afraid of others.",
+        "text": "Then we start with solo walks and see."
+       },
+       {
+        "title": "What if something happens?",
+        "text": "We call you and drive to the vet. We are insured."
+       }
+      ],
+      "eyebrow": "",
+      "text": ""
+     },
+     "style": {
+      "tone": "soft"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "about",
+   "title": "About",
+   "sections": [
+    {
+     "type": "content-image",
+     "props": {
+      "eyebrow": "About",
+      "heading": "We always wanted to work with better listeners",
+      "text": "{name} is two people, one van and a lot of towels. Say here who you are and what you learned.",
+      "image": "photo:pets-golden-retriever",
+      "button": {
+       "label": "",
+       "href": ""
+      },
+      "reverse": false
+     }
+    },
+    {
+     "type": "cta-banner",
+     "props": {
+      "heading": "Come and meet us",
+      "text": "Bring your dog. We bring biscuits.",
+      "primary": {
+       "label": "Say hello",
+       "href": "page:contact"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "slug": "contact",
+   "title": "Contact",
+   "sections": [
+    {
+     "type": "contact-split",
+     "props": {
+      "eyebrow": "Contact",
+      "heading": "Meet us",
+      "text": "Tell us about your animal: name, age and what we should know.",
+      "items": [
+       {
+        "icon": "phone",
+        "title": "Phone",
+        "text": "+1 555 0100",
+        "link": "tel:+15550100"
+       },
+       {
+        "icon": "mail",
+        "title": "Email",
+        "text": "hello@example.com",
+        "link": "mailto:hello@example.com"
+       },
+       {
+        "icon": "map-pin",
+        "title": "Address",
+        "text": "12 Example Street, Your Town",
+        "link": ""
+       }
+      ],
+      "phone": true,
+      "question": "Who are we going to meet?"
+     }
+    }
+   ]
+  }
+ ]
+}

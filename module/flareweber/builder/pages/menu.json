@@ -1,0 +1,127 @@
+{
+ "name": "Food menu",
+ "description": "Dishes and drinks in groups, with prices.",
+ "title": "Menu",
+ "order": 9,
+ "sections": [
+  {
+   "type": "services-menu",
+   "props": {
+    "eyebrow": "Menu",
+    "heading": "What we serve",
+    "center": true,
+    "items": [
+     {
+      "title": "To start",
+      "text": "",
+      "items": [
+       {
+        "title": "Name of the dish",
+        "price": "$9",
+        "text": "What is in it"
+       },
+       {
+        "title": "Name of the dish",
+        "price": "$11",
+        "text": "What is in it"
+       },
+       {
+        "title": "Name of the dish",
+        "price": "$12",
+        "text": "What is in it"
+       }
+      ]
+     },
+     {
+      "title": "Mains",
+      "text": "",
+      "items": [
+       {
+        "title": "Name of the dish",
+        "price": "$9",
+        "text": "What is in it"
+       },
+       {
+        "title": "Name of the dish",
+        "price": "$11",
+        "text": "What is in it"
+       },
+       {
+        "title": "Name of the dish",
+        "price": "$12",
+        "text": "What is in it"
+       }
+      ]
+     },
+     {
+      "title": "Dessert",
+      "text": "",
+      "items": [
+       {
+        "title": "Name of the dish",
+        "price": "$9",
+        "text": "What is in it"
+       },
+       {
+        "title": "Name of the dish",
+        "price": "$11",
+        "text": "What is in it"
+       },
+       {
+        "title": "Name of the dish",
+        "price": "$12",
+        "text": "What is in it"
+       }
+      ]
+     },
+     {
+      "title": "Drinks",
+      "text": "",
+      "items": [
+       {
+        "title": "Name of the dish",
+        "price": "$9",
+        "text": "What is in it"
+       },
+       {
+        "title": "Name of the dish",
+        "price": "$11",
+        "text": "What is in it"
+       },
+       {
+        "title": "Name of the dish",
+        "price": "$12",
+        "text": "What is in it"
+       }
+      ]
+     }
+    ],
+    "note": "Please tell us about allergies.",
+    "text": ""
+   }
+  },
+  {
+   "type": "services-hours",
+   "props": {
+    "heading": "Opening hours",
+    "image": "photo:food-restaurant-modern-tables",
+    "items": [
+     {
+      "title": "Monday to Friday",
+      "text": "12:00 to 22:00"
+     },
+     {
+      "title": "Saturday and Sunday",
+      "text": "10:00 to 23:00"
+     }
+    ],
+    "eyebrow": "",
+    "text": "",
+    "reverse": false
+   },
+   "style": {
+    "tone": "soft"
+   }
+  }
+ ]
+}

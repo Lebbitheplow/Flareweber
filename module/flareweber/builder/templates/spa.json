@@ -1,0 +1,286 @@
+{
+ "name": "Salon or spa",
+ "description": "Treatments, prices and appointments in soft, calm colours.",
+ "order": 10,
+ "design": {
+  "palette": "blush-and-charcoal",
+  "fonts": {
+   "heading": "cormorant-garamond",
+   "body": "figtree",
+   "weight": "600"
+  },
+  "radius": "l",
+  "buttons": "solid",
+  "pill": true,
+  "size": "m",
+  "header": {
+   "layout": "center",
+   "sticky": true,
+   "tone": "base",
+   "search": false,
+   "account": false,
+   "button": {
+    "label": "Book",
+    "href": "page:book"
+   }
+  },
+  "footer": {
+   "layout": "center",
+   "tone": "soft",
+   "text": "",
+   "copyright": "",
+   "social": [],
+   "contact": [
+    {
+     "icon": "mail",
+     "text": "hello@example.com",
+     "href": "mailto:hello@example.com"
+    },
+    {
+     "icon": "phone",
+     "text": "+1 555 0100",
+     "href": "tel:+15550100"
+    }
+   ]
+  }
+ },
+ "pages": [
+  {
+   "slug": "home",
+   "title": "Home",
+   "sections": [
+    {
+     "type": "hero-arch",
+     "props": {
+      "eyebrow": "Hair, skin and calm",
+      "heading": "An hour that belongs only to you",
+      "text": "Warm towels, good hands and nobody asking for anything.",
+      "primary": {
+       "label": "Book an appointment",
+       "href": "page:book"
+      },
+      "secondary": {
+       "label": "Treatments",
+       "href": "page:treatments"
+      },
+      "image": "photo:beauty-pink-flowers-vase",
+      "reverse": false
+     }
+    },
+    {
+     "type": "services-cards",
+     "props": {
+      "eyebrow": "Treatments",
+      "heading": "What we do",
+      "center": true,
+      "items": [
+       {
+        "image": "photo:beauty-lavender-hands",
+        "title": "Hands and feet",
+        "price": "from $45",
+        "text": "Care, colour and a cup of tea.",
+        "link": {
+         "label": "See prices",
+         "href": "page:treatments"
+        }
+       },
+       {
+        "image": "photo:beauty-handmade-soap",
+        "title": "Skin",
+        "price": "from $70",
+        "text": "Cleaned, cared for and rested.",
+        "link": {
+         "label": "See prices",
+         "href": "page:treatments"
+        }
+       },
+       {
+        "image": "photo:beauty-makeup-palette",
+        "title": "Make-up",
+        "price": "from $60",
+        "text": "For a wedding, a photo or a Friday.",
+        "link": {
+         "label": "See prices",
+         "href": "page:treatments"
+        }
+       }
+      ],
+      "text": ""
+     }
+    },
+    {
+     "type": "content-overlap",
+     "props": {
+      "eyebrow": "The place",
+      "heading": "Three rooms, no hurry",
+      "text": "We plan a quarter of an hour between two guests, so you never have to rush out. {name} is small on purpose.",
+      "image": "photo:beauty-white-flowers-light",
+      "button": {
+       "label": "",
+       "href": ""
+      }
+     }
+    },
+    {
+     "type": "content-quote",
+     "props": {
+      "text": "You do not have to be anything here. Just lie down.",
+      "eyebrow": "",
+      "by": ""
+     },
+     "style": {
+      "tone": "soft"
+     }
+    },
+    {
+     "type": "services-hours",
+     "props": {
+      "heading": "Opening hours",
+      "text": "Evenings are possible. Just ask.",
+      "image": "photo:beauty-brass-candle",
+      "items": [
+       {
+        "title": "Tuesday to Friday",
+        "text": "9:00 to 19:00"
+       },
+       {
+        "title": "Saturday",
+        "text": "9:00 to 16:00"
+       },
+       {
+        "title": "Sunday and Monday",
+        "text": "Closed"
+       }
+      ],
+      "eyebrow": "",
+      "reverse": false
+     }
+    }
+   ]
+  },
+  {
+   "slug": "treatments",
+   "title": "Treatments",
+   "sections": [
+    {
+     "type": "services-prices",
+     "props": {
+      "eyebrow": "Prices",
+      "heading": "Treatments and prices",
+      "center": true,
+      "items": [
+       {
+        "title": "Facial, 60 minutes",
+        "price": "$85",
+        "text": "Cleansing, mask and massage"
+       },
+       {
+        "title": "Facial, 90 minutes",
+        "price": "$115",
+        "text": "Everything above, slower"
+       },
+       {
+        "title": "Manicure",
+        "price": "$45",
+        "text": ""
+       },
+       {
+        "title": "Pedicure",
+        "price": "$55",
+        "text": ""
+       },
+       {
+        "title": "Back massage, 45 minutes",
+        "price": "$70",
+        "text": "Warm oil, firm or gentle"
+       },
+       {
+        "title": "Make-up",
+        "price": "$60",
+        "text": "With a trial for weddings"
+       }
+      ],
+      "note": "You pay after the treatment, by card or cash.",
+      "text": ""
+     }
+    },
+    {
+     "type": "faq-list",
+     "props": {
+      "heading": "Before you come",
+      "center": true,
+      "items": [
+       {
+        "title": "When should I arrive?",
+        "text": "Ten minutes early is perfect."
+       },
+       {
+        "title": "Can I move my appointment?",
+        "text": "Yes, up to 24 hours before."
+       },
+       {
+        "title": "Do you have gift cards?",
+        "text": "Yes. Write to us and pick it up or get it by mail."
+       }
+      ],
+      "eyebrow": "",
+      "text": ""
+     },
+     "style": {
+      "tone": "soft"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "book",
+   "title": "Book",
+   "sections": [
+    {
+     "type": "contact-split",
+     "props": {
+      "eyebrow": "Appointments",
+      "heading": "Book an appointment",
+      "text": "Tell us what you would like and when. We confirm by phone or email.",
+      "items": [
+       {
+        "icon": "phone",
+        "title": "Phone",
+        "text": "+1 555 0100",
+        "link": "tel:+15550100"
+       },
+       {
+        "icon": "mail",
+        "title": "Email",
+        "text": "hello@example.com",
+        "link": "mailto:hello@example.com"
+       },
+       {
+        "icon": "map-pin",
+        "title": "Address",
+        "text": "12 Example Street, Your Town",
+        "link": ""
+       }
+      ],
+      "phone": true,
+      "question": "Treatment and preferred time",
+      "send": "Ask for an appointment"
+     }
+    },
+    {
+     "type": "contact-map",
+     "props": {
+      "heading": "Where we are",
+      "address": "12 Example Street, Your Town",
+      "eyebrow": "",
+      "text": "",
+      "button": {
+       "label": "",
+       "href": ""
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

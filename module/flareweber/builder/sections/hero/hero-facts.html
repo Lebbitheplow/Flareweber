@@ -1,0 +1,54 @@
+<!--
+{
+  "name": "Text, photo and three facts",
+  "tags": "image numbers trust",
+  "use": "eyebrow heading text primary secondary image reverse",
+  "fields": {
+    "items": {
+      "type": "list",
+      "label": "Facts",
+      "itemLabel": "Fact",
+      "max": 4,
+      "fields": {
+        "title": "value",
+        "text": "label"
+      }
+    }
+  },
+  "defaults": {
+    "eyebrow": "",
+    "heading": "Help you can count on",
+    "text": "Say how you work and what people can expect from you.",
+    "primary": {
+      "label": "Ask for a quote",
+      "href": "page:contact"
+    },
+    "secondary": {
+      "label": "",
+      "href": ""
+    },
+    "image": "photo:office-team-hands-laptops",
+    "items": [
+      {
+        "title": "15 years",
+        "text": "of experience"
+      },
+      {
+        "title": "24 hours",
+        "text": "to a reply"
+      },
+      {
+        "title": "100%",
+        "text": "local team"
+      }
+    ]
+  }
+}
+-->
+<div class="s-in"><div class="s-split{{#reverse}} -reverse{{/reverse}}">
+  <div class="s-stack">
+    {{>intro}}
+    <ul class="facts">{{#items}}<li{{e}}><b{{e title}}>{{title}}</b><span class="s-small"{{e text}}>{{text}}</span></li>{{/items}}</ul>
+  </div>
+  <div>{{img image "s-pic -tall"}}</div>
+</div></div>

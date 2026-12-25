@@ -1,0 +1,42 @@
+<!--
+{
+  "name": "List of details",
+  "tags": "specifications table facts information",
+  "use": "eyebrow heading text",
+  "fields": {
+    "items": {
+      "type": "list",
+      "label": "Details",
+      "itemLabel": "Detail",
+      "max": 20,
+      "fields": {
+        "title": "label",
+        "text": "text"
+      }
+    }
+  },
+  "defaults": {
+    "eyebrow": "",
+    "heading": "Good to know",
+    "text": "",
+    "items": [
+      {
+        "title": "Where",
+        "text": "Street, city"
+      },
+      {
+        "title": "Parking",
+        "text": "Free parking behind the building"
+      },
+      {
+        "title": "Payment",
+        "text": "Cash and all common cards"
+      }
+    ]
+  }
+}
+-->
+<div class="s-in">
+  {{>head}}
+  <dl>{{#items}}<div{{e}}><dt{{e title}}>{{title}}</dt><dd class="s-text"{{e text}}>{{br text}}</dd></div>{{/items}}</dl>
+</div>

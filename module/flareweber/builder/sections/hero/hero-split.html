@@ -1,0 +1,27 @@
+<!--
+{
+  "name": "Text and photo side by side",
+  "tags": "image about welcome",
+  "use": "eyebrow heading text primary secondary image reverse",
+  "defaults": {
+    "eyebrow": "Welcome",
+    "heading": "Say what you do in one clear sentence",
+    "text": "Add a line or two about who you help and why people choose you. Keep it short and friendly.",
+    "primary": {
+      "label": "Get in touch",
+      "href": "page:contact"
+    },
+    "secondary": {
+      "label": "Learn more",
+      "href": "page:about"
+    },
+    "image": "photo:home-curved-sofa"
+  }
+}
+-->
+<div class="s-in"><div class="s-split{{#reverse}} -reverse{{/reverse}}">
+  <div class="s-stack">
+    {{>intro}}
+  </div>
+  <div>{{img image "s-pic -land"}}</div>
+</div></div>

@@ -1,0 +1,24 @@
+<!--
+{
+  "name": "Very large words",
+  "tags": "text bold agency portfolio",
+  "use": "eyebrow heading text primary",
+  "style": {
+    "space": "l"
+  },
+  "defaults": {
+    "eyebrow": "Studio, since 2015",
+    "heading": "We make things people remember",
+    "text": "A short paragraph about what you do and who you do it for.",
+    "primary": {
+      "label": "See our work",
+      "href": "page:work"
+    }
+  }
+}
+-->
+<div class="s-in"><div class="s-stack">
+    {{#eyebrow}}<p class="s-eyebrow"{{e eyebrow}}>{{eyebrow}}</p>{{/eyebrow}}
+    <{{@h}} class="s-h1 -xl"{{e heading}}>{{heading}}</{{@h}}>
+    <div class="row">{{#text}}<p class="s-lead"{{e text}}>{{br text}}</p>{{/text}}<div class="s-btns">{{btn primary}}</div></div>
+</div></div>
